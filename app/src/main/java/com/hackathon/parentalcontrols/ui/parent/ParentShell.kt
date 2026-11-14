@@ -134,7 +134,7 @@ private fun ParentDashboard(
         }
 
         Text("App safety reports", style = MaterialTheme.typography.titleMedium)
-        Text("Catalog revision ${catalog?.revision ?: "loading"}. These are fictional demo apps, not real products.", style = MaterialTheme.typography.bodySmall)
+        Text("Catalog revision ${catalog?.revision ?: "loading"}. Real apps were researched from cited sources (see each report); apps marked FICTIONAL DEMO are not real.", style = MaterialTheme.typography.bodySmall)
         catalog?.apps?.forEach { app ->
             Card(Modifier.fillMaxWidth().clickable { onOpenReport(app.identity.packageName) }) {
                 Column(Modifier.padding(14.dp)) {

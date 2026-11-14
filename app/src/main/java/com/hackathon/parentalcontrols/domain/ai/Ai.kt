@@ -48,5 +48,6 @@ interface AiExplanationProvider {
     /** True only when Firebase config and a model name are present. */
     val isConfigured: Boolean
     /** Returns the model's raw JSON text. Network/quota failures throw. */
-    suspend fun generate(prompt: String, system: String): String
+    /** [grounded] lets the model use web search (Firebase Google Search grounding). */
+    suspend fun generate(prompt: String, system: String, grounded: Boolean = false): String
 }

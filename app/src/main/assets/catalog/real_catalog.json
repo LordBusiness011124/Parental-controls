@@ -1,0 +1,1760 @@
+{
+ "revision": "real-2026-11-14",
+ "apps": [
+  {
+   "identity": {
+    "packageName": "com.zhiliaoapp.musically",
+    "developer": "TikTok Ltd.",
+    "displayName": "TikTok",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.zhiliaoapp.musically"
+   },
+   "category": "Video",
+   "minimumAge": 13,
+   "isDemo": false,
+   "evidence": [
+    {
+     "id": "tiktok-0",
+     "packageName": "com.zhiliaoapp.musically",
+     "claimType": "REGULATORY_ACTION",
+     "claim": "The Irish Data Protection Commission's decision of 1 September 2023 found GDPR infringements by TikTok Technology Limited concerning child users' data and imposed administrative fines totalling EUR 345 million plus an order to bring processing into compliance.",
+     "sourceUrl": "https://www.dataprotection.ie/en/news-media/press-releases/DPC-announces-345-million-euro-fine-of-TikTok",
+     "sourceTitle": "Irish Data Protection Commission announces €345 million fine of TikTok",
+     "publisher": "Data Protection Commission (Ireland)",
+     "sourceTier": "REGULATOR",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "An order requiring TTL to bring its processing into compliance by taking the action specified within a period of three months from the date on which the DPC’s decision is notified to TTL; and Administrative fines totalling €345 million.",
+     "publishedAt": "2023-09-15",
+     "eventDate": "2023-09-01",
+     "response": "DPC ordered compliance within three months of notification; the page does not state any appeal outcome."
+    },
+    {
+     "id": "tiktok-2",
+     "packageName": "com.zhiliaoapp.musically",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "TikTok's privacy policy states the service is not directed at children under 13.",
+     "sourceUrl": "https://www.tiktok.com/legal/page/row/privacy-policy/en",
+     "sourceTitle": "Privacy Policy",
+     "publisher": "TikTok",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "TikTok is not directed at children under the age of 13.",
+     "publishedAt": "2025-07-08"
+    },
+    {
+     "id": "tiktok-3",
+     "packageName": "com.zhiliaoapp.musically",
+     "claimType": "VULNERABILITY",
+     "claim": "Microsoft reported a TikTok Android vulnerability (CVE-2022-28799) affecting both Android app flavors including com.zhiliaoapp.musically, and states it has been fixed with no evidence of in-the-wild exploitation.",
+     "sourceUrl": "https://www.microsoft.com/en-us/security/blog/2022/08/31/vulnerability-in-tiktok-android-app-could-lead-to-one-click-account-hijacking/",
+     "sourceTitle": "Vulnerability in TikTok Android app could lead to one-click account hijacking",
+     "publisher": "Microsoft Security",
+     "sourceTier": "ATTRIBUTED_DISCLOSURE",
+     "checkedAt": "2026-11-14",
+     "status": "RESOLVED",
+     "isDemo": false,
+     "quote": "has been fixed and we did not locate any evidence of in-the-wild exploitation",
+     "publishedAt": "2022-08-31",
+     "affectedVersions": "Not stated on page (page says both Android flavors, com.ss.android.ugc.trill and com.zhiliaoapp.musically, were affected)",
+     "response": "TikTok released a fix; no in-the-wild exploitation located by Microsoft."
+    },
+    {
+     "id": "tiktok-4",
+     "packageName": "com.zhiliaoapp.musically",
+     "claimType": "MINIMUM_AGE",
+     "claim": "TikTok's Terms of Service state the Services are only for people 13 years old and over.",
+     "sourceUrl": "https://www.tiktok.com/legal/page/row/terms-of-service/en",
+     "sourceTitle": "Terms of Service",
+     "publisher": "TikTok",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "The Services are only for people 13 years old and over",
+     "publishedAt": "2025-12-01"
+    },
+    {
+     "id": "tiktok-5",
+     "packageName": "com.zhiliaoapp.musically",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "TikTok's Guardian's Guide says accounts for teens under 16 do not have access to direct messaging.",
+     "sourceUrl": "https://www.tiktok.com/safety/en/tools-and-guides/guardians-guide",
+     "sourceTitle": "Guardian's Guide",
+     "publisher": "TikTok",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Accounts for teens under 16 years old don't have access to direct messaging features."
+    },
+    {
+     "id": "tiktok-6",
+     "packageName": "com.zhiliaoapp.musically",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "TikTok's Guardian's Guide says teens under 16 cannot change their comment permissions even with a public account.",
+     "sourceUrl": "https://www.tiktok.com/safety/en/tools-and-guides/guardians-guide",
+     "sourceTitle": "Guardian's Guide",
+     "publisher": "TikTok",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Even with a public account, teens under 16 can’t change their comment permissions"
+    },
+    {
+     "id": "tiktok-8",
+     "packageName": "com.zhiliaoapp.musically",
+     "claimType": "ENGAGEMENT_DESIGN",
+     "claim": "TikTok's youth safety page says push notifications are disabled overnight for teens, from 9pm for ages 13-15 and from 10pm for ages 16-17.",
+     "sourceUrl": "https://www.tiktok.com/safety/en/policies-and-engagement/protecting-teens",
+     "sourceTitle": "Youth safety and well-being",
+     "publisher": "TikTok",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Push notifications are disabled from 9pm for teens 13-15, and from 10pm for teens 16-17."
+    },
+    {
+     "id": "tiktok-9",
+     "packageName": "com.zhiliaoapp.musically",
+     "claimType": "MONETIZATION",
+     "claim": "TikTok's Virtual Items Policy says Coins can be purchased only by users at least 18 or the age of majority in their jurisdiction, whichever is older.",
+     "sourceUrl": "https://www.tiktok.com/legal/page/row/virtual-items/en",
+     "sourceTitle": "Virtual Items Policy",
+     "publisher": "TikTok",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Coins can be purchased from TikTok by users of the Platform who are at least 18 years old (or the age of majority in their jurisdiction, whichever is older).",
+     "publishedAt": "2026-01-22"
+    },
+    {
+     "id": "tiktok-11",
+     "packageName": "com.zhiliaoapp.musically",
+     "claimType": "CONTENT_POLICY",
+     "claim": "TikTok's Community Guidelines restrict LIVE sessions to users 18 and older when they contain content or behavior unsuitable for young people.",
+     "sourceUrl": "https://www.tiktok.com/community-guidelines/en/accounts-features",
+     "sourceTitle": "Accounts and Features",
+     "publisher": "TikTok",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "LIVE sessions are also restricted to 18 and older when they contain content or behavior that isn't suitable for young people.",
+     "publishedAt": "2026-09-24"
+    }
+   ],
+   "dimensions": [
+    {
+     "dimension": "PRIVACY",
+     "baseSeverity": 3.5,
+     "traits": [],
+     "evidenceIds": [
+      "tiktok-0",
+      "tiktok-2"
+     ],
+     "concern": "The Irish DPC found GDPR infringements concerning child users' data (2023) and fined TikTok EUR 345M; the privacy policy says the service is not directed at under-13s.",
+     "remainingRisk": "The decision concerns past practice; current default settings were not verified in this research.",
+     "parentAction": "Review the account's privacy settings together.",
+     "mitigations": []
+    },
+    {
+     "dimension": "SECURITY",
+     "baseSeverity": 2.0,
+     "traits": [],
+     "evidenceIds": [
+      "tiktok-3"
+     ],
+     "concern": "Microsoft reported one TikTok Android vulnerability (CVE-2022-28799) that the report says is fixed.",
+     "remainingRisk": "This is a single source about one issue. No other advisories were collected; the absence of other reports is not proof of good security.",
+     "parentAction": "Keep the app updated.",
+     "mitigations": []
+    },
+    {
+     "dimension": "STRANGER_CONTACT",
+     "baseSeverity": 3.5,
+     "traits": [],
+     "evidenceIds": [
+      "tiktok-5",
+      "tiktok-6"
+     ],
+     "concern": "Strangers can reach users through comments, duets and (for older teens) messages.",
+     "remainingRisk": "Direct messaging and comment limits apply only to accounts under 16; older teens' defaults were not verified.",
+     "parentAction": "Check who can comment and message on the account.",
+     "mitigations": [
+      {
+       "id": "tiktok-m1",
+       "dimension": "STRANGER_CONTACT",
+       "evidenceIds": [
+        "tiktok-5"
+       ],
+       "effectiveness": 0.35,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "TikTok says accounts for teens under 16 do not have direct messaging.",
+       "ageBands": [
+        "UNDER_13",
+        "AGE_13_15"
+       ]
+      },
+      {
+       "id": "tiktok-m2",
+       "dimension": "STRANGER_CONTACT",
+       "evidenceIds": [
+        "tiktok-6"
+       ],
+       "effectiveness": 0.1,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "TikTok says teens under 16 cannot change their comment permissions.",
+       "ageBands": [
+        "UNDER_13",
+        "AGE_13_15"
+       ]
+      }
+     ]
+    },
+    {
+     "dimension": "CONTENT",
+     "baseSeverity": 3.0,
+     "traits": [],
+     "evidenceIds": [
+      "tiktok-11"
+     ],
+     "concern": "User-generated video and LIVE content.",
+     "remainingRisk": "Only one content-policy source (LIVE restricted to 18+ when content is unsuitable for young people) was collected.",
+     "parentAction": "Use the app's content controls and watch together at first.",
+     "mitigations": [
+      {
+       "id": "tiktok-m3",
+       "dimension": "CONTENT",
+       "evidenceIds": [
+        "tiktok-11"
+       ],
+       "effectiveness": 0.15,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Community Guidelines restrict LIVE sessions with unsuitable content to users 18 and older."
+      }
+     ]
+    },
+    {
+     "dimension": "SPENDING",
+     "baseSeverity": 2.0,
+     "traits": [],
+     "evidenceIds": [
+      "tiktok-9"
+     ],
+     "concern": "Virtual Coins can be bought in the app.",
+     "remainingRisk": "The policy is the ROW version; US and EEA wording was not checked.",
+     "parentAction": "Keep payment methods off the device.",
+     "mitigations": [
+      {
+       "id": "tiktok-m4",
+       "dimension": "SPENDING",
+       "evidenceIds": [
+        "tiktok-9"
+       ],
+       "effectiveness": 0.4,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "TikTok's Virtual Items Policy says Coins can be purchased only by users 18 or older."
+      }
+     ]
+    },
+    {
+     "dimension": "ENGAGEMENT",
+     "baseSeverity": 3.5,
+     "traits": [],
+     "evidenceIds": [
+      "tiktok-8"
+     ],
+     "concern": "Short-video feeds are designed for continued viewing.",
+     "remainingRisk": "Only one engagement source (overnight notification quiet hours) was collected; screen-time prompts were not verified.",
+     "parentAction": "Agree on a daily limit.",
+     "mitigations": [
+      {
+       "id": "tiktok-m5",
+       "dimension": "ENGAGEMENT",
+       "evidenceIds": [
+        "tiktok-8"
+       ],
+       "effectiveness": 0.15,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Push notifications are disabled overnight for teens (from 9pm for 13-15, 10pm for 16-17).",
+       "ageBands": [
+        "AGE_13_15",
+        "AGE_16_17"
+       ]
+      }
+     ]
+    }
+   ],
+   "reviewThemes": [],
+   "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
+  },
+  {
+   "identity": {
+    "packageName": "com.roblox.client",
+    "developer": "Roblox Corporation",
+    "displayName": "Roblox",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.roblox.client"
+   },
+   "category": "Games",
+   "minimumAge": null,
+   "isDemo": false,
+   "evidence": [
+    {
+     "id": "roblox-0",
+     "packageName": "com.roblox.client",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "Roblox states that images and video used for Facial Age Estimation are deleted immediately after secure processing.",
+     "sourceUrl": "https://about.roblox.com/newsroom/2026/01/roblox-age-checks-required-to-chat",
+     "sourceTitle": "A New Era of Safety: Facial Age Checks Now Required to Chat on Roblox",
+     "publisher": "Roblox Corporation",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "This is why images and video used for Facial Age Estimation are deleted immediately after they’ve been securely processed.",
+     "publishedAt": "2026-01-07"
+    },
+    {
+     "id": "roblox-1",
+     "packageName": "com.roblox.client",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "Roblox says its Privacy Policy and Facial Media Capture Privacy Notice outline how personal data from age checks is protected, retained and used.",
+     "sourceUrl": "https://about.roblox.com/age-estimation",
+     "sourceTitle": "Facial Age Estimation for Safer Chat | Roblox",
+     "publisher": "Roblox Corporation",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Our Privacy Policy and Facial Media Capture Privacy Notice clearly outline the steps we take to protect your personal data, including how such data is retained and used."
+    },
+    {
+     "id": "roblox-2",
+     "packageName": "com.roblox.client",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Roblox states that parental consent is required for users younger than 9 to access chat features.",
+     "sourceUrl": "https://about.roblox.com/newsroom/2026/01/roblox-age-checks-required-to-chat",
+     "sourceTitle": "A New Era of Safety: Facial Age Checks Now Required to Chat on Roblox",
+     "publisher": "Roblox Corporation",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Parental consent is required for users younger than 9 to access chat features.",
+     "publishedAt": "2026-01-07"
+    },
+    {
+     "id": "roblox-3",
+     "packageName": "com.roblox.client",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Roblox states that age-based chat is designed to prevent children younger than 16 from communicating with adults.",
+     "sourceUrl": "https://about.roblox.com/newsroom/2026/01/roblox-age-checks-required-to-chat",
+     "sourceTitle": "A New Era of Safety: Facial Age Checks Now Required to Chat on Roblox",
+     "publisher": "Roblox Corporation",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Age-based chat is designed to prevent children younger than 16 from communicating with adults.",
+     "publishedAt": "2026-01-07"
+    },
+    {
+     "id": "roblox-4",
+     "packageName": "com.roblox.client",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Roblox states chat is disabled for users younger than 9, age checks are required to chat, and parents can adjust chat settings for children until they turn 16.",
+     "sourceUrl": "https://about.roblox.com/newsroom/2026/06/age-based-roblox-kids-and-select-accounts-now-globally-available",
+     "sourceTitle": "Age-Based Roblox Kids and Select Accounts Now Globally Available",
+     "publisher": "Roblox Corporation",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Chat remains disabled for users younger than 9, age-checks are required to chat, and parents can adjust standard chat settings for children until they turn 16.",
+     "publishedAt": "2026-06-16"
+    },
+    {
+     "id": "roblox-5",
+     "packageName": "com.roblox.client",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Roblox states that children under 13 cannot unblock users their parents have blocked.",
+     "sourceUrl": "https://about.roblox.com/newsroom/2025/04/new-parental-controls-on-roblox",
+     "sourceTitle": "New Tools for Parents to Personalize Their Child’s Experience on Roblox",
+     "publisher": "Roblox Corporation",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Children under the age of 13 cannot unblock users their parents have blocked.",
+     "publishedAt": "2025-04-02"
+    },
+    {
+     "id": "roblox-6",
+     "packageName": "com.roblox.client",
+     "claimType": "CONTENT_POLICY",
+     "claim": "Roblox states that users under 9 can by default only access Minimal or Mild content, and Moderate content only with parental consent.",
+     "sourceUrl": "https://about.roblox.com/newsroom/2024/11/major-updates-to-our-safety-systems-and-parental-controls",
+     "sourceTitle": "Major Updates to Our Safety Systems and Parental Controls",
+     "publisher": "Roblox Corporation",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Users under 9 can now only access “Minimal” or “Mild” content by default and can access “Moderate” content only with parental consent.",
+     "publishedAt": "2024-11-18"
+    },
+    {
+     "id": "roblox-7",
+     "packageName": "com.roblox.client",
+     "claimType": "CONTENT_POLICY",
+     "claim": "Roblox states that all games must follow its Community Standards and are moderated and monitored for violations regardless of rating.",
+     "sourceUrl": "https://about.roblox.com/safety-faqs",
+     "sourceTitle": "Roblox Safety FAQs | Roblox",
+     "publisher": "Roblox Corporation",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "All games, regardless of their rating, are required to follow our Community Standards"
+    },
+    {
+     "id": "roblox-8",
+     "packageName": "com.roblox.client",
+     "claimType": "MONETIZATION",
+     "claim": "Roblox states that Robux and Robux gift cards can be purchased on Roblox and through major retailers.",
+     "sourceUrl": "https://about.roblox.com/safety-faqs",
+     "sourceTitle": "Roblox Safety FAQs | Roblox",
+     "publisher": "Roblox Corporation",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Robux and Robux gift cards can be purchased on Roblox and through major retailers."
+    },
+    {
+     "id": "roblox-9",
+     "packageName": "com.roblox.client",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Roblox publishes a guide for setting notifications and monthly limits on how much a child can spend on Robux or experience subscriptions.",
+     "sourceUrl": "https://about.roblox.com/newsroom/2025/11/how-to-set-up-spending-limits-and-notifications-on-roblox",
+     "sourceTitle": "How to Set Up Spending Limits and Notifications on Roblox | Roblox",
+     "publisher": "Roblox Corporation",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Learn how to set up notifications and limits to how much your child can spend on Roblox, including Robux or subscriptions to individual experiences.",
+     "publishedAt": "2025-11-28"
+    },
+    {
+     "id": "roblox-10",
+     "packageName": "com.roblox.client",
+     "claimType": "ENGAGEMENT_DESIGN",
+     "claim": "Roblox states parents can set daily screen-time limits, after which the child cannot access Roblox until the next day.",
+     "sourceUrl": "https://about.roblox.com/newsroom/2024/11/major-updates-to-our-safety-systems-and-parental-controls",
+     "sourceTitle": "Major Updates to Our Safety Systems and Parental Controls",
+     "publisher": "Roblox Corporation",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Parents and caregivers can also set daily screen-time limits. Once the limit is reached, their child cannot access Roblox until the next day.",
+     "publishedAt": "2024-11-18"
+    },
+    {
+     "id": "roblox-11",
+     "packageName": "com.roblox.client",
+     "claimType": "ENGAGEMENT_DESIGN",
+     "claim": "Roblox states parents can set screen-time and spend limits for their child until the child turns 13.",
+     "sourceUrl": "https://about.roblox.com/newsroom/2026/06/age-based-roblox-kids-and-select-accounts-now-globally-available",
+     "sourceTitle": "Age-Based Roblox Kids and Select Accounts Now Globally Available",
+     "publisher": "Roblox Corporation",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Parents can also set screen-time and spend limits for their child until they turn 13.",
+     "publishedAt": "2026-06-16"
+    },
+    {
+     "id": "roblox-14",
+     "packageName": "com.roblox.client",
+     "claimType": "BREACH",
+     "claim": "BleepingComputer reported that data stolen from Roblox vendor FNTech's systems included conference attendees' full names, email addresses and IP addresses.",
+     "sourceUrl": "https://www.bleepingcomputer.com/news/security/roblox-vendor-data-breach-exposes-dev-conference-attendee-info/",
+     "sourceTitle": "Roblox vendor data breach exposes dev conference attendee info",
+     "publisher": "BleepingComputer",
+     "sourceTier": "NEWS_REPORT",
+     "checkedAt": "2026-11-14",
+     "status": "UNKNOWN",
+     "isDemo": false,
+     "quote": "The data stolen from FNTech's systems includes conference attendee's full names, email addresses, and IP addresses.",
+     "publishedAt": "2024-07-08"
+    }
+   ],
+   "dimensions": [
+    {
+     "dimension": "PRIVACY",
+     "baseSeverity": 2.5,
+     "traits": [],
+     "evidenceIds": [
+      "roblox-0",
+      "roblox-1"
+     ],
+     "concern": "Age checks can involve facial age estimation.",
+     "remainingRisk": "Roblox's general data collection was not assessed here; only the age-check media handling statement was verified.",
+     "parentAction": "Read Roblox's privacy notice before an age check.",
+     "mitigations": [
+      {
+       "id": "roblox-m1",
+       "dimension": "PRIVACY",
+       "evidenceIds": [
+        "roblox-0"
+       ],
+       "effectiveness": 0.15,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Roblox says images and video used for facial age estimation are deleted immediately after processing."
+      }
+     ]
+    },
+    {
+     "dimension": "SECURITY",
+     "baseSeverity": 2.0,
+     "traits": [],
+     "evidenceIds": [
+      "roblox-14"
+     ],
+     "concern": "A news report says a Roblox vendor (FNTech) was breached, exposing conference attendees' names, emails and IP addresses.",
+     "remainingRisk": "That concerns a vendor's systems, not Roblox's own, and only one news source was collected. No Roblox security advisory was found.",
+     "parentAction": "Use a unique password and enable 2-step verification.",
+     "mitigations": []
+    },
+    {
+     "dimension": "STRANGER_CONTACT",
+     "baseSeverity": 4.0,
+     "traits": [],
+     "evidenceIds": [
+      "roblox-2",
+      "roblox-3",
+      "roblox-4",
+      "roblox-5"
+     ],
+     "concern": "An open social platform where players can chat with others.",
+     "remainingRisk": "Protections are age-based; settings for older teens and how well age checks hold up were not verified.",
+     "parentAction": "Review chat settings and who your child can talk to.",
+     "mitigations": [
+      {
+       "id": "roblox-m2",
+       "dimension": "STRANGER_CONTACT",
+       "evidenceIds": [
+        "roblox-2",
+        "roblox-4"
+       ],
+       "effectiveness": 0.25,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Roblox says chat is disabled for users under 9 and age checks are required to chat.",
+       "ageBands": [
+        "UNDER_13",
+        "AGE_13_15"
+       ]
+      },
+      {
+       "id": "roblox-m3",
+       "dimension": "STRANGER_CONTACT",
+       "evidenceIds": [
+        "roblox-3"
+       ],
+       "effectiveness": 0.1,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Roblox says age-based chat is designed to stop children under 16 from communicating with adults.",
+       "ageBands": [
+        "UNDER_13",
+        "AGE_13_15"
+       ]
+      },
+      {
+       "id": "roblox-m4",
+       "dimension": "STRANGER_CONTACT",
+       "evidenceIds": [
+        "roblox-4"
+       ],
+       "effectiveness": 0.1,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Parents can adjust chat settings for children until they turn 16.",
+       "ageBands": [
+        "UNDER_13",
+        "AGE_13_15"
+       ]
+      }
+     ]
+    },
+    {
+     "dimension": "CONTENT",
+     "baseSeverity": 3.5,
+     "traits": [],
+     "evidenceIds": [
+      "roblox-6",
+      "roblox-7"
+     ],
+     "concern": "Most experiences are created by other users.",
+     "remainingRisk": "Maturity labels and moderation reduce but do not remove exposure; moderation effectiveness was not evaluated.",
+     "parentAction": "Choose experiences together and check maturity labels.",
+     "mitigations": [
+      {
+       "id": "roblox-m5",
+       "dimension": "CONTENT",
+       "evidenceIds": [
+        "roblox-6"
+       ],
+       "effectiveness": 0.3,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Under-9 users can by default only access Minimal or Mild content.",
+       "ageBands": [
+        "UNDER_13"
+       ]
+      },
+      {
+       "id": "roblox-m6",
+       "dimension": "CONTENT",
+       "evidenceIds": [
+        "roblox-7"
+       ],
+       "effectiveness": 0.15,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "All games must follow Roblox's Community Standards and are moderated."
+      }
+     ]
+    },
+    {
+     "dimension": "SPENDING",
+     "baseSeverity": 3.5,
+     "traits": [],
+     "evidenceIds": [
+      "roblox-8",
+      "roblox-9"
+     ],
+     "concern": "Robux can be bought on Roblox and through retailers.",
+     "remainingRisk": "Whether paid randomized items exist was not verified.",
+     "parentAction": "Turn on monthly spend limits and notifications.",
+     "mitigations": [
+      {
+       "id": "roblox-m7",
+       "dimension": "SPENDING",
+       "evidenceIds": [
+        "roblox-9"
+       ],
+       "effectiveness": 0.3,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Roblox publishes a guide for setting spending notifications and monthly limits."
+      }
+     ]
+    },
+    {
+     "dimension": "ENGAGEMENT",
+     "baseSeverity": 3.0,
+     "traits": [],
+     "evidenceIds": [
+      "roblox-10",
+      "roblox-11"
+     ],
+     "concern": "Game sessions can be long and social.",
+     "remainingRisk": "Screen-time limits are parent-set and only apply until the child turns 13.",
+     "parentAction": "Set a daily screen-time limit in parental controls.",
+     "mitigations": [
+      {
+       "id": "roblox-m8",
+       "dimension": "ENGAGEMENT",
+       "evidenceIds": [
+        "roblox-10"
+       ],
+       "effectiveness": 0.3,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Parents can set daily screen-time limits after which the child cannot access Roblox until the next day.",
+       "ageBands": [
+        "UNDER_13"
+       ]
+      }
+     ]
+    }
+   ],
+   "reviewThemes": [],
+   "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
+  },
+  {
+   "identity": {
+    "packageName": "com.instagram.android",
+    "developer": "Meta Platforms, Inc.",
+    "displayName": "Instagram",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.instagram.android"
+   },
+   "category": "Social",
+   "minimumAge": null,
+   "isDemo": false,
+   "evidence": [
+    {
+     "id": "instagram-2",
+     "packageName": "com.instagram.android",
+     "claimType": "REGULATORY_ACTION",
+     "claim": "The DPC inquiry concerned public disclosure of email addresses and/or phone numbers of children using the Instagram business account feature.",
+     "sourceUrl": "https://www.dataprotection.ie/en/news-media/press-releases/data-protection-commission-announces-decision-instagram-inquiry",
+     "sourceTitle": "Data Protection Commission announces decision in Instagram Inquiry",
+     "publisher": "Irish Data Protection Commission",
+     "sourceTier": "REGULATOR",
+     "checkedAt": "2026-11-14",
+     "status": "UNKNOWN",
+     "isDemo": false,
+     "quote": "the public disclosure of email addresses and/or phone numbers of children using the Instagram business account feature",
+     "publishedAt": "2022-09-15",
+     "eventDate": "2022-09-15"
+    },
+    {
+     "id": "instagram-3",
+     "packageName": "com.instagram.android",
+     "claimType": "REGULATORY_ACTION",
+     "claim": "The DPC inquiry also concerned a public-by-default setting for personal Instagram accounts of children.",
+     "sourceUrl": "https://www.dataprotection.ie/en/news-media/press-releases/data-protection-commission-announces-decision-instagram-inquiry",
+     "sourceTitle": "Data Protection Commission announces decision in Instagram Inquiry",
+     "publisher": "Irish Data Protection Commission",
+     "sourceTier": "REGULATOR",
+     "checkedAt": "2026-11-14",
+     "status": "UNKNOWN",
+     "isDemo": false,
+     "quote": "the Instagram business account feature and a public-by-default setting for personal Instagram accounts of children",
+     "publishedAt": "2022-09-15",
+     "eventDate": "2022-09-15"
+    },
+    {
+     "id": "instagram-4",
+     "packageName": "com.instagram.android",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Teen Accounts are private by default, requiring teens to accept new followers.",
+     "sourceUrl": "https://about.fb.com/news/2024/09/instagram-teen-accounts/",
+     "sourceTitle": "Introducing Instagram Teen Accounts: Built-In Protections for Teens, Peace of Mind for Parents",
+     "publisher": "Meta Platforms",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "With default private accounts, teens need to accept new followers and people who don’t follow them",
+     "publishedAt": "2024-09-17"
+    },
+    {
+     "id": "instagram-5",
+     "packageName": "com.instagram.android",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Teens can only be messaged by people they follow or are already connected to.",
+     "sourceUrl": "https://about.fb.com/news/2024/09/instagram-teen-accounts/",
+     "sourceTitle": "Introducing Instagram Teen Accounts: Built-In Protections for Teens, Peace of Mind for Parents",
+     "publisher": "Meta Platforms",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "so they can only be messaged by people they follow or are already connected to",
+     "publishedAt": "2024-09-17"
+    },
+    {
+     "id": "instagram-6",
+     "packageName": "com.instagram.android",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Teens can only be tagged or mentioned by people they follow.",
+     "sourceUrl": "https://about.fb.com/news/2024/09/instagram-teen-accounts/",
+     "sourceTitle": "Introducing Instagram Teen Accounts: Built-In Protections for Teens, Peace of Mind for Parents",
+     "publisher": "Meta Platforms",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Teens can only be tagged or mentioned by people they follow. We’ll also automatically turn on",
+     "publishedAt": "2024-09-17"
+    },
+    {
+     "id": "instagram-7",
+     "packageName": "com.instagram.android",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Under-16 teens need a parent's permission to make built-in protections less strict, via parental supervision.",
+     "sourceUrl": "https://about.fb.com/news/2024/09/instagram-teen-accounts/",
+     "sourceTitle": "Introducing Instagram Teen Accounts: Built-In Protections for Teens, Peace of Mind for Parents",
+     "publisher": "Meta Platforms",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Teens under 16 will need a parent’s permission to change any of the built-in protections to be less strict",
+     "publishedAt": "2024-09-17"
+    },
+    {
+     "id": "instagram-9",
+     "packageName": "com.instagram.android",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Teens are automatically placed into the most restrictive setting of Instagram's sensitive content control.",
+     "sourceUrl": "https://about.fb.com/news/2024/09/instagram-teen-accounts/",
+     "sourceTitle": "Introducing Instagram Teen Accounts: Built-In Protections for Teens, Peace of Mind for Parents",
+     "publisher": "Meta Platforms",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Teens will automatically be placed into the most restrictive setting of our sensitive content control",
+     "publishedAt": "2024-09-17"
+    },
+    {
+     "id": "instagram-11",
+     "packageName": "com.instagram.android",
+     "claimType": "CONTENT_POLICY",
+     "claim": "Meta says under-18 teens are placed into an updated 13+ setting that they cannot opt out of without parental permission.",
+     "sourceUrl": "https://about.fb.com/news/2025/10/instagram-teen-accounts-pg-13-ratings/",
+     "sourceTitle": "Instagram Teen Accounts Will Be Inspired by 13+ Movie Ratings Criteria and Parent Feedback",
+     "publisher": "Meta Platforms",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "placed into an updated 13+ setting, and they won't be able to opt out without a parent's permission.",
+     "publishedAt": "2025-10-14"
+    },
+    {
+     "id": "instagram-12",
+     "packageName": "com.instagram.android",
+     "claimType": "MONETIZATION",
+     "claim": "Meta stated that from February 2023 advertisers could only use age and location to reach teens.",
+     "sourceUrl": "https://about.fb.com/news/2023/01/age-appropriate-ads-for-teens/",
+     "sourceTitle": "Continuing to Create Age-Appropriate Ad Experiences for Teens",
+     "publisher": "Meta Platforms",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Beginning in February, advertisers will only be able to use age and location to reach teens",
+     "publishedAt": "2023-01-10"
+    },
+    {
+     "id": "instagram-13",
+     "packageName": "com.instagram.android",
+     "claimType": "ENGAGEMENT_DESIGN",
+     "claim": "Sleep mode for teens mutes notifications between 10 PM and 7 AM.",
+     "sourceUrl": "https://about.fb.com/news/2024/09/instagram-teen-accounts/",
+     "sourceTitle": "Introducing Instagram Teen Accounts: Built-In Protections for Teens, Peace of Mind for Parents",
+     "publisher": "Meta Platforms",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Sleep mode will be turned on between 10 PM and 7 AM, which will mute notifications overnight",
+     "publishedAt": "2024-09-17"
+    },
+    {
+     "id": "instagram-14",
+     "packageName": "com.instagram.android",
+     "claimType": "ENGAGEMENT_DESIGN",
+     "claim": "Teens get notifications to leave the app after 60 minutes each day.",
+     "sourceUrl": "https://about.fb.com/news/2024/09/instagram-teen-accounts/",
+     "sourceTitle": "Introducing Instagram Teen Accounts: Built-In Protections for Teens, Peace of Mind for Parents",
+     "publisher": "Meta Platforms",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Teens will get notifications telling them to leave the app after 60 minutes each day.",
+     "publishedAt": "2024-09-17"
+    },
+    {
+     "id": "instagram-1",
+     "packageName": "com.instagram.android",
+     "claimType": "REGULATORY_ACTION",
+     "claim": "The Irish DPC announced that the fine imposed on Meta Platforms Ireland Limited (Instagram) totals EUR 405 million.",
+     "sourceUrl": "https://www.dataprotection.ie/en/news-media/press-releases/data-protection-commission-announces-decision-instagram-inquiry",
+     "sourceTitle": "Data Protection Commission announces decision in Instagram Inquiry",
+     "publisher": "Irish Data Protection Commission",
+     "sourceTier": "REGULATOR",
+     "checkedAt": "2026-11-14",
+     "status": "UNKNOWN",
+     "isDemo": false,
+     "quote": "the fine imposed on Meta Platforms Ireland Limited (Instagram) totals €405 million, including a fine of €20 million",
+     "publishedAt": "2022-09-15",
+     "eventDate": "2022-09-02",
+     "response": "Corrective measures imposed by the DPC; Meta stated intent to appeal (appeal statement not on the fetched DPC page)"
+    },
+    {
+     "id": "instagram-8",
+     "packageName": "com.instagram.android",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Meta states it restricted adults from starting private chats with teens they are not connected to on Instagram and Messenger in 2021.",
+     "sourceUrl": "https://about.fb.com/news/2026/01/metas-record-protecting-teens-supporting-parents/",
+     "sourceTitle": "Beyond the Headlines: Meta’s Record of Protecting Teens and Supporting Parents",
+     "publisher": "Meta Platforms",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "In 2021, we restricted adults from starting private chats with teens they're not connected to on Instagram and Messenger.",
+     "publishedAt": "2026-01-16"
+    }
+   ],
+   "dimensions": [
+    {
+     "dimension": "PRIVACY",
+     "baseSeverity": 3.5,
+     "traits": [],
+     "evidenceIds": [
+      "instagram-2",
+      "instagram-3"
+     ],
+     "concern": "The Irish DPC fined Meta EUR 405M over public disclosure of children's contact details on business accounts and public-by-default children's accounts (decision 2022).",
+     "remainingRisk": "The fine concerns past practice; the appeal status was not verified.",
+     "parentAction": "Check the account is set to private.",
+     "mitigations": [
+      {
+       "id": "instagram-m1",
+       "dimension": "PRIVACY",
+       "evidenceIds": [
+        "instagram-4"
+       ],
+       "effectiveness": 0.3,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Teen Accounts are private by default and require teens to accept new followers.",
+       "ageBands": [
+        "AGE_13_15",
+        "AGE_16_17"
+       ]
+      }
+     ]
+    },
+    {
+     "dimension": "STRANGER_CONTACT",
+     "baseSeverity": 3.5,
+     "traits": [],
+     "evidenceIds": [
+      "instagram-4",
+      "instagram-5",
+      "instagram-6",
+      "instagram-7"
+     ],
+     "concern": "Strangers can try to follow, message and tag users.",
+     "remainingRisk": "Defaults apply to Teen Accounts; whether a given account has been set up as one was not verified on this device.",
+     "parentAction": "Confirm the account is a Teen Account and supervision is on.",
+     "mitigations": [
+      {
+       "id": "instagram-m2",
+       "dimension": "STRANGER_CONTACT",
+       "evidenceIds": [
+        "instagram-5"
+       ],
+       "effectiveness": 0.3,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Teens can only be messaged by people they follow or are connected to.",
+       "ageBands": [
+        "AGE_13_15",
+        "AGE_16_17"
+       ]
+      },
+      {
+       "id": "instagram-m3",
+       "dimension": "STRANGER_CONTACT",
+       "evidenceIds": [
+        "instagram-6"
+       ],
+       "effectiveness": 0.1,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Teens can only be tagged or mentioned by people they follow.",
+       "ageBands": [
+        "AGE_13_15",
+        "AGE_16_17"
+       ]
+      },
+      {
+       "id": "instagram-m4",
+       "dimension": "STRANGER_CONTACT",
+       "evidenceIds": [
+        "instagram-7"
+       ],
+       "effectiveness": 0.1,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Under-16 teens need a parent's permission to loosen built-in protections.",
+       "ageBands": [
+        "AGE_13_15"
+       ]
+      }
+     ]
+    },
+    {
+     "dimension": "CONTENT",
+     "baseSeverity": 3.0,
+     "traits": [],
+     "evidenceIds": [
+      "instagram-9",
+      "instagram-11"
+     ],
+     "concern": "Feeds can surface sensitive content.",
+     "remainingRisk": "Filtering is automated and imperfect.",
+     "parentAction": "Review sensitive-content settings together.",
+     "mitigations": [
+      {
+       "id": "instagram-m5",
+       "dimension": "CONTENT",
+       "evidenceIds": [
+        "instagram-9",
+        "instagram-11"
+       ],
+       "effectiveness": 0.3,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Teens are placed in the most restrictive sensitive-content setting and cannot opt out without parental permission.",
+       "ageBands": [
+        "AGE_13_15",
+        "AGE_16_17"
+       ]
+      }
+     ]
+    },
+    {
+     "dimension": "SPENDING",
+     "baseSeverity": 2.5,
+     "traits": [],
+     "evidenceIds": [
+      "instagram-12"
+     ],
+     "concern": "Advertising reaches teens.",
+     "remainingRisk": "Only the ad-targeting restriction was verified.",
+     "parentAction": "Review ad settings.",
+     "mitigations": [
+      {
+       "id": "instagram-m6",
+       "dimension": "SPENDING",
+       "evidenceIds": [
+        "instagram-12"
+       ],
+       "effectiveness": 0.2,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "From February 2023 advertisers could only use age and location to reach teens.",
+       "ageBands": [
+        "AGE_13_15",
+        "AGE_16_17"
+       ]
+      }
+     ]
+    },
+    {
+     "dimension": "ENGAGEMENT",
+     "baseSeverity": 3.5,
+     "traits": [],
+     "evidenceIds": [
+      "instagram-13",
+      "instagram-14"
+     ],
+     "concern": "Feeds are designed for repeated use.",
+     "remainingRisk": "Teens can dismiss the reminders.",
+     "parentAction": "Agree on a daily time limit.",
+     "mitigations": [
+      {
+       "id": "instagram-m7",
+       "dimension": "ENGAGEMENT",
+       "evidenceIds": [
+        "instagram-13"
+       ],
+       "effectiveness": 0.15,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Sleep mode mutes teen notifications from 10 PM to 7 AM.",
+       "ageBands": [
+        "AGE_13_15",
+        "AGE_16_17"
+       ]
+      },
+      {
+       "id": "instagram-m8",
+       "dimension": "ENGAGEMENT",
+       "evidenceIds": [
+        "instagram-14"
+       ],
+       "effectiveness": 0.1,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Teens get a notification to leave the app after 60 minutes each day.",
+       "ageBands": [
+        "AGE_13_15",
+        "AGE_16_17"
+       ]
+      }
+     ]
+    }
+   ],
+   "reviewThemes": [],
+   "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
+  },
+  {
+   "identity": {
+    "packageName": "com.discord",
+    "developer": "Discord Inc.",
+    "displayName": "Discord",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.discord"
+   },
+   "category": "Messaging",
+   "minimumAge": 13,
+   "isDemo": false,
+   "evidence": [
+    {
+     "id": "discord-0",
+     "packageName": "com.discord",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "Discord's privacy policy says it collects information about the device used to access the services.",
+     "sourceUrl": "https://discord.com/privacy",
+     "sourceTitle": "Discord Privacy Policy",
+     "publisher": "Discord Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "We collect information about the device you are using to access the services.",
+     "publishedAt": "2025-08-29"
+    },
+    {
+     "id": "discord-1",
+     "packageName": "com.discord",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "Discord's privacy policy says it may require additional information to verify a user's age in some cases.",
+     "sourceUrl": "https://discord.com/privacy",
+     "sourceTitle": "Discord Privacy Policy",
+     "publisher": "Discord Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "In some cases, we may require additional information to verify your age.",
+     "publishedAt": "2025-08-29"
+    },
+    {
+     "id": "discord-2",
+     "packageName": "com.discord",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "Discord's privacy policy states it does not make money from selling personal information to third parties.",
+     "sourceUrl": "https://discord.com/privacy",
+     "sourceTitle": "Discord Privacy Policy",
+     "publisher": "Discord Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "We don’t make money from selling your personal information to third parties.",
+     "publishedAt": "2025-08-29"
+    },
+    {
+     "id": "discord-3",
+     "packageName": "com.discord",
+     "claimType": "BREACH",
+     "claim": "Discord stated that approximately 70,000 users may have had government-ID photos exposed in an incident involving a third-party customer service provider.",
+     "sourceUrl": "https://discord.com/press-releases/update-on-security-incident-involving-third-party-customer-service",
+     "sourceTitle": "Update on a Security Incident Involving Third-Party Customer Service",
+     "publisher": "Discord Inc.",
+     "sourceTier": "OFFICIAL_ADVISORY",
+     "checkedAt": "2026-11-14",
+     "status": "UNKNOWN",
+     "isDemo": false,
+     "quote": "we have identified approximately 70,000 users that may have had government-ID photos exposed",
+     "publishedAt": "2025-10-03",
+     "response": "Discord says it revoked the provider's access to its ticketing system and is working with law enforcement; the page states the investigation is continuing."
+    },
+    {
+     "id": "discord-4",
+     "packageName": "com.discord",
+     "claimType": "BREACH",
+     "claim": "Discord attributed the incident to a breach of third-party service provider 5CA, which it used for customer service.",
+     "sourceUrl": "https://discord.com/press-releases/update-on-security-incident-involving-third-party-customer-service",
+     "sourceTitle": "Update on a Security Incident Involving Third-Party Customer Service",
+     "publisher": "Discord Inc.",
+     "sourceTier": "OFFICIAL_ADVISORY",
+     "checkedAt": "2026-11-14",
+     "status": "UNKNOWN",
+     "isDemo": false,
+     "quote": "a breach of a third party service provider, 5CA, that we used to support our customer service efforts",
+     "publishedAt": "2025-10-03",
+     "response": "We immediately revoked the customer support provider’s access to our ticketing system and continue to investigate this matter"
+    },
+    {
+     "id": "discord-5",
+     "packageName": "com.discord",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Discord says everyone starts with its safety features turned on regardless of age.",
+     "sourceUrl": "https://discord.com/safety/how-discord-is-building-safer-experiences-for-teens",
+     "sourceTitle": "A Safer Discord by Default: New Teen Safety Updates",
+     "publisher": "Discord Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Everyone starts with our robust safety features turned on, regardless of age.",
+     "publishedAt": "2026-02-09"
+    },
+    {
+     "id": "discord-6",
+     "packageName": "com.discord",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Discord says users not confirmed as adults cannot change these safety settings.",
+     "sourceUrl": "https://discord.com/safety/how-discord-is-building-safer-experiences-for-teens",
+     "sourceTitle": "A Safer Discord by Default: New Teen Safety Updates",
+     "publisher": "Discord Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Unless a user is confirmed to be an adult, these safety settings stay in place and can’t be changed.",
+     "publishedAt": "2026-02-09"
+    },
+    {
+     "id": "discord-7",
+     "packageName": "com.discord",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Discord describes friend request warning prompts for requests from users people may not know.",
+     "sourceUrl": "https://discord.com/press-releases/discord-launches-teen-by-default-settings-globally",
+     "sourceTitle": "Discord Launches Teen-by-Default Settings Globally",
+     "publisher": "Discord Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "People will receive warning prompts for friend requests from users they may not know.",
+     "publishedAt": "2026-02-09"
+    },
+    {
+     "id": "discord-10",
+     "packageName": "com.discord",
+     "claimType": "CONTENT_POLICY",
+     "claim": "Discord says adults must confirm their age to unblur sensitive content or turn off the setting.",
+     "sourceUrl": "https://discord.com/press-releases/discord-launches-teen-by-default-settings-globally",
+     "sourceTitle": "Discord Launches Teen-by-Default Settings Globally",
+     "publisher": "Discord Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Discord users will need to be age-assured as adults in order to unblur sensitive content or turn off the setting.",
+     "publishedAt": "2026-02-09"
+    },
+    {
+     "id": "discord-11",
+     "packageName": "com.discord",
+     "claimType": "CONTENT_POLICY",
+     "claim": "Discord states it prevents users under 18 from accessing age-restricted spaces.",
+     "sourceUrl": "https://discord.com/safety/360043653552-age-restricted-content-on-discord",
+     "sourceTitle": "Age-Restricted Content Policy",
+     "publisher": "Discord Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "To support this, we prevent users under 18 from accessing age-restricted spaces on Discord.",
+     "publishedAt": "2022-05-12"
+    },
+    {
+     "id": "discord-12",
+     "packageName": "com.discord",
+     "claimType": "CONTENT_POLICY",
+     "claim": "Discord says sensitive content filters give teens controls to blur or block unwanted content.",
+     "sourceUrl": "https://discord.com/safety/commitment-to-teen-child-safety",
+     "sourceTitle": "Discord’s Commitment to Teen and Child Safety",
+     "publisher": "Discord Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Additionally, sensitive content filters provide additional controls for teens to blur or block unwanted content.",
+     "publishedAt": "2023-07-11"
+    },
+    {
+     "id": "discord-13",
+     "packageName": "com.discord",
+     "claimType": "MONETIZATION",
+     "claim": "Discord's terms say it does not charge a fee for basic functionality of its services.",
+     "sourceUrl": "https://discord.com/terms",
+     "sourceTitle": "Discord Terms of Service",
+     "publisher": "Discord Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "We won’t charge you a fee to use the basic functionality of our services",
+     "publishedAt": "2025-08-29"
+    },
+    {
+     "id": "discord-14",
+     "packageName": "com.discord",
+     "claimType": "MINIMUM_AGE",
+     "claim": "Discord's terms state its services are not designed for or directed toward users under 13.",
+     "sourceUrl": "https://discord.com/terms",
+     "sourceTitle": "Discord Terms of Service",
+     "publisher": "Discord Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Our services are not designed for nor directed towards users under the age of 13.",
+     "publishedAt": "2025-08-29"
+    }
+   ],
+   "dimensions": [
+    {
+     "dimension": "PRIVACY",
+     "baseSeverity": 3.0,
+     "traits": [],
+     "evidenceIds": [
+      "discord-0",
+      "discord-1",
+      "discord-2"
+     ],
+     "concern": "Collects device information and may require extra information to verify age.",
+     "remainingRisk": "Retention and sharing practices were not assessed.",
+     "parentAction": "Review what age verification requires before starting it.",
+     "mitigations": []
+    },
+    {
+     "dimension": "SECURITY",
+     "baseSeverity": 3.5,
+     "traits": [],
+     "evidenceIds": [
+      "discord-3",
+      "discord-4"
+     ],
+     "concern": "Discord says about 70,000 users may have had government-ID photos exposed after a breach at a customer-service vendor (5CA).",
+     "remainingRisk": "Discord's page states the investigation was continuing; the final outcome was not verified.",
+     "parentAction": "If the child submitted an ID, watch for misuse.",
+     "mitigations": []
+    },
+    {
+     "dimension": "STRANGER_CONTACT",
+     "baseSeverity": 3.5,
+     "traits": [],
+     "evidenceIds": [
+      "discord-5",
+      "discord-6",
+      "discord-7"
+     ],
+     "concern": "Direct messages and servers connect users with people they may not know.",
+     "remainingRisk": "Teen defaults depend on the account's age being confirmed as under 18.",
+     "parentAction": "Review who can message the child and join the same servers.",
+     "mitigations": [
+      {
+       "id": "discord-m1",
+       "dimension": "STRANGER_CONTACT",
+       "evidenceIds": [
+        "discord-5",
+        "discord-6"
+       ],
+       "effectiveness": 0.35,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Safety features start on, and users not confirmed as adults cannot change them."
+      },
+      {
+       "id": "discord-m2",
+       "dimension": "STRANGER_CONTACT",
+       "evidenceIds": [
+        "discord-7"
+       ],
+       "effectiveness": 0.1,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Friend-request warnings appear for requests from people users may not know."
+      }
+     ]
+    },
+    {
+     "dimension": "CONTENT",
+     "baseSeverity": 3.0,
+     "traits": [],
+     "evidenceIds": [
+      "discord-10",
+      "discord-11",
+      "discord-12"
+     ],
+     "concern": "Servers can host sensitive content.",
+     "remainingRisk": "Filters are automated and imperfect.",
+     "parentAction": "Keep sensitive-content filters on.",
+     "mitigations": [
+      {
+       "id": "discord-m3",
+       "dimension": "CONTENT",
+       "evidenceIds": [
+        "discord-10",
+        "discord-12"
+       ],
+       "effectiveness": 0.25,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Sensitive content is blurred by default; adults must confirm age to unblur."
+      },
+      {
+       "id": "discord-m4",
+       "dimension": "CONTENT",
+       "evidenceIds": [
+        "discord-11"
+       ],
+       "effectiveness": 0.15,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Under-18 users are prevented from accessing age-restricted spaces.",
+       "ageBands": [
+        "AGE_13_15",
+        "AGE_16_17",
+        "UNDER_13"
+       ]
+      }
+     ]
+    },
+    {
+     "dimension": "SPENDING",
+     "baseSeverity": 1.5,
+     "traits": [],
+     "evidenceIds": [
+      "discord-13"
+     ],
+     "concern": "Optional paid features exist.",
+     "remainingRisk": "Only the 'basic features are free' terms statement was verified.",
+     "parentAction": "Do not store a card on the child's account.",
+     "mitigations": []
+    }
+   ],
+   "reviewThemes": [],
+   "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
+  },
+  {
+   "identity": {
+    "packageName": "com.duolingo",
+    "developer": "Duolingo, Inc.",
+    "displayName": "Duolingo",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.duolingo"
+   },
+   "category": "Education",
+   "minimumAge": null,
+   "isDemo": false,
+   "evidence": [
+    {
+     "id": "duolingo-0",
+     "packageName": "com.duolingo",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "Duolingo's privacy policy says Child Users may create an account with a username not tied to their real name instead of an email address.",
+     "sourceUrl": "https://www.duolingo.com/privacy",
+     "sourceTitle": "Privacy - Duolingo (Privacy Policy)",
+     "publisher": "Duolingo, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Child Users are permitted to create a Duolingo account, but instead of using an email address, we ask them to register using a username that is not tied to their real name.",
+     "publishedAt": "2026-05-26"
+    },
+    {
+     "id": "duolingo-1",
+     "packageName": "com.duolingo",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "Duolingo's privacy policy states that under COPPA it collects personal information from children under 13 solely to perform internal operations of the Service.",
+     "sourceUrl": "https://www.duolingo.com/privacy",
+     "sourceTitle": "Privacy - Duolingo (Privacy Policy)",
+     "publisher": "Duolingo, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Duolingo collects personal information from children under the age of 13 for the sole purpose of performing internal operations of the Service.",
+     "publishedAt": "2026-05-26"
+    },
+    {
+     "id": "duolingo-2",
+     "packageName": "com.duolingo",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "Duolingo's privacy policy states that by default a user's Profile is public and visible to other users and anyone on the Internet.",
+     "sourceUrl": "https://www.duolingo.com/privacy",
+     "sourceTitle": "Privacy - Duolingo (Privacy Policy)",
+     "publisher": "Duolingo, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "By default, your Profile is public, and visible to other Duolingo users and anyone else on the Internet.",
+     "publishedAt": "2026-05-26"
+    },
+    {
+     "id": "duolingo-3",
+     "packageName": "com.duolingo",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Duolingo's privacy policy states Child Users can search for or be found by other users only via an exact username or a referral link.",
+     "sourceUrl": "https://www.duolingo.com/privacy",
+     "sourceTitle": "Privacy - Duolingo (Privacy Policy)",
+     "publisher": "Duolingo, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Child Users can search for other users, or be searched for by other users, but only by providing an exact username or a referral link.",
+     "publishedAt": "2026-05-26"
+    },
+    {
+     "id": "duolingo-4",
+     "packageName": "com.duolingo",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Duolingo's privacy policy states a Child User's username is replaced with a random fake name to all other users on the leaderboard.",
+     "sourceUrl": "https://www.duolingo.com/privacy",
+     "sourceTitle": "Privacy - Duolingo (Privacy Policy)",
+     "publisher": "Duolingo, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "The Child User’s username will be replaced with a random fake name to all other users in the leaderboard.",
+     "publishedAt": "2026-05-26"
+    },
+    {
+     "id": "duolingo-5",
+     "packageName": "com.duolingo",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Duolingo's help center explains that reporting a user alerts Duolingo that the user may have violated community guidelines, which could lead to account removal.",
+     "sourceUrl": "https://www.duolingo.com/help/find-follow-and-block-users",
+     "sourceTitle": "Help Center - How do I find, follow, and block users on Duolingo?",
+     "publisher": "Duolingo, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Reporting someone means you’re alerting Duolingo that the user may have violated community guidelines, which could mean their account will be removed."
+    },
+    {
+     "id": "duolingo-6",
+     "packageName": "com.duolingo",
+     "claimType": "CONTENT_POLICY",
+     "claim": "Duolingo's Community Guidelines state that harassment and hurtful content will not be tolerated.",
+     "sourceUrl": "https://www.duolingo.com/guidelines",
+     "sourceTitle": "Community Guidelines - Duolingo",
+     "publisher": "Duolingo, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Duolingo is a safe place for learners of all backgrounds. Harassment and hurtful content will not be tolerated."
+    },
+    {
+     "id": "duolingo-7",
+     "packageName": "com.duolingo",
+     "claimType": "MONETIZATION",
+     "claim": "Duolingo's terms state that auto-renewing subscriptions automatically renew for an equivalent period after the initial period.",
+     "sourceUrl": "https://www.duolingo.com/terms",
+     "sourceTitle": "Terms - Duolingo (Terms and Conditions of Service)",
+     "publisher": "Duolingo, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "After your initial subscription period, and again after any subsequent subscription period, your subscription will automatically renew for an additional equivalent period.",
+     "publishedAt": "2025-09-08"
+    },
+    {
+     "id": "duolingo-8",
+     "packageName": "com.duolingo",
+     "claimType": "MONETIZATION",
+     "claim": "Duolingo's terms state users may purchase virtual currency, including virtual gems, with real-world money.",
+     "sourceUrl": "https://www.duolingo.com/terms",
+     "sourceTitle": "Terms - Duolingo (Terms and Conditions of Service)",
+     "publisher": "Duolingo, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "In the Service, you may purchase, with “real world” money, a limited, personal, non-transferable, non-sublicensable, revocable license to use (a) “virtual currency,” including but not limited to virtual gems, solely for use in the Service",
+     "publishedAt": "2025-09-08"
+    },
+    {
+     "id": "duolingo-10",
+     "packageName": "com.duolingo",
+     "claimType": "BREACH",
+     "claim": "BleepingComputer reported that Duolingo confirmed to TheRecord that 2.6 million user records were scraped from public profile information, and that it was investigating whether further precautions were needed.",
+     "sourceUrl": "https://www.bleepingcomputer.com/news/security/scraped-data-of-26-million-duolingo-users-released-on-hacking-forum/",
+     "sourceTitle": "Scraped data of 2.6 million Duolingo users released on hacking forum",
+     "publisher": "BleepingComputer",
+     "sourceTier": "NEWS_REPORT",
+     "checkedAt": "2026-11-14",
+     "status": "UNKNOWN",
+     "isDemo": false,
+     "quote": "DuoLingo confirmed to TheRecord that it was scraped from public profile information and that they were investigating whether further precautions should be taken.",
+     "publishedAt": "2023-08-22",
+     "eventDate": "2023-08-21",
+     "response": "Duolingo said it was investigating whether further precautions should be taken; no remediation stated in the source."
+    },
+    {
+     "id": "duolingo-11",
+     "packageName": "com.duolingo",
+     "claimType": "VULNERABILITY",
+     "claim": "BleepingComputer reported that an exposed API used for the scraping was still openly available at publication, after its abuse was reported to Duolingo in January 2023.",
+     "sourceUrl": "https://www.bleepingcomputer.com/news/security/scraped-data-of-26-million-duolingo-users-released-on-hacking-forum/",
+     "sourceTitle": "Scraped data of 2.6 million Duolingo users released on hacking forum",
+     "publisher": "BleepingComputer",
+     "sourceTier": "NEWS_REPORT",
+     "checkedAt": "2026-11-14",
+     "status": "UNKNOWN",
+     "isDemo": false,
+     "quote": "BleepingComputer has confirmed that this API is still openly available to anyone on the web, even after its abuse was reported to DuoLingo in January.",
+     "publishedAt": "2023-08-22",
+     "eventDate": "2023-08-21",
+     "response": "BleepingComputer contacted Duolingo about why the API was still public and received no reply at publication; later status not established."
+    },
+    {
+     "id": "duolingo-13",
+     "packageName": "com.duolingo",
+     "claimType": "MINIMUM_AGE",
+     "claim": "The European Commission's Better Internet for Kids guide states Duolingo has no minimum age, with under-digital-consent-age users registering using a parent's email address.",
+     "sourceUrl": "https://better-internet-for-kids.europa.eu/en/guide-to-apps/duolingo",
+     "sourceTitle": "Duolingo (Better Internet for Kids, Guide to apps)",
+     "publisher": "European Commission, Better Internet for Kids",
+     "sourceTier": "OFFICIAL_ADVISORY",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Duolingo has no minimum age to use the app, but children under the age of digital consent are permitted to create a user account with their parent’s email address"
+    }
+   ],
+   "dimensions": [
+    {
+     "dimension": "PRIVACY",
+     "baseSeverity": 2.5,
+     "traits": [],
+     "evidenceIds": [
+      "duolingo-0",
+      "duolingo-1",
+      "duolingo-2"
+     ],
+     "concern": "Profiles are public by default; children's data is collected under COPPA for internal operations only.",
+     "remainingRisk": "Only the privacy policy was collected; practices for older teens were not assessed.",
+     "parentAction": "Make the profile private.",
+     "mitigations": [
+      {
+       "id": "duolingo-m1",
+       "dimension": "PRIVACY",
+       "evidenceIds": [
+        "duolingo-0",
+        "duolingo-1"
+       ],
+       "effectiveness": 0.2,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Child users may sign up with a username not tied to their real name; data from under-13s is collected solely for internal operations.",
+       "ageBands": [
+        "UNDER_13"
+       ]
+      }
+     ]
+    },
+    {
+     "dimension": "SECURITY",
+     "baseSeverity": 3.0,
+     "traits": [],
+     "evidenceIds": [
+      "duolingo-10",
+      "duolingo-11"
+     ],
+     "concern": "A news report says about 2.6 million user records were scraped from public profiles through an exposed API (2023).",
+     "remainingRisk": "The report says the API was still open at publication; whether it was later closed was not verified. Sources are news reports, not Duolingo or a regulator.",
+     "parentAction": "Use a unique password.",
+     "mitigations": []
+    },
+    {
+     "dimension": "STRANGER_CONTACT",
+     "baseSeverity": 2.5,
+     "traits": [
+      "PUBLIC_PROFILE_DEFAULT"
+     ],
+     "evidenceIds": [
+      "duolingo-2",
+      "duolingo-3",
+      "duolingo-4",
+      "duolingo-5"
+     ],
+     "concern": "Public profiles, leaderboards and follows make users visible to others.",
+     "remainingRisk": "Protections described are for child users; their precise age scope was not reconciled with the help center.",
+     "parentAction": "Keep the profile private and review who follows the child.",
+     "mitigations": [
+      {
+       "id": "duolingo-m2",
+       "dimension": "STRANGER_CONTACT",
+       "evidenceIds": [
+        "duolingo-3"
+       ],
+       "effectiveness": 0.3,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Child users can be found only by exact username or referral link.",
+       "ageBands": [
+        "UNDER_13"
+       ]
+      },
+      {
+       "id": "duolingo-m3",
+       "dimension": "STRANGER_CONTACT",
+       "evidenceIds": [
+        "duolingo-4"
+       ],
+       "effectiveness": 0.2,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Child users are shown under a random fake name on leaderboards.",
+       "ageBands": [
+        "UNDER_13"
+       ]
+      }
+     ]
+    },
+    {
+     "dimension": "CONTENT",
+     "baseSeverity": 2.0,
+     "traits": [],
+     "evidenceIds": [
+      "duolingo-6"
+     ],
+     "concern": "Limited user-generated content.",
+     "remainingRisk": "Only a community-guidelines statement was collected.",
+     "parentAction": "Review community features together.",
+     "mitigations": []
+    },
+    {
+     "dimension": "SPENDING",
+     "baseSeverity": 3.0,
+     "traits": [],
+     "evidenceIds": [
+      "duolingo-7",
+      "duolingo-8"
+     ],
+     "concern": "Subscriptions auto-renew and gems can be bought with real money.",
+     "remainingRisk": "Practices for purchases by minors were not found.",
+     "parentAction": "Do not store a card; check subscriptions regularly.",
+     "mitigations": []
+    }
+   ],
+   "reviewThemes": [],
+   "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
+  },
+  {
+   "identity": {
+    "packageName": "com.whatsapp",
+    "developer": "WhatsApp LLC",
+    "displayName": "WhatsApp",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.whatsapp"
+   },
+   "category": "Messaging",
+   "minimumAge": null,
+   "isDemo": false,
+   "evidence": [
+    {
+     "id": "whatsapp-8",
+     "packageName": "com.whatsapp",
+     "claimType": "REGULATORY_ACTION",
+     "claim": "The Irish Data Protection Commission imposed a EUR 225 million fine on WhatsApp following a binding EDPB decision.",
+     "sourceUrl": "https://www.dataprotection.ie/en/news-media/press-releases/data-protection-commission-announces-decision-whatsapp-inquiry",
+     "sourceTitle": "Data Protection Commission announces decision in WhatsApp inquiry",
+     "publisher": "Irish Data Protection Commission",
+     "sourceTier": "REGULATOR",
+     "checkedAt": "2026-11-14",
+     "status": "UNKNOWN",
+     "isDemo": false,
+     "quote": "following this reassessment the DPC has imposed a fine of €225 million on WhatsApp",
+     "publishedAt": "2021-09-02",
+     "eventDate": "2021-09-02"
+    }
+   ],
+   "dimensions": [],
+   "reviewThemes": [],
+   "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed. Most WhatsApp help-center and policy pages could not be fetched for verification, so only one claim is included."
+  }
+ ]
+}

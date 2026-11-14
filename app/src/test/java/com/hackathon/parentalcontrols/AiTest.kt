@@ -26,7 +26,7 @@ class AiTest {
         var calls = 0; var lastPrompt = ""
         override val modelVersion = "m1"
         override val isConfigured get() = configured
-        override suspend fun generate(prompt: String, system: String): String { lastPrompt = prompt; return behavior(++calls) }
+        override suspend fun generate(prompt: String, system: String, grounded: Boolean): String { lastPrompt = prompt; return behavior(++calls) }
     }
 
     @Test fun acceptsValidOutputAndFencedJson() {
@@ -113,5 +113,25 @@ class AiTest {
         ExplanationService(FakeProvider { good() }).explain(app, assessment, req, true)
         assertEquals(before, assessment)
         assertEquals(setOf("summary", "risks", "mitigations", "unknowns", "disclaimer"), (0 until AiExplanationPayload.serializer().descriptor.elementsCount).map { AiExplanationPayload.serializer().descriptor.getElementName(it) }.toSet())
+    }
+}
+
+class RelevanceTest {
+    private val ids = setOf("a-1", "a-2")
+    private fun ok(raw: String) = RelevanceValidator.validate(raw, ids).isSuccess
+    @Test fun acceptsValid() = assertTrue(ok("""{"items":[{"evidenceId":"a-1","verdict":"POSSIBLY_OUTDATED","reason":"newer policy","newerSourceUrl":"https://x.example/p"},{"evidenceId":"a-2","verdict":"UNSURE","reason":"could not confirm"}]}"""))
+    @Test fun rejectsBad() {
+        assertFalse(ok("nope"))
+        assertFalse(ok("""{"items":[{"evidenceId":"ghost","verdict":"CURRENT","reason":"r"}]}"""))
+        assertFalse(ok("""{"items":[{"evidenceId":"a-1","verdict":"CURRENT","reason":"r"},{"evidenceId":"a-1","verdict":"CURRENT","reason":"r"}]}"""))
+        assertFalse(ok("""{"items":[{"evidenceId":"a-1","verdict":"MAYBE","reason":"r"}]}"""))
+        assertFalse(ok("""{"items":[{"evidenceId":"a-1","verdict":"CURRENT","reason":""}]}"""))
+        assertFalse(ok("""{"items":[{"evidenceId":"a-1","verdict":"POSSIBLY_OUTDATED","reason":"r","newerSourceUrl":"javascript:alert(1)"}]}"""))
+        assertFalse(ok("""{"items":[{"evidenceId":"a-1","verdict":"CURRENT","reason":"r","score":1}]}"""))
+    }
+    @Test fun freshnessRuleIsDeterministic() {
+        val app = CatalogParser.parse(File("src/main/assets/catalog/demo_catalog.json").readText()).apps.first()
+        assertTrue(EvidenceFreshness.reviewDue(app.evidence, java.time.LocalDate.parse("2026-11-14")).isEmpty())
+        assertEquals(app.evidence.size, EvidenceFreshness.reviewDue(app.evidence, java.time.LocalDate.parse("2027-06-01")).size)
     }
 }

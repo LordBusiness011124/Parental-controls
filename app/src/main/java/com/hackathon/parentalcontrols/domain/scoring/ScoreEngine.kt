@@ -87,7 +87,7 @@ class ScoreEngine(private val rubric: Rubric = Rubric.V1) {
         val credited = mutableListOf<Mitigation>()
         val rejected = mutableListOf<RejectedMitigation>()
         for (m in input.mitigations) {
-            val reason = mitigationRejection(m, d, evidence, kind)
+            val reason = mitigationRejection(m, d, evidence, kind, age)
             if (reason == null) credited += m else rejected += RejectedMitigation(m.id, reason)
         }
         val effectiveness = credited.sumOf { it.effectiveness }.coerceIn(0.0, MAX_MITIGATION)
@@ -99,9 +99,10 @@ class ScoreEngine(private val rubric: Rubric = Rubric.V1) {
         )
     }
 
-    private fun mitigationRejection(m: Mitigation, d: Dimension, ev: Map<String, Evidence>, kind: AssessmentKind): String? = when {
+    private fun mitigationRejection(m: Mitigation, d: Dimension, ev: Map<String, Evidence>, kind: AssessmentKind, age: AgeBand): String? = when {
         m.dimension != d -> "Applies to a different dimension; cannot offset this one."
         !m.applicable -> "Not applicable to this app/age."
+        m.ageBands != null && age !in m.ageBands -> "Does not apply to the ${age.label} age band."
         m.effectiveness !in 0.0..MAX_MITIGATION -> "Effectiveness outside 0–$MAX_MITIGATION."
         m.explanation.isBlank() -> "Missing explanation."
         m.evidenceIds.isEmpty() || m.evidenceIds.any { it !in ev } -> "Missing or unknown evidence ID."
@@ -122,8 +123,14 @@ class ScoreEngine(private val rubric: Rubric = Rubric.V1) {
         if (quality < 0.7) reasons += "Source quality is mixed or low."
         if (freshness < 0.8) reasons += "Some evidence is stale (checked over 180 days ago)."
         if (disputed > 0) reasons += "$disputed piece(s) of evidence are disputed."
-        val value = coverage * quality * freshness * penalty
-        val level = when { value >= 0.65 -> ConfidenceLevel.HIGH; value >= 0.4 -> ConfidenceLevel.MEDIUM; else -> ConfidenceLevel.LOW }
+        val adequate = results.filter { it.adequate }
+        val thin = adequate.count { it.evidenceIds.size < 2 }
+        val depth = if (adequate.isEmpty()) 1.0 else 1.0 - 0.25 * thin / adequate.size
+        if (thin > 0) reasons += "$thin dimension(s) rest on a single source."
+        val value = coverage * quality * freshness * penalty * depth
+        var level = when { value >= 0.75 -> ConfidenceLevel.HIGH; value >= 0.45 -> ConfidenceLevel.MEDIUM; else -> ConfidenceLevel.LOW }
+        // Unassessed dimensions can never coexist with HIGH confidence.
+        if (coverage < 1.0 && level == ConfidenceLevel.HIGH) level = ConfidenceLevel.MEDIUM
         reasons += "Absence of reported incidents is not proof of good security."
         return Confidence(level, value, reasons)
     }

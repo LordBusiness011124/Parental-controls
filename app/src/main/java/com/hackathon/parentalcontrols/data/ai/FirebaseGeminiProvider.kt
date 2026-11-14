@@ -6,6 +6,7 @@ import com.google.firebase.FirebaseApp
 import com.google.firebase.FirebaseOptions
 import com.google.firebase.ai.ai
 import com.google.firebase.ai.type.GenerativeBackend
+import com.google.firebase.ai.type.Tool
 import com.google.firebase.ai.type.content
 import com.google.firebase.ai.type.generationConfig
 import com.google.firebase.appcheck.FirebaseAppCheck
@@ -38,12 +39,13 @@ class FirebaseGeminiProvider(private val context: Context) : AiExplanationProvid
         a
     }
 
-    override suspend fun generate(prompt: String, system: String): String {
+    override suspend fun generate(prompt: String, system: String, grounded: Boolean): String {
         val firebase = checkNotNull(app) { "AI is not configured" }
         val model = Firebase.ai(firebase, backend = GenerativeBackend.googleAI()).generativeModel(
             modelName = BuildConfig.GEMINI_MODEL,
-            generationConfig = generationConfig { responseMimeType = "application/json"; temperature = 0.2f; maxOutputTokens = 1200 },
+            generationConfig = generationConfig { if (!grounded) responseMimeType = "application/json"; temperature = 0.2f; maxOutputTokens = 1500 },
             systemInstruction = content { text(system) },
+            tools = if (grounded) listOf(Tool.googleSearch()) else null,
         )
         return model.generateContent(prompt).text ?: error("Empty response")
     }

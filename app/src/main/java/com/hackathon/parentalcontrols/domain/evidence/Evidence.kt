@@ -54,7 +54,8 @@ data class Evidence(
     val sourceTitle: String,
     val publisher: String,
     val sourceTier: SourceTier,
-    @Serializable(LocalDateSerializer::class) val publishedAt: LocalDate,
+    /** Null when the source shows no date; never invented. */
+    @Serializable(LocalDateSerializer::class) val publishedAt: LocalDate? = null,
     @Serializable(LocalDateSerializer::class) val checkedAt: LocalDate,
     /** Incidents: when it happened, distinct from publication. */
     @Serializable(LocalDateSerializer::class) val eventDate: LocalDate? = null,
@@ -62,6 +63,8 @@ data class Evidence(
     val response: String? = null,
     val status: EvidenceStatus = EvidenceStatus.NOT_APPLICABLE,
     val isDemo: Boolean = false,
+    /** Exact text copied from the source that supports [claim]; machine-checked against the page when curated. */
+    val quote: String? = null,
 )
 
 enum class VerificationState(val label: String, val creditedInBaseline: Boolean) {
@@ -81,6 +84,8 @@ data class Mitigation(
     val applicable: Boolean = true,
     val verificationState: VerificationState,
     val explanation: String,
+    /** Null = applies to every age band. */
+    val ageBands: Set<com.hackathon.parentalcontrols.domain.profile.AgeBand>? = null,
 )
 
 @Serializable
@@ -120,6 +125,8 @@ data class CatalogApp(
     val evidence: List<Evidence>,
     val dimensions: List<DimensionInput>,
     val reviewThemes: List<ReviewTheme> = emptyList(),
+    /** Provenance of severity numbers, shown on the report. */
+    val assessmentNote: String? = null,
 )
 
 @Serializable

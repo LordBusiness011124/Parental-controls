@@ -55,6 +55,7 @@ fun ReportScreen(app: CatalogApp, age: AgeBand, container: com.hackathon.parenta
         TextButton(onClick = onBack) { Text("‹ Back") }
         Text(app.identity.displayName, style = MaterialTheme.typography.headlineSmall)
         if (app.isDemo) Banner("FICTIONAL DEMO DATA. This app and its sources do not exist. Do not rely on it.")
+        else app.assessmentNote?.let { Banner(it) }
         Text("${app.category} · developer ${app.identity.developer} · assessed for ages ${age.label}")
 
         ScoreHeader(baseline)
@@ -72,7 +73,7 @@ fun ReportScreen(app: CatalogApp, age: AgeBand, container: com.hackathon.parenta
         baseline.dimensionResults.forEach { r -> RiskCard(app, r, evidenceById, uri::openUri) }
 
         Section("Incident timeline")
-        val incidents = app.evidence.filter { it.claimType.isIncident }.sortedByDescending { it.eventDate ?: it.publishedAt }
+        val incidents = app.evidence.filter { it.claimType.isIncident }.sortedByDescending { it.eventDate ?: it.publishedAt ?: java.time.LocalDate.MIN }
         if (incidents.isEmpty()) Text("No incidents in the sources checked. This is not proof of good security.")
         incidents.forEach { IncidentRow(it, uri::openUri) }
 
@@ -90,6 +91,8 @@ fun ReportScreen(app: CatalogApp, age: AgeBand, container: com.hackathon.parenta
         }
 
         ExplanationSection(app, baseline, container)
+
+        FreshnessSection(app, container)
 
         Section("Recommended actions")
         baseline.dimensionResults.mapNotNull { r -> app.dimensions.firstOrNull { it.dimension == r.dimension }?.parentAction }.forEach { Text("• $it") }
@@ -162,6 +165,7 @@ fun ReportScreen(app: CatalogApp, age: AgeBand, container: com.hackathon.parenta
             Text("Evidence:", style = MaterialTheme.typography.labelMedium)
             r.evidenceIds.mapNotNull(ev::get).forEach { e ->
                 Text("• [${e.sourceTier.label}] ${e.claim}", style = MaterialTheme.typography.bodySmall)
+                e.quote?.let { q -> Text("Source text: “$q”", style = MaterialTheme.typography.bodySmall) }
                 TextButton(onClick = { open(e.sourceUrl) }) { Text("${e.publisher}: ${e.sourceTitle} (checked ${e.checkedAt})") }
             }
         }
@@ -173,7 +177,7 @@ fun ReportScreen(app: CatalogApp, age: AgeBand, container: com.hackathon.parenta
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text("${e.claimType.label} · status: ${e.status.label}", style = MaterialTheme.typography.titleSmall)
             Text(e.claim)
-            Text("Event: ${e.eventDate ?: "unknown"} · published ${e.publishedAt} · versions: ${e.affectedVersions ?: "unknown"}", style = MaterialTheme.typography.bodySmall)
+            Text("Event: ${e.eventDate ?: "unknown"} · published ${e.publishedAt ?: "date not shown by source"} · versions: ${e.affectedVersions ?: "unknown"}", style = MaterialTheme.typography.bodySmall)
             e.response?.let { Text("Response: $it", style = MaterialTheme.typography.bodySmall) }
             if (e.claimType == ClaimType.ALLEGATION) Text("An allegation is not a confirmed incident.", style = MaterialTheme.typography.bodySmall)
             TextButton(onClick = { open(e.sourceUrl) }) { Text("${e.publisher}: ${e.sourceTitle}") }

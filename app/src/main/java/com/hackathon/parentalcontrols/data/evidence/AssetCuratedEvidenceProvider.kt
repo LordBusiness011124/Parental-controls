@@ -9,7 +9,7 @@ import kotlinx.serialization.json.Json
 
 /** Loads bundled catalogs. Real and demo evidence live in separate files; demo entries carry isDemo=true. */
 class AssetCuratedEvidenceProvider(private val context: Context) : CuratedEvidenceProvider {
-    private val files = listOf("catalog/demo_catalog.json")
+    private val files = listOf("catalog/real_catalog.json", "catalog/demo_catalog.json")
     private var cached: Catalog? = null
 
     override suspend fun catalog(): Catalog = cached ?: withContext(Dispatchers.IO) {

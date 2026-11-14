@@ -7,6 +7,7 @@ enum class AlertType(val label: String) {
     EVIDENCE_UPDATED("Evidence updated"),
     PERMISSION_CHANGED("Permission change"),
     NEW_APP_INSTALLED("New app visible on device"),
+    EVIDENCE_REVIEW_SUGGESTED("Evidence may be outdated (AI suggestion, unverified)"),
 }
 
 /** Acknowledgement ("I have seen this") is separate from resolution ("I dealt with it"). */
