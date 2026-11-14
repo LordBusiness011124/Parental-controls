@@ -15,7 +15,7 @@ The safety score is an **explainable product heuristic**, not a probability of h
 | Permission inspection and change alerts | Works on emulator against real installed apps. |
 | Gemini explanations | Code complete and unit-tested with a fake provider. **Never run against live Gemini** (no Firebase project). |
 | Play link sharing | Works on emulator. |
-| Real, researched app reports | **Started.** Six real apps researched on 2026-11-14 from primary sources; only claims whose quote was machine-checked against the source page are included. TikTok and Roblox have all six dimensions covered and get a score; Instagram, Discord and Duolingo are missing one dimension and show *Insufficient evidence*; WhatsApp has 1 verifiable claim (Meta blocks automated fetching). Three clearly labeled **fictional** demo apps remain for the offline demo. |
+| Real, researched app reports | **Started.** Six real apps researched on 2026-11-14 from primary sources; only claims whose quote was machine-checked against the source page are included. TikTok, Roblox, Instagram, Discord and Duolingo have all six dimensions covered and get a score (each dimension rests on only 1-4 sources; confidence stays at MEDIUM or below). WhatsApp has 1 verifiable claim (Meta blocks automated fetching) and shows *Insufficient evidence*. Three clearly labeled **fictional** demo apps remain for the offline demo. |
 | Evidence freshness check | Age-based check always works. The AI "check with web search" button is code-complete but **never run against live Gemini**. |
 
 ## Build and run

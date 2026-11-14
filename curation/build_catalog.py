@@ -15,7 +15,12 @@ NOTE = ("Real app, researched from the cited sources on 2026-11-14 (each quote m
         "Dimensions without verified evidence are left unassessed rather than guessed.")
 
 def load(app):
+    """Base research file plus any supplementary '<app>_*.verified.json' files, appended in name order
+    (their evidence indexes continue after the base file's)."""
     d = json.load(open(os.path.join(ROOT, "research", f"{app}.verified.json")))
+    for f in sorted(os.listdir(os.path.join(ROOT, "research"))):
+        if f.startswith(app + "_") and f.endswith(".verified.json"):
+            d["evidence"] += json.load(open(os.path.join(ROOT, "research", f)))["evidence"]
     return d
 
 def ev_obj(pkg, prefix, i, e):
@@ -99,10 +104,12 @@ def roblox(ids):
 apps.append(build("roblox", "com.roblox.client", "roblox", "Roblox", "Roblox Corporation", "https://play.google.com/store/apps/details?id=com.roblox.client", "Games", None,
                   [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14], roblox))
 
-# ---- Instagram: SECURITY not assessed (its only verified regulator item is about children's data, i.e. privacy) -> no score.
+# ---- Instagram: SECURITY from the 2026 account-takeover disclosure (news report of Meta's filing). The 2022 DPC fine is treated as privacy.
 def instagram(ids):
     p = "instagram"
     return [
+     dim("SECURITY", 3.5, ids(15, 16), "Meta told the Maine Attorney General that a bug in its High Touch Support account-recovery tool let attackers take over Instagram accounts; 20,225 people were potentially affected (reported June 2026).",
+         "These are news reports relaying Meta's disclosure; the final resolution was not verified. The absence of other incidents is not proof of good security.", "Turn on two-factor authentication and review login activity.", []),
      dim("PRIVACY", 3.5, ids(2, 3), "The Irish DPC fined Meta EUR 405M over public disclosure of children's contact details on business accounts and public-by-default children's accounts (decision 2022).",
          "The fine concerns past practice; the appeal status was not verified.", "Check the account is set to private.",
          [mit(p, 1, "PRIVACY", ids(4), 0.3, ON, "Teen Accounts are private by default and require teens to accept new followers.", [T, O])]),
@@ -119,9 +126,9 @@ def instagram(ids):
           mit(p, 8, "ENGAGEMENT", ids(14), 0.1, ON, "Teens get a notification to leave the app after 60 minutes each day.", [T, O])]),
     ]
 apps.append(build("instagram", "com.instagram.android", "instagram", "Instagram", "Meta Platforms, Inc.", "https://play.google.com/store/apps/details?id=com.instagram.android", "Social", None,
-                  [2, 3, 4, 5, 6, 7, 9, 11, 12, 13, 14, 1, 8], instagram))
+                  [2, 3, 4, 5, 6, 7, 9, 11, 12, 13, 14, 1, 8, 15, 16], instagram))
 
-# ---- Discord: ENGAGEMENT not assessed (no verified source) -> no score.
+# ---- Discord: ENGAGEMENT rests on statements of intent plus a reporting feature; no control was verified.
 def discord(ids):
     p = "discord"
     return [
@@ -135,11 +142,13 @@ def discord(ids):
          [mit(p, 3, "CONTENT", ids(10, 12), 0.25, ON, "Sensitive content is blurred by default; adults must confirm age to unblur."),
           mit(p, 4, "CONTENT", ids(11), 0.15, ON, "Under-18 users are prevented from accessing age-restricted spaces.", [T, O, U13])]),
      dim("SPENDING", 1.5, ids(13), "Optional paid features exist.", "Only the 'basic features are free' terms statement was verified.", "Do not store a card on the child's account.", []),
+     dim("ENGAGEMENT", 3.0, ids(15, 16, 17), "Always-on chat and voice. Discord says it is still considering time-management and screen-time approaches for teens, and Family Center shows guardians a teen's total call minutes.",
+         "No verified time-limit or quiet-hours feature was found; Family Center reports call minutes but does not limit them.", "Agree family rules about time; use Family Center to see call minutes.", []),
     ]
 apps.append(build("discord", "com.discord", "discord", "Discord", "Discord Inc.", "https://play.google.com/store/apps/details?id=com.discord", "Messaging", 13,
-                  [0, 1, 2, 3, 4, 5, 6, 7, 10, 11, 12, 13, 14], discord))
+                  [0, 1, 2, 3, 4, 5, 6, 7, 10, 11, 12, 13, 14, 15, 16, 17], discord))
 
-# ---- Duolingo: ENGAGEMENT not assessed. No hard minimum age stated by Duolingo itself.
+# ---- Duolingo: no hard minimum age stated by Duolingo itself. ENGAGEMENT rests on one blog post about streaks.
 def duolingo(ids):
     p = "duolingo"
     return [
@@ -153,9 +162,11 @@ def duolingo(ids):
          traits=["PUBLIC_PROFILE_DEFAULT"]),
      dim("CONTENT", 2.0, ids(6), "Limited user-generated content.", "Only a community-guidelines statement was collected.", "Review community features together.", []),
      dim("SPENDING", 3.0, ids(7, 8), "Subscriptions auto-renew and gems can be bought with real money.", "Practices for purchases by minors were not found.", "Do not store a card; check subscriptions regularly.", []),
+     dim("ENGAGEMENT", 3.5, ids(14, 15, 16), "Duolingo describes streaks as a number meant to hold learners accountable to practicing every day, and offers Streak Freezes to protect a streak.",
+         "No verified source on turning reminders off or on parental time limits was found.", "Talk about streak pressure and agree a daily time budget.", []),
     ]
 apps.append(build("duolingo", "com.duolingo", "duolingo", "Duolingo", "Duolingo, Inc.", "https://play.google.com/store/apps/details?id=com.duolingo", "Education", None,
-                  [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 13], duolingo))
+                  [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 13, 14, 15, 16], duolingo))
 
 # ---- WhatsApp: only 1 of 16 claims could be machine-verified (Meta blocks automated fetching). Not assessed.
 w = load("whatsapp")

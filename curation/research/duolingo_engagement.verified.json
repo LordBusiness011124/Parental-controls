@@ -1,0 +1,56 @@
+{
+ "app": "Duolingo",
+ "package": "com.duolingo",
+ "uncoveredDimensions": [],
+ "notes": "Official help center (support.duolingo.com redirects to JS-only duolingo.com/help) returned no text, so no notification-off or parental time-limit evidence was verified. Only the official Duolingo blog streak article was fetched. Quotes came via WebFetch's summarizing model and may not be byte-exact; machine-check them.",
+ "evidence": [
+  {
+   "dimension": "ENGAGEMENT",
+   "claimType": "ENGAGEMENT_DESIGN",
+   "claim": "Duolingo describes the streak as a measurable number meant to hold learners accountable to practicing every day.",
+   "quote": "Your streak is a tangible, measurable number that holds you accountable to practicing every single day",
+   "sourceUrl": "https://blog.duolingo.com/how-duolingo-streak-builds-habit/",
+   "sourceTitle": "The habit-building research behind your Duolingo streak",
+   "publisher": "Duolingo",
+   "sourceTier": "DEVELOPER_DOC",
+   "publishedAt": "2022-01-31",
+   "eventDate": null,
+   "status": "NOT_APPLICABLE",
+   "checkedAt": "2026-11-14",
+   "verification": "VERIFIED",
+   "verifyNote": ""
+  },
+  {
+   "dimension": "ENGAGEMENT",
+   "claimType": "ENGAGEMENT_DESIGN",
+   "claim": "Duolingo offers a Streak Freeze that lets a learner pause their streak for a day.",
+   "quote": "The Streak Freeze, which allows you to hit pause on your streak for a day",
+   "sourceUrl": "https://blog.duolingo.com/how-duolingo-streak-builds-habit/",
+   "sourceTitle": "The habit-building research behind your Duolingo streak",
+   "publisher": "Duolingo",
+   "sourceTier": "DEVELOPER_DOC",
+   "publishedAt": "2022-01-31",
+   "eventDate": null,
+   "status": "NOT_APPLICABLE",
+   "checkedAt": "2026-11-14",
+   "verification": "VERIFIED",
+   "verifyNote": ""
+  },
+  {
+   "dimension": "ENGAGEMENT",
+   "claimType": "ENGAGEMENT_DESIGN",
+   "claim": "Learners can equip up to two Streak Freezes at a time to protect their streak.",
+   "quote": "Learners can equip up to two Streak Freezes at a time to protect their streak",
+   "sourceUrl": "https://blog.duolingo.com/how-duolingo-streak-builds-habit/",
+   "sourceTitle": "The habit-building research behind your Duolingo streak",
+   "publisher": "Duolingo",
+   "sourceTier": "DEVELOPER_DOC",
+   "publishedAt": "2022-01-31",
+   "eventDate": null,
+   "status": "NOT_APPLICABLE",
+   "checkedAt": "2026-11-14",
+   "verification": "VERIFIED",
+   "verifyNote": ""
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "app": "Discord",
+ "package": "com.discord",
+ "uncoveredDimensions": [],
+ "notes": "support.discord.com returned HTTP 403 to automated fetch, so Family Center downtime/notification help pages were not verified and are omitted. Quotes come from WebFetch extraction output, not raw HTML; machine-check may fail if the extractor altered text.",
+ "evidence": [
+  {
+   "dimension": "ENGAGEMENT",
+   "claimType": "ENGAGEMENT_DESIGN",
+   "claim": "Discord says it is considering how to approach time management and screen time in developmentally appropriate ways for teens.",
+   "quote": "How do we think about time management and screen time in developmentally appropriate ways?",
+   "sourceUrl": "https://discord.com/safety/fall-winter-2025",
+   "sourceTitle": "Discord's Fall and Winter 2025 Teen Wellbeing Journey",
+   "publisher": "Discord",
+   "sourceTier": "DEVELOPER_DOC",
+   "publishedAt": "2025-12-18",
+   "eventDate": null,
+   "status": "NOT_APPLICABLE",
+   "checkedAt": "2026-11-14",
+   "verification": "VERIFIED",
+   "verifyNote": ""
+  },
+  {
+   "dimension": "ENGAGEMENT",
+   "claimType": "ENGAGEMENT_DESIGN",
+   "claim": "Discord states it heard requests for better time management tools alongside age-adaptive features (no specific release named).",
+   "quote": "We heard your requests for age-adaptive features, better time management tools",
+   "sourceUrl": "https://discord.com/safety/fall-winter-2025",
+   "sourceTitle": "Discord's Fall and Winter 2025 Teen Wellbeing Journey",
+   "publisher": "Discord",
+   "sourceTier": "DEVELOPER_DOC",
+   "publishedAt": "2025-12-18",
+   "eventDate": null,
+   "status": "NOT_APPLICABLE",
+   "checkedAt": "2026-11-14",
+   "verification": "VERIFIED",
+   "verifyNote": ""
+  },
+  {
+   "dimension": "ENGAGEMENT",
+   "claimType": "SAFETY_FEATURE",
+   "claim": "Family Center shows guardians a teen's total call minutes in the last week, including voice and video calls in DMs.",
+   "quote": "Total minutes spent on calls in the last week, including voice and video calls in Direct Messages (DMs),",
+   "sourceUrl": "https://discord.com/safety/family-center-is-getting-an-update",
+   "sourceTitle": "Discord Family Center Update: New Safety Tools for Teens & Guardians",
+   "publisher": "Discord",
+   "sourceTier": "DEVELOPER_DOC",
+   "publishedAt": "2025-11-05",
+   "eventDate": null,
+   "status": "NOT_APPLICABLE",
+   "checkedAt": "2026-11-14",
+   "verification": "VERIFIED",
+   "verifyNote": ""
+  }
+ ]
+}

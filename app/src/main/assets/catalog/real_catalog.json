@@ -895,9 +895,56 @@
      "isDemo": false,
      "quote": "In 2021, we restricted adults from starting private chats with teens they're not connected to on Instagram and Messenger.",
      "publishedAt": "2026-01-16"
+    },
+    {
+     "id": "instagram-15",
+     "packageName": "com.instagram.android",
+     "claimType": "VULNERABILITY",
+     "claim": "Meta's disclosure to the Maine Attorney General said a bug in a code path used by its High Touch Support account-recovery tool failed to verify the requester's email, so password reset links went to unassociated emails and accounts without 2FA could be taken over.",
+     "sourceUrl": "https://www.securityweek.com/meta-says-20000-instagram-accounts-hacked-via-ai-tool-abuse/",
+     "sourceTitle": "Meta Says 20,000 Instagram Accounts Hacked via AI Tool Abuse",
+     "publisher": "SecurityWeek",
+     "sourceTier": "NEWS_REPORT",
+     "checkedAt": "2026-11-14",
+     "status": "UNKNOWN",
+     "isDemo": false,
+     "quote": "the system incorrectly sent a password reset link to that unassociated email rather than rejecting the request. This allowed unauthorized third parties to receive a password reset link for accounts they did not own.",
+     "publishedAt": "2026-06-08",
+     "eventDate": "2026-05-31",
+     "response": "Meta disabled the tool, invalidated the reset links, reset passwords of affected accounts and enrolled them in a mandatory security checkpoint."
+    },
+    {
+     "id": "instagram-16",
+     "packageName": "com.instagram.android",
+     "claimType": "BREACH",
+     "claim": "Meta told the Maine Attorney General's Office that 20,225 individuals were potentially affected by the account takeovers, a number it said could be smaller.",
+     "sourceUrl": "https://www.securityweek.com/meta-says-20000-instagram-accounts-hacked-via-ai-tool-abuse/",
+     "sourceTitle": "Meta Says 20,000 Instagram Accounts Hacked via AI Tool Abuse",
+     "publisher": "SecurityWeek",
+     "sourceTier": "NEWS_REPORT",
+     "checkedAt": "2026-11-14",
+     "status": "UNKNOWN",
+     "isDemo": false,
+     "quote": "telling the Maine Attorney General’s Office that the total number of potentially affected individuals is 20,225.",
+     "publishedAt": "2026-06-08",
+     "eventDate": "2026-05-31",
+     "response": "Meta said it intends to notify potentially impacted users, recommend they review account security settings and enable 2FA; the abused tool stays disabled until the vulnerability is fixed."
     }
    ],
    "dimensions": [
+    {
+     "dimension": "SECURITY",
+     "baseSeverity": 3.5,
+     "traits": [],
+     "evidenceIds": [
+      "instagram-15",
+      "instagram-16"
+     ],
+     "concern": "Meta told the Maine Attorney General that a bug in its High Touch Support account-recovery tool let attackers take over Instagram accounts; 20,225 people were potentially affected (reported June 2026).",
+     "remainingRisk": "These are news reports relaying Meta's disclosure; the final resolution was not verified. The absence of other incidents is not proof of good security.",
+     "parentAction": "Turn on two-factor authentication and review login activity.",
+     "mitigations": []
+    },
     {
      "dimension": "PRIVACY",
      "baseSeverity": 3.5,
@@ -1292,6 +1339,51 @@
      "isDemo": false,
      "quote": "Our services are not designed for nor directed towards users under the age of 13.",
      "publishedAt": "2025-08-29"
+    },
+    {
+     "id": "discord-15",
+     "packageName": "com.discord",
+     "claimType": "ENGAGEMENT_DESIGN",
+     "claim": "Discord says it is considering how to approach time management and screen time in developmentally appropriate ways for teens.",
+     "sourceUrl": "https://discord.com/safety/fall-winter-2025",
+     "sourceTitle": "Discord's Fall and Winter 2025 Teen Wellbeing Journey",
+     "publisher": "Discord",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "How do we think about time management and screen time in developmentally appropriate ways?",
+     "publishedAt": "2025-12-18"
+    },
+    {
+     "id": "discord-16",
+     "packageName": "com.discord",
+     "claimType": "ENGAGEMENT_DESIGN",
+     "claim": "Discord states it heard requests for better time management tools alongside age-adaptive features (no specific release named).",
+     "sourceUrl": "https://discord.com/safety/fall-winter-2025",
+     "sourceTitle": "Discord's Fall and Winter 2025 Teen Wellbeing Journey",
+     "publisher": "Discord",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "We heard your requests for age-adaptive features, better time management tools",
+     "publishedAt": "2025-12-18"
+    },
+    {
+     "id": "discord-17",
+     "packageName": "com.discord",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Family Center shows guardians a teen's total call minutes in the last week, including voice and video calls in DMs.",
+     "sourceUrl": "https://discord.com/safety/family-center-is-getting-an-update",
+     "sourceTitle": "Discord Family Center Update: New Safety Tools for Teens & Guardians",
+     "publisher": "Discord",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Total minutes spent on calls in the last week, including voice and video calls in Direct Messages (DMs),",
+     "publishedAt": "2025-11-05"
     }
    ],
    "dimensions": [
@@ -1409,6 +1501,20 @@
      "concern": "Optional paid features exist.",
      "remainingRisk": "Only the 'basic features are free' terms statement was verified.",
      "parentAction": "Do not store a card on the child's account.",
+     "mitigations": []
+    },
+    {
+     "dimension": "ENGAGEMENT",
+     "baseSeverity": 3.0,
+     "traits": [],
+     "evidenceIds": [
+      "discord-15",
+      "discord-16",
+      "discord-17"
+     ],
+     "concern": "Always-on chat and voice. Discord says it is still considering time-management and screen-time approaches for teens, and Family Center shows guardians a teen's total call minutes.",
+     "remainingRisk": "No verified time-limit or quiet-hours feature was found; Family Center reports call minutes but does not limit them.",
+     "parentAction": "Agree family rules about time; use Family Center to see call minutes.",
      "mitigations": []
     }
    ],
@@ -1606,6 +1712,51 @@
      "status": "NOT_APPLICABLE",
      "isDemo": false,
      "quote": "Duolingo has no minimum age to use the app, but children under the age of digital consent are permitted to create a user account with their parent’s email address"
+    },
+    {
+     "id": "duolingo-14",
+     "packageName": "com.duolingo",
+     "claimType": "ENGAGEMENT_DESIGN",
+     "claim": "Duolingo describes the streak as a measurable number meant to hold learners accountable to practicing every day.",
+     "sourceUrl": "https://blog.duolingo.com/how-duolingo-streak-builds-habit/",
+     "sourceTitle": "The habit-building research behind your Duolingo streak",
+     "publisher": "Duolingo",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Your streak is a tangible, measurable number that holds you accountable to practicing every single day",
+     "publishedAt": "2022-01-31"
+    },
+    {
+     "id": "duolingo-15",
+     "packageName": "com.duolingo",
+     "claimType": "ENGAGEMENT_DESIGN",
+     "claim": "Duolingo offers a Streak Freeze that lets a learner pause their streak for a day.",
+     "sourceUrl": "https://blog.duolingo.com/how-duolingo-streak-builds-habit/",
+     "sourceTitle": "The habit-building research behind your Duolingo streak",
+     "publisher": "Duolingo",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "The Streak Freeze, which allows you to hit pause on your streak for a day",
+     "publishedAt": "2022-01-31"
+    },
+    {
+     "id": "duolingo-16",
+     "packageName": "com.duolingo",
+     "claimType": "ENGAGEMENT_DESIGN",
+     "claim": "Learners can equip up to two Streak Freezes at a time to protect their streak.",
+     "sourceUrl": "https://blog.duolingo.com/how-duolingo-streak-builds-habit/",
+     "sourceTitle": "The habit-building research behind your Duolingo streak",
+     "publisher": "Duolingo",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-14",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Learners can equip up to two Streak Freezes at a time to protect their streak",
+     "publishedAt": "2022-01-31"
     }
    ],
    "dimensions": [
@@ -1718,6 +1869,20 @@
      "concern": "Subscriptions auto-renew and gems can be bought with real money.",
      "remainingRisk": "Practices for purchases by minors were not found.",
      "parentAction": "Do not store a card; check subscriptions regularly.",
+     "mitigations": []
+    },
+    {
+     "dimension": "ENGAGEMENT",
+     "baseSeverity": 3.5,
+     "traits": [],
+     "evidenceIds": [
+      "duolingo-14",
+      "duolingo-15",
+      "duolingo-16"
+     ],
+     "concern": "Duolingo describes streaks as a number meant to hold learners accountable to practicing every day, and offers Streak Freezes to protect a streak.",
+     "remainingRisk": "No verified source on turning reminders off or on parental time limits was found.",
+     "parentAction": "Talk about streak pressure and agree a daily time budget.",
      "mitigations": []
     }
    ],

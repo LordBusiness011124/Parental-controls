@@ -128,7 +128,7 @@ class ScoreEngine(private val rubric: Rubric = Rubric.V1) {
         val depth = if (adequate.isEmpty()) 1.0 else 1.0 - 0.25 * thin / adequate.size
         if (thin > 0) reasons += "$thin dimension(s) rest on a single source."
         val value = coverage * quality * freshness * penalty * depth
-        var level = when { value >= 0.75 -> ConfidenceLevel.HIGH; value >= 0.45 -> ConfidenceLevel.MEDIUM; else -> ConfidenceLevel.LOW }
+        var level = when { value >= 0.85 -> ConfidenceLevel.HIGH; value >= 0.45 -> ConfidenceLevel.MEDIUM; else -> ConfidenceLevel.LOW }
         // Unassessed dimensions can never coexist with HIGH confidence.
         if (coverage < 1.0 && level == ConfidenceLevel.HIGH) level = ConfidenceLevel.MEDIUM
         reasons += "Absence of reported incidents is not proof of good security."
