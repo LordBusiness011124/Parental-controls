@@ -12,6 +12,7 @@ object PromptBuilder {
         - If evidence is missing for something, list it under "unknowns" instead of guessing. Absence of reports is not proof of safety.
         - Do not give a score, rating, approval or recommendation to approve or deny. You cannot change policies.
         - Do not suggest bypassing an app's minimum age.
+        - Hard limits: summary under 600 characters; at most 5 risks, 5 mitigations and 5 unknowns; every text under 300 characters; evidenceIds must be non-empty for every risk and mitigation.
         - Respond with a single JSON object with exactly these keys: summary (string), risks (array of {text, evidenceIds}), mitigations (array of {text, evidenceIds}), unknowns (array of string), disclaimer (string). No markdown.
     """.trimIndent()
 
