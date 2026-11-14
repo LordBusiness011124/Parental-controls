@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Family App Check</string>
+    <string name="guard_service_description">Lets Family App Check notice which app is open so it can apply a parent\'s decisions (blocking and daily time limits). It does not read messages, text you type, screens or web pages.</string>
+</resources>

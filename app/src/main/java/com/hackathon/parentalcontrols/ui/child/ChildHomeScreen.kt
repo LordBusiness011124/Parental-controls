@@ -1,0 +1,176 @@
+package com.hackathon.parentalcontrols.ui.child
+
+import android.content.Intent
+import android.net.Uri
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.unit.dp
+import com.hackathon.parentalcontrols.data.auth.PinResult
+import com.hackathon.parentalcontrols.domain.enforcement.EnforcementRules
+import com.hackathon.parentalcontrols.domain.evidence.Catalog
+import com.hackathon.parentalcontrols.domain.profile.ChildProfile
+import com.hackathon.parentalcontrols.domain.requests.PackageInput
+import com.hackathon.parentalcontrols.domain.requests.RequestRepository
+import kotlinx.coroutines.launch
+import java.text.DateFormat
+import java.util.Date
+
+@Composable
+fun ChildHomeScreen(
+    profile: ChildProfile,
+    catalog: Catalog?,
+    container: com.hackathon.parentalcontrols.AppContainer,
+    verifyPin: suspend (String) -> PinResult,
+    onParentUnlocked: () -> Unit,
+    onOpenApp: (String) -> Unit,
+) {
+    var showPin by remember { mutableStateOf(false) }
+    var query by remember { mutableStateOf("") }
+    var pasted by remember { mutableStateOf("") }
+    var pasteError by remember { mutableStateOf<String?>(null) }
+    val context = LocalContext.current
+    val requests = container.requestRepository
+    val myRequests by requests.observeRequests(profile.id).collectAsState(emptyList())
+    val policies by requests.observePolicies(profile.id).collectAsState(emptyList())
+    val usage by container.usageDao.observeDay(container.todayKey()).collectAsState(emptyList())
+
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Text("Hi, ${profile.nickname}", style = MaterialTheme.typography.headlineSmall)
+        Text(
+            "A parent can review the apps you ask for and sees the app time this prototype records. " +
+                "It does not read messages, typing, screens or browsing.",
+            style = MaterialTheme.typography.bodySmall,
+        )
+
+        Text("Find an app", style = MaterialTheme.typography.titleMedium)
+        OutlinedTextField(query, { query = it.take(60) }, label = { Text("Search") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+        catalog?.search(query)?.forEach { app ->
+            Card(Modifier.fillMaxWidth().clickable { onOpenApp(app.identity.packageName) }) {
+                Column(Modifier.padding(14.dp)) {
+                    Text(app.identity.displayName, style = MaterialTheme.typography.titleSmall)
+                    Text(app.category, style = MaterialTheme.typography.bodySmall)
+                }
+            }
+        }
+        if (catalog != null && catalog.search(query).isEmpty()) Text("No match in the list. You can paste a Play Store link below.")
+
+        Text("App not in the list?", style = MaterialTheme.typography.titleMedium)
+        OutlinedTextField(
+            pasted, { pasted = it.take(500); pasteError = null }, label = { Text("Play Store link or app ID") },
+            singleLine = true, isError = pasteError != null, supportingText = { pasteError?.let { Text(it) } },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri), modifier = Modifier.fillMaxWidth(),
+        )
+        OutlinedButton(onClick = {
+            when (val r = PackageInput.parse(pasted)) {
+                is PackageInput.Valid -> onOpenApp(r.packageName)
+                is PackageInput.Invalid -> pasteError = r.reason
+            }
+        }, modifier = Modifier.fillMaxWidth()) { Text("Look up") }
+
+        val limited = policies.filter { it.dailyLimitMinutes != null }
+        if (limited.isNotEmpty()) {
+            Text("Time left today", style = MaterialTheme.typography.titleMedium)
+            limited.forEach { p ->
+                val used = usage.firstOrNull { it.packageName == p.packageName }?.durationMillis ?: 0L
+                val left = (EnforcementRules.remainingMillis(p, used) ?: 0L) / 60_000
+                Text("${catalog?.find(p.packageName)?.identity?.displayName ?: p.packageName}: ${if (left == 0L && used >= p.dailyLimitMinutes!! * 60_000L) "no time left today" else "$left min left"} of ${p.dailyLimitMinutes}")
+            }
+        }
+        policies.filter { it.decision == com.hackathon.parentalcontrols.domain.policies.PolicyDecision.DENIED }.forEach {
+            Text("${catalog?.find(it.packageName)?.identity?.displayName ?: it.packageName}: not allowed")
+        }
+        Text("My requests", style = MaterialTheme.typography.titleMedium)
+        if (myRequests.isEmpty()) Text("You have not asked for any apps yet.")
+        myRequests.forEach { r ->
+            val name = catalog?.find(r.packageName)?.identity?.displayName ?: r.packageName
+            Card(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(14.dp)) {
+                    Text(name, style = MaterialTheme.typography.titleSmall)
+                    Text("Status: ${r.status.label}")
+                    r.decisionNote?.let { Text("Parent's note: $it") }
+                }
+            }
+        }
+        Text("Approval is permission from your parent. It does not install the app.", style = MaterialTheme.typography.bodySmall)
+
+        // Emergency access is never gated by this app.
+        OutlinedButton(
+            onClick = { context.startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) },
+            modifier = Modifier.fillMaxWidth(),
+        ) { Text("Open phone dialer (emergency calls)") }
+
+        Button(onClick = { showPin = true }, modifier = Modifier.fillMaxWidth()) { Text("Parent mode") }
+    }
+
+    if (showPin) {
+        PinDialog(verifyPin = verifyPin, onDismiss = { showPin = false }, onSuccess = { showPin = false; onParentUnlocked() })
+    }
+}
+
+@Composable
+private fun PinDialog(verifyPin: suspend (String) -> PinResult, onDismiss: () -> Unit, onSuccess: () -> Unit) {
+    var pin by remember { mutableStateOf("") }
+    var message by remember { mutableStateOf<String?>(null) }
+    var busy by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+
+    fun lockMessage(until: Long) = "Too many attempts. Try again at ${DateFormat.getTimeInstance(DateFormat.MEDIUM).format(Date(until))}."
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Enter parent PIN") },
+        text = {
+            OutlinedTextField(
+                value = pin, onValueChange = { pin = it.filter(Char::isDigit).take(8) }, singleLine = true,
+                visualTransformation = PasswordVisualTransformation(),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
+                isError = message != null, supportingText = { message?.let { Text(it) } },
+            )
+        },
+        confirmButton = {
+            TextButton(enabled = !busy && pin.length >= 4, onClick = {
+                busy = true
+                scope.launch {
+                    when (val r = verifyPin(pin)) {
+                        PinResult.Success -> onSuccess()
+                        is PinResult.Locked -> message = lockMessage(r.lockedUntilMillis)
+                        is PinResult.Wrong -> message = if (r.lockedUntilMillis > 0) lockMessage(r.lockedUntilMillis) else "Incorrect PIN"
+                        PinResult.NotSet -> message = "No PIN is set"
+                    }
+                    pin = ""
+                    busy = false
+                }
+            }) { Text("Unlock") }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+    )
+}

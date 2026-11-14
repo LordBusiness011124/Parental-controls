@@ -1,0 +1,673 @@
+{
+ "revision": "demo-2026-11-14",
+ "apps": [
+  {
+   "identity": {
+    "packageName": "demo.fictional.chatterbox",
+    "developer": "Fictional Demo Co.",
+    "displayName": "ChatterBox (FICTIONAL DEMO)",
+    "storeUrl": "https://example.com/demo/chatterbox"
+   },
+   "category": "Messaging",
+   "minimumAge": 13,
+   "isDemo": true,
+   "evidence": [
+    {
+     "id": "chatterbox-1",
+     "packageName": "demo.fictional.chatterbox",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "Demo policy says contact lists are uploaded to find friends.",
+     "sourceUrl": "https://example.com/demo-source/chatterbox/1",
+     "sourceTitle": "FICTIONAL source 1",
+     "publisher": "Fictional Demo Publisher",
+     "sourceTier": "DEVELOPER_DOC",
+     "publishedAt": "2026-08-01",
+     "checkedAt": "2026-10-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": true
+    },
+    {
+     "id": "chatterbox-2",
+     "packageName": "demo.fictional.chatterbox",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "Demo settings page lets users turn off contact upload.",
+     "sourceUrl": "https://example.com/demo-source/chatterbox/2",
+     "sourceTitle": "FICTIONAL source 2",
+     "publisher": "Fictional Demo Publisher",
+     "sourceTier": "DEVELOPER_DOC",
+     "publishedAt": "2026-08-01",
+     "checkedAt": "2026-10-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": true
+    },
+    {
+     "id": "chatterbox-3",
+     "packageName": "demo.fictional.chatterbox",
+     "claimType": "VULNERABILITY",
+     "claim": "A fictional flaw let attackers read message previews (event 2026-03-02).",
+     "sourceUrl": "https://example.com/demo-source/chatterbox/3",
+     "sourceTitle": "FICTIONAL source 3",
+     "publisher": "Fictional Demo Publisher",
+     "sourceTier": "OFFICIAL_ADVISORY",
+     "publishedAt": "2026-08-01",
+     "checkedAt": "2026-10-15",
+     "status": "UNRESOLVED",
+     "isDemo": true,
+     "eventDate": "2026-03-02",
+     "response": "Fix announced for version 5 only; older versions unpatched.",
+     "affectedVersions": "< 5.0"
+    },
+    {
+     "id": "chatterbox-4",
+     "packageName": "demo.fictional.chatterbox",
+     "claimType": "BREACH",
+     "claim": "A fictional 2025 data exposure of usernames; remediation completed.",
+     "sourceUrl": "https://example.com/demo-source/chatterbox/4",
+     "sourceTitle": "FICTIONAL source 4",
+     "publisher": "Fictional Demo Publisher",
+     "sourceTier": "ATTRIBUTED_DISCLOSURE",
+     "publishedAt": "2025-07-01",
+     "checkedAt": "2026-10-15",
+     "status": "RESOLVED",
+     "isDemo": true,
+     "eventDate": "2025-06-10",
+     "response": "Passwords reset; independent review published."
+    },
+    {
+     "id": "chatterbox-5",
+     "packageName": "demo.fictional.chatterbox",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Demo help page: anyone can message users by default; users can block and report.",
+     "sourceUrl": "https://example.com/demo-source/chatterbox/5",
+     "sourceTitle": "FICTIONAL source 5",
+     "publisher": "Fictional Demo Publisher",
+     "sourceTier": "DEVELOPER_DOC",
+     "publishedAt": "2026-08-01",
+     "checkedAt": "2026-10-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": true
+    },
+    {
+     "id": "chatterbox-6",
+     "packageName": "demo.fictional.chatterbox",
+     "claimType": "CONTENT_POLICY",
+     "claim": "Demo community guidelines prohibit adult content; enforcement is report-driven.",
+     "sourceUrl": "https://example.com/demo-source/chatterbox/6",
+     "sourceTitle": "FICTIONAL source 6",
+     "publisher": "Fictional Demo Publisher",
+     "sourceTier": "DEVELOPER_DOC",
+     "publishedAt": "2026-08-01",
+     "checkedAt": "2026-10-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": true
+    },
+    {
+     "id": "chatterbox-7",
+     "packageName": "demo.fictional.chatterbox",
+     "claimType": "MONETIZATION",
+     "claim": "Demo app offers an optional subscription; no randomized purchases.",
+     "sourceUrl": "https://example.com/demo-source/chatterbox/7",
+     "sourceTitle": "FICTIONAL source 7",
+     "publisher": "Fictional Demo Publisher",
+     "sourceTier": "DEVELOPER_DOC",
+     "publishedAt": "2026-08-01",
+     "checkedAt": "2026-10-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": true
+    },
+    {
+     "id": "chatterbox-8",
+     "packageName": "demo.fictional.chatterbox",
+     "claimType": "ENGAGEMENT_DESIGN",
+     "claim": "Demo app sends reminder notifications; no autoplay feed.",
+     "sourceUrl": "https://example.com/demo-source/chatterbox/8",
+     "sourceTitle": "FICTIONAL source 8",
+     "publisher": "Fictional Demo Publisher",
+     "sourceTier": "DEVELOPER_DOC",
+     "publishedAt": "2026-08-01",
+     "checkedAt": "2026-10-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": true
+    },
+    {
+     "id": "chatterbox-9",
+     "packageName": "demo.fictional.chatterbox",
+     "claimType": "MINIMUM_AGE",
+     "claim": "Demo terms set a minimum age of 13.",
+     "sourceUrl": "https://example.com/demo-source/chatterbox/9",
+     "sourceTitle": "FICTIONAL source 9",
+     "publisher": "Fictional Demo Publisher",
+     "sourceTier": "DEVELOPER_DOC",
+     "publishedAt": "2026-08-01",
+     "checkedAt": "2026-10-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": true
+    }
+   ],
+   "dimensions": [
+    {
+     "dimension": "PRIVACY",
+     "baseSeverity": 3,
+     "traits": [
+      "PERSONALIZED_ADS_TO_MINORS"
+     ],
+     "evidenceIds": [
+      "chatterbox-1",
+      "chatterbox-2"
+     ],
+     "concern": "Uploads contacts and shows personalized ads.",
+     "remainingRisk": "Contact upload is on unless turned off; ad personalization remains.",
+     "parentAction": "Turn off contact upload in Settings.",
+     "mitigations": [
+      {
+       "id": "chatterbox-m1",
+       "dimension": "PRIVACY",
+       "evidenceIds": [
+        "chatterbox-2"
+       ],
+       "effectiveness": 0.3,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Turning off contact upload removes the contact-list collection."
+      }
+     ]
+    },
+    {
+     "dimension": "SECURITY",
+     "baseSeverity": 3,
+     "traits": [],
+     "evidenceIds": [
+      "chatterbox-3",
+      "chatterbox-4"
+     ],
+     "concern": "A disclosed vulnerability in older versions remains unresolved.",
+     "remainingRisk": "Older versions stay exposed; the prior breach was resolved.",
+     "parentAction": "Keep the app updated to 5.0 or later.",
+     "mitigations": []
+    },
+    {
+     "dimension": "STRANGER_CONTACT",
+     "baseSeverity": 4,
+     "traits": [
+      "OPEN_STRANGER_MESSAGING"
+     ],
+     "evidenceIds": [
+      "chatterbox-5"
+     ],
+     "concern": "Anyone can message by default.",
+     "remainingRisk": "Block/report tools act after contact has occurred.",
+     "parentAction": "Restrict who can message in Privacy settings; talk about unknown contacts.",
+     "mitigations": [
+      {
+       "id": "chatterbox-m2",
+       "dimension": "STRANGER_CONTACT",
+       "evidenceIds": [
+        "chatterbox-5"
+       ],
+       "effectiveness": 0.25,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Block and report tools are available to everyone by default."
+      },
+      {
+       "id": "chatterbox-m3",
+       "dimension": "STRANGER_CONTACT",
+       "evidenceIds": [
+        "chatterbox-5"
+       ],
+       "effectiveness": 0.25,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Limiting messages to contacts would stop unsolicited contact."
+      }
+     ]
+    },
+    {
+     "dimension": "CONTENT",
+     "baseSeverity": 3,
+     "traits": [
+      "UNMODERATED_USER_CONTENT"
+     ],
+     "evidenceIds": [
+      "chatterbox-6"
+     ],
+     "concern": "Moderation relies on reports.",
+     "remainingRisk": "Content can be seen before it is reported.",
+     "parentAction": "Review reported-content settings together.",
+     "mitigations": [
+      {
+       "id": "chatterbox-m4",
+       "dimension": "CONTENT",
+       "evidenceIds": [
+        "chatterbox-6"
+       ],
+       "effectiveness": 0.25,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Community guidelines and a report flow exist."
+      }
+     ]
+    },
+    {
+     "dimension": "SPENDING",
+     "baseSeverity": 2,
+     "traits": [],
+     "evidenceIds": [
+      "chatterbox-7"
+     ],
+     "concern": "Optional subscription only.",
+     "remainingRisk": "Parent-controlled payment method needed.",
+     "parentAction": "Do not store a card in the child's account.",
+     "mitigations": []
+    },
+    {
+     "dimension": "ENGAGEMENT",
+     "baseSeverity": 2,
+     "traits": [],
+     "evidenceIds": [
+      "chatterbox-8"
+     ],
+     "concern": "Reminder notifications encourage returning.",
+     "remainingRisk": "Notifications can be tuned.",
+     "parentAction": "Disable non-essential notifications.",
+     "mitigations": []
+    }
+   ],
+   "reviewThemes": [
+    {
+     "theme": "Unwanted messages (FICTIONAL reviews)",
+     "quotes": [
+      {
+       "attribution": "Fictional reviewer A",
+       "date": "2026-09-02",
+       "url": "https://example.com/demo-source/chatterbox/review-a",
+       "text": "Got messages from people I don't know."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "identity": {
+    "packageName": "demo.fictional.blockquest",
+    "developer": "Fictional Demo Games",
+    "displayName": "BlockQuest (FICTIONAL DEMO)",
+    "storeUrl": "https://example.com/demo/blockquest"
+   },
+   "category": "Games",
+   "minimumAge": 9,
+   "isDemo": true,
+   "evidence": [
+    {
+     "id": "blockquest-1",
+     "packageName": "demo.fictional.blockquest",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "Demo policy: collects device ID and gameplay data; no ads personalization for under 13.",
+     "sourceUrl": "https://example.com/demo-source/blockquest/1",
+     "sourceTitle": "FICTIONAL source 1",
+     "publisher": "Fictional Demo Publisher",
+     "sourceTier": "DEVELOPER_DOC",
+     "publishedAt": "2026-08-01",
+     "checkedAt": "2026-10-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": true
+    },
+    {
+     "id": "blockquest-2",
+     "packageName": "demo.fictional.blockquest",
+     "claimType": "REGULATORY_ACTION",
+     "claim": "A fictional 2025 regulator settlement concerned unclear purchase prompts.",
+     "sourceUrl": "https://example.com/demo-source/blockquest/2",
+     "sourceTitle": "FICTIONAL source 2",
+     "publisher": "Fictional Demo Publisher",
+     "sourceTier": "REGULATOR",
+     "publishedAt": "2025-05-01",
+     "checkedAt": "2026-10-15",
+     "status": "RESOLVED",
+     "isDemo": true,
+     "eventDate": "2025-04-01",
+     "response": "Settlement complied with; prompts redesigned."
+    },
+    {
+     "id": "blockquest-3",
+     "packageName": "demo.fictional.blockquest",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Demo chat is preset phrases only for under 13 accounts.",
+     "sourceUrl": "https://example.com/demo-source/blockquest/3",
+     "sourceTitle": "FICTIONAL source 3",
+     "publisher": "Fictional Demo Publisher",
+     "sourceTier": "DEVELOPER_DOC",
+     "publishedAt": "2026-08-01",
+     "checkedAt": "2026-10-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": true
+    },
+    {
+     "id": "blockquest-4",
+     "packageName": "demo.fictional.blockquest",
+     "claimType": "CONTENT_POLICY",
+     "claim": "Demo content is rated for ages 9+; user-built worlds are reviewed before public listing.",
+     "sourceUrl": "https://example.com/demo-source/blockquest/4",
+     "sourceTitle": "FICTIONAL source 4",
+     "publisher": "Fictional Demo Publisher",
+     "sourceTier": "DEVELOPER_DOC",
+     "publishedAt": "2026-08-01",
+     "checkedAt": "2026-10-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": true
+    },
+    {
+     "id": "blockquest-5",
+     "packageName": "demo.fictional.blockquest",
+     "claimType": "MONETIZATION",
+     "claim": "Demo app sells paid loot boxes with randomized rewards.",
+     "sourceUrl": "https://example.com/demo-source/blockquest/5",
+     "sourceTitle": "FICTIONAL source 5",
+     "publisher": "Fictional Demo Publisher",
+     "sourceTier": "DEVELOPER_DOC",
+     "publishedAt": "2026-08-01",
+     "checkedAt": "2026-10-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": true
+    },
+    {
+     "id": "blockquest-6",
+     "packageName": "demo.fictional.blockquest",
+     "claimType": "ENGAGEMENT_DESIGN",
+     "claim": "Demo app has daily streak rewards and session reminders.",
+     "sourceUrl": "https://example.com/demo-source/blockquest/6",
+     "sourceTitle": "FICTIONAL source 6",
+     "publisher": "Fictional Demo Publisher",
+     "sourceTier": "DEVELOPER_DOC",
+     "publishedAt": "2026-08-01",
+     "checkedAt": "2026-10-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": true
+    },
+    {
+     "id": "blockquest-7",
+     "packageName": "demo.fictional.blockquest",
+     "claimType": "MINIMUM_AGE",
+     "claim": "Demo terms set a minimum age of 9.",
+     "sourceUrl": "https://example.com/demo-source/blockquest/7",
+     "sourceTitle": "FICTIONAL source 7",
+     "publisher": "Fictional Demo Publisher",
+     "sourceTier": "DEVELOPER_DOC",
+     "publishedAt": "2026-08-01",
+     "checkedAt": "2026-10-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": true
+    }
+   ],
+   "dimensions": [
+    {
+     "dimension": "PRIVACY",
+     "baseSeverity": 2,
+     "traits": [],
+     "evidenceIds": [
+      "blockquest-1"
+     ],
+     "concern": "Collects device ID and gameplay data.",
+     "remainingRisk": "Analytics data still collected.",
+     "parentAction": "Review the privacy settings.",
+     "mitigations": []
+    },
+    {
+     "dimension": "SECURITY",
+     "baseSeverity": 1,
+     "traits": [],
+     "evidenceIds": [
+      "blockquest-2"
+     ],
+     "concern": "No current security incident in the sources checked. This is not proof of security.",
+     "remainingRisk": "Only sources checked are covered.",
+     "parentAction": "Keep the app updated.",
+     "mitigations": []
+    },
+    {
+     "dimension": "STRANGER_CONTACT",
+     "baseSeverity": 3,
+     "traits": [
+      "PUBLIC_PROFILE_DEFAULT"
+     ],
+     "evidenceIds": [
+      "blockquest-3"
+     ],
+     "concern": "Chat exists.",
+     "remainingRisk": "Older accounts may chat freely.",
+     "parentAction": "Check the account's chat mode.",
+     "mitigations": [
+      {
+       "id": "blockquest-m1",
+       "dimension": "STRANGER_CONTACT",
+       "evidenceIds": [
+        "blockquest-3"
+       ],
+       "effectiveness": 0.5,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Under-13 accounts are limited to preset phrases."
+      }
+     ]
+    },
+    {
+     "dimension": "CONTENT",
+     "baseSeverity": 2,
+     "traits": [
+      "UNMODERATED_USER_CONTENT"
+     ],
+     "evidenceIds": [
+      "blockquest-4"
+     ],
+     "concern": "User-built worlds.",
+     "remainingRisk": "Pre-listing review reduces but does not remove risk.",
+     "parentAction": "Play together at first.",
+     "mitigations": [
+      {
+       "id": "blockquest-m2",
+       "dimension": "CONTENT",
+       "evidenceIds": [
+        "blockquest-4"
+       ],
+       "effectiveness": 0.3,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Worlds are reviewed before public listing."
+      }
+     ]
+    },
+    {
+     "dimension": "SPENDING",
+     "baseSeverity": 4,
+     "traits": [
+      "RANDOMIZED_PAID_REWARDS"
+     ],
+     "evidenceIds": [
+      "blockquest-5"
+     ],
+     "concern": "Paid loot boxes.",
+     "remainingRisk": "Spending pressure remains.",
+     "parentAction": "Disable purchases or require approval.",
+     "mitigations": [
+      {
+       "id": "blockquest-m3",
+       "dimension": "SPENDING",
+       "evidenceIds": [
+        "blockquest-5"
+       ],
+       "effectiveness": 0.4,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Turning on the platform purchase-approval setting would require approval for purchases."
+      }
+     ]
+    },
+    {
+     "dimension": "ENGAGEMENT",
+     "baseSeverity": 3,
+     "traits": [
+      "AUTOPLAY_INFINITE_FEED"
+     ],
+     "evidenceIds": [
+      "blockquest-6"
+     ],
+     "concern": "Streaks and reminders reward daily play.",
+     "remainingRisk": "Time pressure remains.",
+     "parentAction": "Agree on a daily time limit.",
+     "mitigations": []
+    }
+   ],
+   "reviewThemes": []
+  },
+  {
+   "identity": {
+    "packageName": "demo.fictional.cliploop",
+    "developer": "Fictional Demo Media",
+    "displayName": "ClipLoop (FICTIONAL DEMO)",
+    "storeUrl": "https://example.com/demo/cliploop"
+   },
+   "category": "Video",
+   "minimumAge": 13,
+   "isDemo": true,
+   "evidence": [
+    {
+     "id": "cliploop-1",
+     "packageName": "demo.fictional.cliploop",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "Demo policy: location is collected when sharing is on.",
+     "sourceUrl": "https://example.com/demo-source/cliploop/1",
+     "sourceTitle": "FICTIONAL source 1",
+     "publisher": "Fictional Demo Publisher",
+     "sourceTier": "DEVELOPER_DOC",
+     "publishedAt": "2026-08-01",
+     "checkedAt": "2026-10-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": true
+    },
+    {
+     "id": "cliploop-2",
+     "packageName": "demo.fictional.cliploop",
+     "claimType": "ALLEGATION",
+     "claim": "A fictional allegation says a data store was open; the company disputes it.",
+     "sourceUrl": "https://example.com/demo-source/cliploop/2",
+     "sourceTitle": "FICTIONAL source 2",
+     "publisher": "Fictional Demo Publisher",
+     "sourceTier": "NEWS_REPORT",
+     "publishedAt": "2026-05-20",
+     "checkedAt": "2026-10-01",
+     "status": "DISPUTED",
+     "isDemo": true,
+     "eventDate": "2026-05-01",
+     "response": "Company denies the claim."
+    },
+    {
+     "id": "cliploop-3",
+     "packageName": "demo.fictional.cliploop",
+     "claimType": "CONTENT_POLICY",
+     "claim": "Demo feed has autoplay and user videos with automated filters.",
+     "sourceUrl": "https://example.com/demo-source/cliploop/3",
+     "sourceTitle": "FICTIONAL source 3",
+     "publisher": "Fictional Demo Publisher",
+     "sourceTier": "DEVELOPER_DOC",
+     "publishedAt": "2026-08-01",
+     "checkedAt": "2026-10-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": true
+    },
+    {
+     "id": "cliploop-4",
+     "packageName": "demo.fictional.cliploop",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Demo allows comments from everyone by default.",
+     "sourceUrl": "https://example.com/demo-source/cliploop/4",
+     "sourceTitle": "FICTIONAL source 4",
+     "publisher": "Fictional Demo Publisher",
+     "sourceTier": "DEVELOPER_DOC",
+     "publishedAt": "2026-08-01",
+     "checkedAt": "2026-10-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": true
+    },
+    {
+     "id": "cliploop-5",
+     "packageName": "demo.fictional.cliploop",
+     "claimType": "MINIMUM_AGE",
+     "claim": "Demo terms set a minimum age of 13.",
+     "sourceUrl": "https://example.com/demo-source/cliploop/5",
+     "sourceTitle": "FICTIONAL source 5",
+     "publisher": "Fictional Demo Publisher",
+     "sourceTier": "DEVELOPER_DOC",
+     "publishedAt": "2026-08-01",
+     "checkedAt": "2026-10-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": true
+    }
+   ],
+   "dimensions": [
+    {
+     "dimension": "PRIVACY",
+     "baseSeverity": 3,
+     "traits": [
+      "LOCATION_SHARING"
+     ],
+     "evidenceIds": [
+      "cliploop-1"
+     ],
+     "concern": "Collects location when sharing is on.",
+     "remainingRisk": "Depends on settings.",
+     "parentAction": "Keep location sharing off.",
+     "mitigations": []
+    },
+    {
+     "dimension": "SECURITY",
+     "baseSeverity": 2,
+     "traits": [],
+     "evidenceIds": [
+      "cliploop-2"
+     ],
+     "concern": "A disputed allegation exists; it is not a confirmed incident.",
+     "remainingRisk": "Unknown.",
+     "parentAction": "Keep the app updated.",
+     "mitigations": []
+    },
+    {
+     "dimension": "STRANGER_CONTACT",
+     "baseSeverity": 3,
+     "traits": [
+      "OPEN_STRANGER_MESSAGING",
+      "PUBLIC_PROFILE_DEFAULT"
+     ],
+     "evidenceIds": [
+      "cliploop-4"
+     ],
+     "concern": "Comments open by default.",
+     "remainingRisk": "Strangers can comment.",
+     "parentAction": "Limit comments.",
+     "mitigations": []
+    },
+    {
+     "dimension": "CONTENT",
+     "baseSeverity": 3,
+     "traits": [
+      "UNMODERATED_USER_CONTENT"
+     ],
+     "evidenceIds": [
+      "cliploop-3"
+     ],
+     "concern": "Filtered, user-generated.",
+     "remainingRisk": "Filters are imperfect.",
+     "parentAction": "Review together.",
+     "mitigations": []
+    },
+    {
+     "dimension": "ENGAGEMENT",
+     "baseSeverity": 4,
+     "traits": [
+      "AUTOPLAY_INFINITE_FEED"
+     ],
+     "evidenceIds": [
+      "cliploop-3"
+     ],
+     "concern": "Autoplay feed.",
+     "remainingRisk": "Time pressure.",
+     "parentAction": "Set a daily limit.",
+     "mitigations": []
+    }
+   ],
+   "reviewThemes": []
+  }
+ ]
+}
