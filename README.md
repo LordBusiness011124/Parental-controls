@@ -62,6 +62,16 @@ You also need an AI Logic-enabled Firebase project, App Check (Play Integrity in
 
 Status is never shown as active unless the service is actually connected.
 
+## Demo without an Android device
+
+An emulator runs the full app, including blocking. With JDK 17 and the Android SDK installed:
+
+```bash
+./scripts/demo-emulator.sh      # creates the AVD if needed, boots it with a window, installs and launches the app
+```
+
+In the emulator, enable *Family App Check* under Settings → Accessibility to demo blocking.
+
 ## Offline demo script
 
 1. Install, open the app, create a PIN and a child profile (age band 13–15).
