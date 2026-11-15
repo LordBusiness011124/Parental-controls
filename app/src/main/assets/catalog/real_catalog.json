@@ -5887,6 +5887,297 @@
    ],
    "reviewThemes": [],
    "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
+  },
+  {
+   "identity": {
+    "packageName": "com.google.android.apps.classroom",
+    "developer": "Google LLC",
+    "displayName": "Google Classroom",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.google.android.apps.classroom"
+   },
+   "category": "Education",
+   "minimumAge": null,
+   "isDemo": false,
+   "evidence": [
+    {
+     "id": "classroom-0",
+     "packageName": "com.google.android.apps.classroom",
+     "claimType": "MINIMUM_AGE",
+     "claim": "Google Classroom is available to schools of all grade levels using Google Workspace for Education, and to individuals over 13 years of age (or local equivalent) when using personal Google Accounts.",
+     "sourceUrl": "https://support.google.com/edu/classroom/answer/6025224?hl=en",
+     "sourceTitle": "Classroom FAQ - Classroom Help",
+     "publisher": "Google LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Classroom is available to: Schools using Google Workspace for Education Organizations using Workspace for Nonprofits Individuals over 13 years of age with personal Google Accounts . Age may vary by country ."
+    },
+    {
+     "id": "classroom-1",
+     "packageName": "com.google.android.apps.classroom",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "There are no ads in Google Classroom, and student, teacher, or school content and data are never used for advertising purposes.",
+     "sourceUrl": "https://support.google.com/edu/classroom/answer/6025224?hl=en",
+     "sourceTitle": "Classroom FAQ - Classroom Help",
+     "publisher": "Google LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "No. Like all Google Workspace for Education services, there are no ads in Classroom. Your content or data is never used for advertising purposes."
+    },
+    {
+     "id": "classroom-2",
+     "packageName": "com.google.android.apps.classroom",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "Google does not assume ownership of student, teacher, or school data in Google Workspace for Education core services, and users can export and download their Classroom data.",
+     "sourceUrl": "https://support.google.com/edu/classroom/answer/6025224?hl=en",
+     "sourceTitle": "Classroom FAQ - Classroom Help",
+     "publisher": "Google LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "No. Google doesn’t assume ownership of any user data in Google Workspace core services, including Google Workspace for Education. If an education department, school or university decides to stop using Google, we make it easy for them to take their data with them."
+    },
+    {
+     "id": "classroom-3",
+     "packageName": "com.google.android.apps.classroom",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "School administrators create and manage student accounts, set age-based permissions, and gate access to additional Google services on parental consent.",
+     "sourceUrl": "https://support.google.com/edu/classroom/answer/11081157?hl=en",
+     "sourceTitle": "About access settings for your Google Workspace for Education account - Classroom Help",
+     "publisher": "Google LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Your administrator creates and manages both teacher and student accounts. This includes enabling access to additional services for a user after obtaining parental consent, as well as setting age-based permissions."
+    },
+    {
+     "id": "classroom-4",
+     "packageName": "com.google.android.apps.classroom",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "School administrators control and can block unapproved third-party applications for Google Workspace for Education accounts.",
+     "sourceUrl": "https://support.google.com/edu/classroom/answer/11081157?hl=en",
+     "sourceTitle": "About access settings for your Google Workspace for Education account - Classroom Help",
+     "publisher": "Google LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Administrators manage access to third-party applications for Google Workspace for Education accounts. If you encounter the error \"Access blocked: Your institution's admin needs to review [app name],\" you must request access from within the error message."
+    },
+    {
+     "id": "classroom-5",
+     "packageName": "com.google.android.apps.classroom",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Students can only join a class using a teacher-provided class link, a 6-to-8-character class code, or an email invite, and administrators manage class rosters.",
+     "sourceUrl": "https://support.google.com/edu/classroom/answer/15605102?hl=en",
+     "sourceTitle": "Join a class with a class code in Google Classroom - Computer - Classroom Help",
+     "publisher": "Google LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "You can join a class with: A class link: Your teacher sends you the link. A class code: Your teacher gives you the class code. An email invite: Your teacher sends you the invite."
+    },
+    {
+     "id": "classroom-6",
+     "packageName": "com.google.android.apps.classroom",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Teachers control who can comment or reply to posts on the class stream.",
+     "sourceUrl": "https://support.google.com/edu/classroom/answer/6020270?hl=en",
+     "sourceTitle": "Post announcements to your students - Computer - Classroom Help",
+     "publisher": "Google LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "You can draft and schedule announcements and control who comments or replies to posts. If a student turns on notifications, they’ll get an email when you post an announcement."
+    },
+    {
+     "id": "classroom-7",
+     "packageName": "com.google.android.apps.classroom",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "For K-12 Google Workspace for Education accounts designated as under 18, YouTube access (if enabled by the admin) enforces content and feature restrictions, blocking comments, live chat, channel creation, and personalized ads.",
+     "sourceUrl": "https://support.google.com/edu/classroom/answer/11081157?hl=en",
+     "sourceTitle": "About access settings for your Google Workspace for Education account - Classroom Help",
+     "publisher": "Google LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "If the administrator has enabled YouTube access, users designated as under the age of 18 in primary and secondary (K-12) institutions will have restrictions on YouTube content and features."
+    },
+    {
+     "id": "classroom-8",
+     "packageName": "com.google.android.apps.classroom",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Teachers or school administrators can invite parents and guardians to receive daily or weekly email summaries of missing work, upcoming work, and class announcements.",
+     "sourceUrl": "https://support.google.com/edu/classroom/answer/6386354?hl=en",
+     "sourceTitle": "About guardian email summaries - Classroom Help",
+     "publisher": "Google LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "A teacher or school administrator can invite a guardian to receive email summaries about their student’s work in class. To get summaries, the student must use Classroom with a Google Workspace account (looks like student_name@school.edu)."
+    },
+    {
+     "id": "classroom-9",
+     "packageName": "com.google.android.apps.classroom",
+     "claimType": "MONETIZATION",
+     "claim": "Google Classroom is provided to schools through Google Workspace for Education Fundamentals, contains no ads, and disables YouTube purchase features (memberships, merch, Super Chat) for under-18 K-12 accounts.",
+     "sourceUrl": "https://support.google.com/edu/classroom/answer/6025224?hl=en",
+     "sourceTitle": "Classroom FAQ - Classroom Help",
+     "publisher": "Google LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "To use Classroom with students at a school, the school must sign up for a Google Workspace for Education Fundamentals account. Then, schools can decide which Google services their teachers and students can use."
+    }
+   ],
+   "dimensions": [
+    {
+     "dimension": "PRIVACY",
+     "baseSeverity": 1.0,
+     "traits": [],
+     "evidenceIds": [
+      "classroom-1",
+      "classroom-2"
+     ],
+     "concern": "Contains no ads, never uses student or teacher content/data for advertising purposes, and Google does not assume ownership of user data in Google Workspace for Education.",
+     "remainingRisk": "Personal Google Accounts (13+) used outside a school Google Workspace domain are subject to standard Google consumer terms.",
+     "parentAction": "Have your child sign in with their school-issued Google Workspace for Education account rather than a personal Google Account.",
+     "mitigations": [
+      {
+       "id": "classroom-m1",
+       "dimension": "PRIVACY",
+       "evidenceIds": [
+        "classroom-1",
+        "classroom-2"
+       ],
+       "effectiveness": 0.35,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Classroom contains no ads, never uses content or data for advertising, and Google does not assume ownership of school data."
+      }
+     ]
+    },
+    {
+     "dimension": "SECURITY",
+     "baseSeverity": 1.5,
+     "traits": [],
+     "evidenceIds": [
+      "classroom-3",
+      "classroom-4"
+     ],
+     "concern": "School administrators provision and manage student accounts, gate additional services on parental consent, and review or block third-party app access.",
+     "remainingRisk": "Security controls depend on the school domain administrator's configuration.",
+     "parentAction": "Sign out of school accounts on shared family devices when finished.",
+     "mitigations": [
+      {
+       "id": "classroom-m2",
+       "dimension": "SECURITY",
+       "evidenceIds": [
+        "classroom-3",
+        "classroom-4"
+       ],
+       "effectiveness": 0.25,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "School administrators manage student accounts, age-based permissions, and third-party app access."
+      }
+     ]
+    },
+    {
+     "dimension": "STRANGER_CONTACT",
+     "baseSeverity": 1.0,
+     "traits": [],
+     "evidenceIds": [
+      "classroom-5",
+      "classroom-6"
+     ],
+     "concern": "Students can only join classes via a teacher-supplied class link, class code, or email invite, and teachers control who can post or comment on the class stream.",
+     "remainingRisk": "Students within the same class can still comment on the class stream unless restricted by the teacher.",
+     "parentAction": "Ask the teacher to restrict stream posting permissions if class stream comments become distracting.",
+     "mitigations": [
+      {
+       "id": "classroom-m3",
+       "dimension": "STRANGER_CONTACT",
+       "evidenceIds": [
+        "classroom-5",
+        "classroom-6"
+       ],
+       "effectiveness": 0.35,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Class enrollment requires a teacher invite/code and teachers control who can comment or reply on the class stream."
+      }
+     ]
+    },
+    {
+     "dimension": "CONTENT",
+     "baseSeverity": 1.0,
+     "traits": [],
+     "evidenceIds": [
+      "classroom-7",
+      "classroom-8"
+     ],
+     "concern": "Contains teacher-assigned coursework; K-12 accounts designated as under 18 have automatic YouTube content/feature restrictions, and guardians can receive daily or weekly email summaries.",
+     "remainingRisk": "Guardian email summaries are off by default until a teacher or administrator invites the guardian.",
+     "parentAction": "Ask your child's teacher for a guardian email summary invitation to review upcoming and missing assignments.",
+     "mitigations": [
+      {
+       "id": "classroom-m4",
+       "dimension": "CONTENT",
+       "evidenceIds": [
+        "classroom-7"
+       ],
+       "effectiveness": 0.25,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "K-12 accounts designated as under 18 automatically restrict YouTube content and features."
+      },
+      {
+       "id": "classroom-m5",
+       "dimension": "CONTENT",
+       "evidenceIds": [
+        "classroom-8"
+       ],
+       "effectiveness": 0.15,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Guardians can subscribe to daily or weekly email summaries of class activity and assignments."
+      }
+     ]
+    },
+    {
+     "dimension": "SPENDING",
+     "baseSeverity": 0.5,
+     "traits": [],
+     "evidenceIds": [
+      "classroom-1",
+      "classroom-9"
+     ],
+     "concern": "Provided to schools via Google Workspace for Education with no ads, and YouTube purchase features are disabled for K-12 under-18 accounts.",
+     "remainingRisk": "Only Classroom Help Center documentation was verified.",
+     "parentAction": "None needed.",
+     "mitigations": [
+      {
+       "id": "classroom-m6",
+       "dimension": "SPENDING",
+       "evidenceIds": [
+        "classroom-1",
+        "classroom-9"
+       ],
+       "effectiveness": 0.3,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Classroom is provided through school Workspace accounts and contains no ads or in-app purchase flows."
+      }
+     ]
+    }
+   ],
+   "reviewThemes": [],
+   "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
   }
  ]
 }

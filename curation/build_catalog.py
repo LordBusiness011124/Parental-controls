@@ -462,5 +462,29 @@ def candy_crush(ids):
 apps.append(build("candy_crush", "com.king.candycrushsaga", "candycrush", "Candy Crush Saga", "King", "https://play.google.com/store/apps/details?id=com.king.candycrushsaga", "Games", 13,
                   [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], candy_crush))
 
+# ---- Google Classroom: 5 of 6 dimensions covered from official Google Classroom Help Center documentation. ENGAGEMENT is left unassessed because Classroom is a school coursework tool and its docs contain no claims on engagement mechanics or screen-time controls. Unscored.
+def google_classroom(ids):
+    p = "classroom"
+    return [
+     dim("PRIVACY", 1.0, ids(1, 2), "Contains no ads, never uses student or teacher content/data for advertising purposes, and Google does not assume ownership of user data in Google Workspace for Education.",
+         "Personal Google Accounts (13+) used outside a school Google Workspace domain are subject to standard Google consumer terms.", "Have your child sign in with their school-issued Google Workspace for Education account rather than a personal Google Account.",
+         [mit(p, 1, "PRIVACY", ids(1, 2), 0.35, ON, "Classroom contains no ads, never uses content or data for advertising, and Google does not assume ownership of school data.")]),
+     dim("SECURITY", 1.5, ids(3, 4), "School administrators provision and manage student accounts, gate additional services on parental consent, and review or block third-party app access.",
+         "Security controls depend on the school domain administrator's configuration.", "Sign out of school accounts on shared family devices when finished.",
+         [mit(p, 2, "SECURITY", ids(3, 4), 0.25, ON, "School administrators manage student accounts, age-based permissions, and third-party app access.")]),
+     dim("STRANGER_CONTACT", 1.0, ids(5, 6), "Students can only join classes via a teacher-supplied class link, class code, or email invite, and teachers control who can post or comment on the class stream.",
+         "Students within the same class can still comment on the class stream unless restricted by the teacher.", "Ask the teacher to restrict stream posting permissions if class stream comments become distracting.",
+         [mit(p, 3, "STRANGER_CONTACT", ids(5, 6), 0.35, ON, "Class enrollment requires a teacher invite/code and teachers control who can comment or reply on the class stream.")]),
+     dim("CONTENT", 1.0, ids(7, 8), "Contains teacher-assigned coursework; K-12 accounts designated as under 18 have automatic YouTube content/feature restrictions, and guardians can receive daily or weekly email summaries.",
+         "Guardian email summaries are off by default until a teacher or administrator invites the guardian.", "Ask your child's teacher for a guardian email summary invitation to review upcoming and missing assignments.",
+         [mit(p, 4, "CONTENT", ids(7), 0.25, ON, "K-12 accounts designated as under 18 automatically restrict YouTube content and features."),
+          mit(p, 5, "CONTENT", ids(8), 0.15, REC, "Guardians can subscribe to daily or weekly email summaries of class activity and assignments.")]),
+     dim("SPENDING", 0.5, ids(1, 9), "Provided to schools via Google Workspace for Education with no ads, and YouTube purchase features are disabled for K-12 under-18 accounts.",
+         "Only Classroom Help Center documentation was verified.", "None needed.",
+         [mit(p, 6, "SPENDING", ids(1, 9), 0.3, ON, "Classroom is provided through school Workspace accounts and contains no ads or in-app purchase flows.")]),
+    ]
+apps.append(build("google_classroom", "com.google.android.apps.classroom", "classroom", "Google Classroom", "Google LLC", "https://play.google.com/store/apps/details?id=com.google.android.apps.classroom", "Education", None,
+                  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], google_classroom))
+
 json.dump({"revision": "real-2026-11-14", "apps": apps}, open(OUT, "w"), indent=1, ensure_ascii=False)
 print("wrote", os.path.relpath(OUT), [(a["identity"]["displayName"], len(a["evidence"]), len(a["dimensions"])) for a in apps])
