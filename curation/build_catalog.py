@@ -308,5 +308,33 @@ def spotify(ids):
 apps.append(build("spotify", "com.spotify.music", "spotify", "Spotify", "Spotify AB", "https://play.google.com/store/apps/details?id=com.spotify.music", "Music & Audio", 13,
                   [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], spotify))
 
+# ---- Netflix: all six dimensions covered from official Netflix Privacy Statement and Help Center. Subscribers must be 18+, but minors of all ages can use parent-managed profiles (including Netflix Kids).
+def netflix(ids):
+    p = "netflix"
+    return [
+     dim("PRIVACY", 2.0, ids(1, 2), "Collects profile and viewing history data; Netflix does not engage in behavioral advertising on Kids profiles, and Kids profiles cannot have an email address added or access account settings.",
+         "Non-Kids profiles on ad-supported plans may still be subject to behavioral advertising unless opted out.", "Use a Netflix Kids profile for younger children and review Advertising Choices on standard profiles.",
+         [mit(p, 1, "PRIVACY", ids(1, 2), 0.3, ON, "Netflix does not engage in behavioral advertising on Kids profiles and blocks Kids profiles from adding an email address or opening account settings.", [U13])]),
+     dim("SECURITY", 2.0, ids(3, 4), "Provides device session management (Sign out of all or specific devices), 4-digit Profile Lock PINs, and a responsible disclosure / bug bounty program.",
+         "Profile Lock PINs are optional and must be configured by the account owner.", "Set a 4-digit Profile Lock PIN on adult profiles and review active devices on the Manage Access & Devices page.",
+         [mit(p, 2, "SECURITY", ids(3), 0.1, REC, "Account owners can remotely sign out of all or specific unrecognized devices."),
+          mit(p, 3, "SECURITY", ids(4), 0.2, REC, "Account owners can lock individual profiles with a 4-digit Profile Lock PIN.")]),
+     dim("STRANGER_CONTACT", 1.5, ids(5), "Video streaming and mobile games platform without open user messaging; public game handles appear on leaderboards in participating Netflix games, and game handles are disabled on Kids profiles.",
+         "Standard profiles used by teens can still create a public game handle visible on game leaderboards.", "Use a Kids profile for under-13s and choose a non-identifying game handle on teen profiles.",
+         [mit(p, 4, "STRANGER_CONTACT", ids(5), 0.3, ON, "Netflix game handles are not available in Kids profiles.", [U13])]),
+     dim("CONTENT", 3.0, ids(2, 6, 7), "Catalog spans kids programming through TV-MA / R-rated mature series, movies, and M-rated mobile games.",
+         "Children can switch to an unrestricted adult profile unless Profile Lock PINs and 'Require PIN to add new profiles' are enabled.", "Create a Kids or maturity-restricted profile for your child, lock adult profiles with a PIN, and check 'Require PIN to add new profiles'.",
+         [mit(p, 5, "CONTENT", ids(2), 0.3, REC, "The Netflix Kids experience plays only shows, movies, and games selected for kids.", [U13]),
+          mit(p, 6, "CONTENT", ids(6, 7), 0.2, REC, "Parents can set per-profile maturity rating caps, block specific titles, and require a PIN to add new profiles.")]),
+     dim("SPENDING", 1.0, ids(0, 8), "Paid subscription service (18+ to subscribe); included Netflix mobile games have no ads, no extra fees, and no in-app purchases.",
+         "Only the Netflix Help Center statement on mobile games and subscription age was verified.", "Keep account credentials private so children cannot alter the subscription plan.",
+         [mit(p, 7, "SPENDING", ids(8), 0.35, ON, "Netflix mobile games include no ads, no extra fees, and no in-app purchases.")]),
+     dim("ENGAGEMENT", 2.5, ids(9, 10), "Autoplay Next Episode and Autoplay Previews encourage continuous back-to-back episode viewing.",
+         "Both autoplay settings can be turned off per profile in Manage Profiles.", "Turn off Autoplay Next Episode and Autoplay Previews on your child's profile.",
+         [mit(p, 8, "ENGAGEMENT", ids(9, 10), 0.25, REC, "Parents can turn off Autoplay Next Episode and Autoplay Previews for each profile.")]),
+    ]
+apps.append(build("netflix", "com.netflix.mediaclient", "netflix", "Netflix", "Netflix, Inc.", "https://play.google.com/store/apps/details?id=com.netflix.mediaclient", "Video", None,
+                  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], netflix))
+
 json.dump({"revision": "real-2026-11-14", "apps": apps}, open(OUT, "w"), indent=1, ensure_ascii=False)
 print("wrote", os.path.relpath(OUT), [(a["identity"]["displayName"], len(a["evidence"]), len(a["dimensions"])) for a in apps])

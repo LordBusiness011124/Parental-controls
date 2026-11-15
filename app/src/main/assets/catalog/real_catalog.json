@@ -3951,6 +3951,353 @@
    ],
    "reviewThemes": [],
    "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
+  },
+  {
+   "identity": {
+    "packageName": "com.netflix.mediaclient",
+    "developer": "Netflix, Inc.",
+    "displayName": "Netflix",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.netflix.mediaclient"
+   },
+   "category": "Video",
+   "minimumAge": null,
+   "isDemo": false,
+   "evidence": [
+    {
+     "id": "netflix-0",
+     "packageName": "com.netflix.mediaclient",
+     "claimType": "MINIMUM_AGE",
+     "claim": "Netflix requires subscribers to be at least 18 years old (or the age of majority), while individuals under 18 may use the service only with the involvement, supervision, and approval of a parent or legal guardian.",
+     "sourceUrl": "https://help.netflix.com/en/legal/privacy",
+     "sourceTitle": "Netflix Privacy Statement",
+     "publisher": "Netflix, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "You must be at least 18 years of age or older (or the age of majority in your country of residence) to subscribe to the Netflix service. Individuals under this age may only use the service with the involvement, supervision, and approval of a parent or legal guardian."
+    },
+    {
+     "id": "netflix-1",
+     "packageName": "com.netflix.mediaclient",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "Netflix collects profile and usage data (including ratings, watch list, viewing history, and game handles) and supports behavioral advertising opt-outs on adult profiles.",
+     "sourceUrl": "https://help.netflix.com/en/legal/privacy",
+     "sourceTitle": "Netflix Privacy Statement",
+     "publisher": "Netflix, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "An option to opt out is not provided in a Kids profile because we do not engage in Behavioral Advertising on Kids profiles."
+    },
+    {
+     "id": "netflix-2",
+     "packageName": "com.netflix.mediaclient",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "A Netflix Kids experience profile removes direct access to account settings and cannot have an email address added so children cannot sign in directly.",
+     "sourceUrl": "https://help.netflix.com/en/node/114275",
+     "sourceTitle": "How to create a profile for kids | Netflix Help Center",
+     "publisher": "Netflix, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "A Netflix Kids experience profile: Has a logo on the profile icon so it's easy to identify. Has a simplified look and feel. Removes direct access to account settings. Can't have an email address added, so kids can't sign in directly to Netflix Plays only shows, movies, and games carefully selected for kids."
+    },
+    {
+     "id": "netflix-3",
+     "packageName": "com.netflix.mediaclient",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Netflix allows account owners to sign out of all devices or specific unrecognized devices from the Manage Access & Devices page and maintains a bug bounty and responsible disclosure program.",
+     "sourceUrl": "https://help.netflix.com/en/node/13243",
+     "sourceTitle": "How to keep your account secure | Netflix Help Center",
+     "publisher": "Netflix, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "You can sign out of all devices , or sign out of specific unused or unrecognized devices with recent streaming activity from the Manage Access & Devices page."
+    },
+    {
+     "id": "netflix-4",
+     "packageName": "com.netflix.mediaclient",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Account owners can protect individual profiles with a 4-digit Profile Lock PIN and require a PIN before any new profile can be added to the account.",
+     "sourceUrl": "https://help.netflix.com/en/node/114277",
+     "sourceTitle": "How to add, edit, or remove a profile PIN | Netflix Help Center",
+     "publisher": "Netflix, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "To restrict access to a specific profile on your account, you can protect it with a Profile Lock PIN. You'll enter this PIN to open the profile or play titles downloaded from it."
+    },
+    {
+     "id": "netflix-5",
+     "packageName": "com.netflix.mediaclient",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Netflix is a streaming and mobile-games service where public game handles appear on leaderboards in participating games, but game handles are not available in Kids profiles.",
+     "sourceUrl": "https://help.netflix.com/en/node/126159",
+     "sourceTitle": "How to create and manage Netflix game handles | Netflix Help Center",
+     "publisher": "Netflix, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Game handles appear in some games with features like leaderboards. The handle you choose will be used for all Netflix games that support them. Each Netflix profile can have one game handle. Note: Game handles are not available in Kids profiles."
+    },
+    {
+     "id": "netflix-6",
+     "packageName": "com.netflix.mediaclient",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Parents can set a custom maturity rating level on any profile or block specific shows and movies so they do not appear on that profile.",
+     "sourceUrl": "https://help.netflix.com/en/node/114276",
+     "sourceTitle": "How to set profile maturity ratings or block titles | Netflix Help Center",
+     "publisher": "Netflix, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "When you set a maturity rating for a profile, that profile will only see shows, movies, and games with a rating at or below that level. You can also block specific shows or movies from individual profiles."
+    },
+    {
+     "id": "netflix-7",
+     "packageName": "com.netflix.mediaclient",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Account owners can require a PIN on the main profile before any new profile can be created, preventing children from bypassing maturity restrictions by adding an unrestricted profile.",
+     "sourceUrl": "https://help.netflix.com/en/node/114277",
+     "sourceTitle": "How to add, edit, or remove a profile PIN | Netflix Help Center",
+     "publisher": "Netflix, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "To require a PIN any time a new profile is added to your account, check the box to Require PIN to add new profiles . Note: This can only be selected when adding a Profile Lock for the main (first) profile."
+    },
+    {
+     "id": "netflix-8",
+     "packageName": "com.netflix.mediaclient",
+     "claimType": "MONETIZATION",
+     "claim": "Netflix mobile games are included with a Netflix membership and have no ads, no extra fees, and no in-app purchases.",
+     "sourceUrl": "https://help.netflix.com/en/node/121442",
+     "sourceTitle": "Play games on mobile devices | Netflix Help Center",
+     "publisher": "Netflix, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "No ads. No extra fees. No in-app purchases. Unlimited access to more than 80 exclusive mobile games. Included with your Netflix membership."
+    },
+    {
+     "id": "netflix-9",
+     "packageName": "com.netflix.mediaclient",
+     "claimType": "ENGAGEMENT_DESIGN",
+     "claim": "Netflix can automatically play the next episode in a series, and users or parents can toggle Autoplay Next Episode on or off per profile.",
+     "sourceUrl": "https://help.netflix.com/en/node/121518",
+     "sourceTitle": "How to autoplay the next episode | Netflix Help Center",
+     "publisher": "Netflix, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "You can set Netflix to automatically play the next episode in a series. Android phone or tablet, iPhone, or iPad Open the Netflix app and select a profile. In the lower right, tap My Netflix . At the top, tap the profile name. Tap Manage Profiles . Select the profile you want to edit. Toggle the switch next to Autoplay Next Episode to turn the setting on or off."
+    },
+    {
+     "id": "netflix-10",
+     "packageName": "com.netflix.mediaclient",
+     "claimType": "ENGAGEMENT_DESIGN",
+     "claim": "Netflix can play video previews automatically while browsing, and users can toggle Autoplay Previews on or off for each profile.",
+     "sourceUrl": "https://help.netflix.com/en/node/2102",
+     "sourceTitle": "How to turn preview autoplay on or off | Netflix Help Center",
+     "publisher": "Netflix, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "To help you find your next show or movie, you can set Netflix to play previews automatically. Note: iPads and some older TVs and TV streaming devices don't support preview autoplay."
+    }
+   ],
+   "dimensions": [
+    {
+     "dimension": "PRIVACY",
+     "baseSeverity": 2.0,
+     "traits": [],
+     "evidenceIds": [
+      "netflix-1",
+      "netflix-2"
+     ],
+     "concern": "Collects profile and viewing history data; Netflix does not engage in behavioral advertising on Kids profiles, and Kids profiles cannot have an email address added or access account settings.",
+     "remainingRisk": "Non-Kids profiles on ad-supported plans may still be subject to behavioral advertising unless opted out.",
+     "parentAction": "Use a Netflix Kids profile for younger children and review Advertising Choices on standard profiles.",
+     "mitigations": [
+      {
+       "id": "netflix-m1",
+       "dimension": "PRIVACY",
+       "evidenceIds": [
+        "netflix-1",
+        "netflix-2"
+       ],
+       "effectiveness": 0.3,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Netflix does not engage in behavioral advertising on Kids profiles and blocks Kids profiles from adding an email address or opening account settings.",
+       "ageBands": [
+        "UNDER_13"
+       ]
+      }
+     ]
+    },
+    {
+     "dimension": "SECURITY",
+     "baseSeverity": 2.0,
+     "traits": [],
+     "evidenceIds": [
+      "netflix-3",
+      "netflix-4"
+     ],
+     "concern": "Provides device session management (Sign out of all or specific devices), 4-digit Profile Lock PINs, and a responsible disclosure / bug bounty program.",
+     "remainingRisk": "Profile Lock PINs are optional and must be configured by the account owner.",
+     "parentAction": "Set a 4-digit Profile Lock PIN on adult profiles and review active devices on the Manage Access & Devices page.",
+     "mitigations": [
+      {
+       "id": "netflix-m2",
+       "dimension": "SECURITY",
+       "evidenceIds": [
+        "netflix-3"
+       ],
+       "effectiveness": 0.1,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Account owners can remotely sign out of all or specific unrecognized devices."
+      },
+      {
+       "id": "netflix-m3",
+       "dimension": "SECURITY",
+       "evidenceIds": [
+        "netflix-4"
+       ],
+       "effectiveness": 0.2,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Account owners can lock individual profiles with a 4-digit Profile Lock PIN."
+      }
+     ]
+    },
+    {
+     "dimension": "STRANGER_CONTACT",
+     "baseSeverity": 1.5,
+     "traits": [],
+     "evidenceIds": [
+      "netflix-5"
+     ],
+     "concern": "Video streaming and mobile games platform without open user messaging; public game handles appear on leaderboards in participating Netflix games, and game handles are disabled on Kids profiles.",
+     "remainingRisk": "Standard profiles used by teens can still create a public game handle visible on game leaderboards.",
+     "parentAction": "Use a Kids profile for under-13s and choose a non-identifying game handle on teen profiles.",
+     "mitigations": [
+      {
+       "id": "netflix-m4",
+       "dimension": "STRANGER_CONTACT",
+       "evidenceIds": [
+        "netflix-5"
+       ],
+       "effectiveness": 0.3,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Netflix game handles are not available in Kids profiles.",
+       "ageBands": [
+        "UNDER_13"
+       ]
+      }
+     ]
+    },
+    {
+     "dimension": "CONTENT",
+     "baseSeverity": 3.0,
+     "traits": [],
+     "evidenceIds": [
+      "netflix-2",
+      "netflix-6",
+      "netflix-7"
+     ],
+     "concern": "Catalog spans kids programming through TV-MA / R-rated mature series, movies, and M-rated mobile games.",
+     "remainingRisk": "Children can switch to an unrestricted adult profile unless Profile Lock PINs and 'Require PIN to add new profiles' are enabled.",
+     "parentAction": "Create a Kids or maturity-restricted profile for your child, lock adult profiles with a PIN, and check 'Require PIN to add new profiles'.",
+     "mitigations": [
+      {
+       "id": "netflix-m5",
+       "dimension": "CONTENT",
+       "evidenceIds": [
+        "netflix-2"
+       ],
+       "effectiveness": 0.3,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "The Netflix Kids experience plays only shows, movies, and games selected for kids.",
+       "ageBands": [
+        "UNDER_13"
+       ]
+      },
+      {
+       "id": "netflix-m6",
+       "dimension": "CONTENT",
+       "evidenceIds": [
+        "netflix-6",
+        "netflix-7"
+       ],
+       "effectiveness": 0.2,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Parents can set per-profile maturity rating caps, block specific titles, and require a PIN to add new profiles."
+      }
+     ]
+    },
+    {
+     "dimension": "SPENDING",
+     "baseSeverity": 1.0,
+     "traits": [],
+     "evidenceIds": [
+      "netflix-0",
+      "netflix-8"
+     ],
+     "concern": "Paid subscription service (18+ to subscribe); included Netflix mobile games have no ads, no extra fees, and no in-app purchases.",
+     "remainingRisk": "Only the Netflix Help Center statement on mobile games and subscription age was verified.",
+     "parentAction": "Keep account credentials private so children cannot alter the subscription plan.",
+     "mitigations": [
+      {
+       "id": "netflix-m7",
+       "dimension": "SPENDING",
+       "evidenceIds": [
+        "netflix-8"
+       ],
+       "effectiveness": 0.35,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Netflix mobile games include no ads, no extra fees, and no in-app purchases."
+      }
+     ]
+    },
+    {
+     "dimension": "ENGAGEMENT",
+     "baseSeverity": 2.5,
+     "traits": [],
+     "evidenceIds": [
+      "netflix-9",
+      "netflix-10"
+     ],
+     "concern": "Autoplay Next Episode and Autoplay Previews encourage continuous back-to-back episode viewing.",
+     "remainingRisk": "Both autoplay settings can be turned off per profile in Manage Profiles.",
+     "parentAction": "Turn off Autoplay Next Episode and Autoplay Previews on your child's profile.",
+     "mitigations": [
+      {
+       "id": "netflix-m8",
+       "dimension": "ENGAGEMENT",
+       "evidenceIds": [
+        "netflix-9",
+        "netflix-10"
+       ],
+       "effectiveness": 0.25,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Parents can turn off Autoplay Next Episode and Autoplay Previews for each profile."
+      }
+     ]
+    }
+   ],
+   "reviewThemes": [],
+   "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
   }
  ]
 }
