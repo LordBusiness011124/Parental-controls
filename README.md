@@ -93,6 +93,27 @@ In the emulator, enable *Family App Check* under Settings → Accessibility to d
 6. Back in Parent mode tap **Simulate advisory (DEMO)**: a clearly labeled fictional alert appears. Acknowledge it, then resolve it separately.
 7. Turn the accessibility service off in Settings: Protection status changes to "Access not granted" (on the next dashboard view), and a local notification is posted if notifications are allowed.
 
+## Cost: everything here is free
+
+| Item | Cost |
+| --- | --- |
+| Android SDK, emulator, Gradle, JDK | Free |
+| GitHub private repo and CI (`.github/workflows/ci.yml`, 2,000 included minutes/month) | Free |
+| App, Room, WorkManager, offline catalog and scoring | Free |
+| Firebase AI Logic with the **Gemini Developer API** backend (Spark plan, no card) | Free tier, rate limited |
+| App Check debug provider | Free |
+
+Not used because they cost money: Vertex AI backend, billed Gemini tiers, and a Google Play developer account ($25 one-time, only needed to publish; sideloading an APK is free). The app protects the free tier: AI is off by default, runs only when a parent presses a button, is capped at 20 real calls per day (cache hits are free), stops retrying and pauses for 15 minutes when the backend reports quota exhaustion, and nothing calls AI in the background. Google Search grounding for the freshness check may need a billed plan; if it returns a quota error the app just says so and keeps the age-based check.
+
+## What is left to finish (needs a person)
+
+1. **Firebase (free Spark plan):** add Firebase to a Google Cloud project, register the Android app `com.hackathon.parentalcontrols`, enable AI Logic with the Gemini Developer API, register App Check (Play Integrity; debug token for debug builds), then set `firebase.projectId`, `firebase.appId`, `firebase.apiKey`, `gemini.model` in `~/.gradle/gradle.properties`. Test on the emulator and confirm the explanation works through `FirebaseGeminiProvider`.
+2. **Test on a real Android phone.** Accessibility event behaviour differs by manufacturer and Android version; blocking, time counting, the overlay and recovery must be checked on the target device before claiming they work there.
+3. **Test with TalkBack and large text** (designed for, never tested).
+4. **Review the real reports** for accuracy and tone before showing them to anyone: severity numbers are curator judgments, and each dimension rests on only a few sources.
+5. **WhatsApp:** its help center blocks automated verification. Open the cited pages in a browser, confirm the quotes yourself, and re-run `curation/build_catalog.py`; otherwise it stays "Insufficient evidence".
+6. **Optional:** add more apps with the curation pipeline; separate parent and child devices and managed-device enforcement are future work. Publishing on Google Play would also need a Play policy declaration for the Accessibility API and the $25 developer account.
+
 ## Known limitations
 
 - **Not tamper-proof.** Blocking is best effort. It can be defeated by disabling the service, reboot/safe mode, uninstalling, or changing the clock. Time and zone changes are flagged, not prevented. Strong enforcement needs device/profile-owner management, which is a future `ManagedDeviceEnforcer`.

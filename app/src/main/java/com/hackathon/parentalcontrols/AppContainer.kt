@@ -66,7 +66,8 @@ class AppContainer(context: Context) {
     }
     val aiSettings by lazy { AiSettings(appContext) }
     val aiProvider by lazy { FirebaseGeminiProvider(appContext) }
-    val explanationService by lazy { ExplanationService(aiProvider) }
+    val aiGuard by lazy { com.hackathon.parentalcontrols.domain.ai.AiGuard(com.hackathon.parentalcontrols.data.ai.DailyAiBudget(appContext)) }
+    val explanationService by lazy { ExplanationService(aiProvider, guard = aiGuard) }
     val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val metaStore by lazy { MetaStore(appContext) }
     val alertRepository: AlertRepository by lazy { RoomAlertRepository(database.alertDao()) }

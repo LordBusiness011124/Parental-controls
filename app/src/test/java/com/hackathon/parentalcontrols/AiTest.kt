@@ -135,3 +135,48 @@ class RelevanceTest {
         assertEquals(app.evidence.size, EvidenceFreshness.reviewDue(app.evidence, java.time.LocalDate.parse("2027-06-01")).size)
     }
 }
+
+class AiGuardTest {
+    private val app = CatalogParser.parse(File("src/main/assets/catalog/demo_catalog.json").readText()).apps.first()
+    private val assessment = ScoreEngine().baseline(app, AgeBand.AGE_13_15, Instant.parse("2026-11-14T00:00:00Z"))
+    private val req = AiRequest(app.identity.packageName, app.identity.displayName, AgeBand.AGE_13_15, app.evidence, assessment.rubricVersion, assessment.evidenceHash)
+    private class P(val onCall: suspend () -> String) : AiExplanationProvider {
+        var calls = 0
+        override val modelVersion = "m"; override val isConfigured = true
+        override suspend fun generate(prompt: String, system: String, grounded: Boolean): String { calls++; return onCall() }
+    }
+    private val good = """{"summary":"s","risks":[],"mitigations":[],"unknowns":[],"disclaimer":"d"}"""
+
+    @Test fun quotaErrorIsNotRetriedAndPausesAiForTheCooldown() = runTest {
+        var now = 0L
+        val p = P { throw QuotaExceededException("429") }
+        val s = ExplanationService(p, clock = { now }, maxAttempts = 3, backoffMillis = 1, guard = AiGuard(clock = { now }))
+        val (e1, msg1) = s.explain(app, assessment, req, true)
+        assertEquals(ExplanationSource.OFFLINE, e1.source); assertEquals(1, p.calls); assertTrue(msg1!!.contains("quota"))
+        s.explain(app, assessment, req.copy(evidenceHash = "x"), true)
+        assertEquals("cooldown must stop further calls", 1, p.calls)
+        now += 16 * 60_000
+        s.explain(app, assessment, req.copy(evidenceHash = "y"), true)
+        assertEquals("cooldown ends", 2, p.calls)
+    }
+
+    @Test fun dailyBudgetStopsCallsAndCacheHitsAreFree() = runTest {
+        var left = 2
+        val p = P { good }
+        val s = ExplanationService(p, guard = AiGuard(budget = { if (left > 0) { left--; true } else false }))
+        s.explain(app, assessment, req, true)                       // call 1 (cached afterwards)
+        s.explain(app, assessment, req, true)                       // cache hit: free
+        s.explain(app, assessment, req.copy(evidenceHash = "b"), true) // call 2
+        val (e, msg) = s.explain(app, assessment, req.copy(evidenceHash = "c"), true) // over budget
+        assertEquals(2, p.calls); assertEquals(ExplanationSource.OFFLINE, e.source); assertTrue(msg!!.contains("limit"))
+    }
+
+    @Test fun relevanceCheckRespectsTheGuardToo() = runTest {
+        val p = P { throw QuotaExceededException() }
+        val g = AiGuard()
+        val svc = RelevanceService(p, guard = g)
+        assertTrue(svc.check("a", "b.c", app.evidence).isFailure)
+        assertTrue(svc.check("a", "b.c", app.evidence).exceptionOrNull()!!.message!!.contains("quota"))
+        assertEquals(1, p.calls)
+    }
+}

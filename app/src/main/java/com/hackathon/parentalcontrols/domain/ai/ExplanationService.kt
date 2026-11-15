@@ -20,6 +20,7 @@ class ExplanationService(
     private val timeoutMillis: Long = 20_000,
     private val maxAttempts: Int = 2,
     private val backoffMillis: Long = 500,
+    private val guard: AiGuard = AiGuard(clock = clock),
 ) {
     fun offline(app: CatalogApp, a: Assessment) =
         Explanation(OfflineExplainer.explain(app, a), ExplanationSource.OFFLINE, clock(), null)
@@ -33,6 +34,7 @@ class ExplanationService(
         val allowed = req.evidence.map { it.id }.toSet()
         var lastError = "Unknown error"
         repeat(maxAttempts) { attempt ->
+            guard.acquire()?.let { return offline(app, assessment) to "$it. Showing the offline summary instead." }
             try {
                 val raw = withTimeout(timeoutMillis) { provider.generate(PromptBuilder.user(req), PromptBuilder.SYSTEM) }
                 when (val v = AiOutputValidator.validate(raw, allowed)) {
@@ -47,6 +49,9 @@ class ExplanationService(
                 lastError = "The AI service timed out"
             } catch (e: CancellationException) {
                 throw e
+            } catch (e: QuotaExceededException) {
+                guard.onQuotaExceeded()
+                return offline(app, assessment) to "The free AI quota was reached. Showing the offline summary instead."
             } catch (e: Exception) {
                 lastError = "The AI service is unavailable"
             }

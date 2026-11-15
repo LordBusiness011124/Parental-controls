@@ -14,6 +14,7 @@ import com.google.firebase.appcheck.debug.DebugAppCheckProviderFactory
 import com.google.firebase.appcheck.playintegrity.PlayIntegrityAppCheckProviderFactory
 import com.hackathon.parentalcontrols.BuildConfig
 import com.hackathon.parentalcontrols.domain.ai.AiExplanationProvider
+import com.hackathon.parentalcontrols.domain.ai.QuotaExceededException
 
 /**
  * Gemini through Firebase AI Logic with App Check. No secret key lives in the APK. Needs network and
@@ -41,6 +42,19 @@ class FirebaseGeminiProvider(private val context: Context) : AiExplanationProvid
 
     override suspend fun generate(prompt: String, system: String, grounded: Boolean): String {
         val firebase = checkNotNull(app) { "AI is not configured" }
+        try {
+            return call(firebase, prompt, system, grounded)
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            // Quota/rate-limit responses must not be retried; map them so the guard can pause AI.
+            val text = (e::class.java.simpleName + " " + e.message).lowercase()
+            if ("quota" in text || "429" in text || "resource_exhausted" in text || "rate limit" in text) throw QuotaExceededException(e.message)
+            throw e
+        }
+    }
+
+    private suspend fun call(firebase: FirebaseApp, prompt: String, system: String, grounded: Boolean): String {
         val model = Firebase.ai(firebase, backend = GenerativeBackend.googleAI()).generativeModel(
             modelName = BuildConfig.GEMINI_MODEL,
             generationConfig = generationConfig { if (!grounded) responseMimeType = "application/json"; temperature = 0.2f; maxOutputTokens = 1500 },

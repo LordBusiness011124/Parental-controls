@@ -67,10 +67,11 @@ object RelevancePrompt {
     }
 }
 
-class RelevanceService(private val provider: AiExplanationProvider, private val timeoutMillis: Long = 45_000) {
+class RelevanceService(private val provider: AiExplanationProvider, private val timeoutMillis: Long = 45_000, private val guard: AiGuard = AiGuard()) {
     /** Returns suggestions, or a failure message. Never throws except cancellation. */
     suspend fun check(appName: String, packageName: String, evidence: List<Evidence>): Result<List<RelevanceItem>> {
         if (!provider.isConfigured) return Result.failure(IllegalStateException("AI is not configured"))
+        guard.acquire()?.let { return Result.failure(IllegalStateException(it)) }
         return try {
             val raw = kotlinx.coroutines.withTimeout(timeoutMillis) {
                 provider.generate(RelevancePrompt.user(appName, packageName, evidence), RelevancePrompt.SYSTEM, grounded = true)
@@ -80,6 +81,9 @@ class RelevanceService(private val provider: AiExplanationProvider, private val 
             Result.failure(IllegalStateException("The AI service timed out"))
         } catch (e: CancellationException) {
             throw e
+        } catch (e: QuotaExceededException) {
+            guard.onQuotaExceeded()
+            Result.failure(IllegalStateException("The free AI quota was reached"))
         } catch (e: Exception) {
             Result.failure(IllegalStateException("The AI service is unavailable"))
         }

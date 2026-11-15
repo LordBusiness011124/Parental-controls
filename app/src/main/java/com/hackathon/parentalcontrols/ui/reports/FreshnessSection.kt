@@ -49,7 +49,7 @@ fun FreshnessSection(app: CatalogApp, container: AppContainer) {
         OutlinedButton(enabled = !busy, onClick = {
             busy = true; error = null
             scope.launch {
-                RelevanceService(container.aiProvider).check(app.identity.displayName, app.identity.packageName, app.evidence)
+                RelevanceService(container.aiProvider, guard = container.aiGuard).check(app.identity.displayName, app.identity.packageName, app.evidence)
                     .onSuccess { r ->
                         items = r
                         r.filter { it.verdict == RelevanceVerdict.POSSIBLY_OUTDATED }.forEach {
