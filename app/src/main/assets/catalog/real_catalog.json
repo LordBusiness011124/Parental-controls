@@ -4625,6 +4625,341 @@
    ],
    "reviewThemes": [],
    "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
+  },
+  {
+   "identity": {
+    "packageName": "com.mojang.minecraftpe",
+    "developer": "Mojang",
+    "displayName": "Minecraft",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.mojang.minecraftpe"
+   },
+   "category": "Games",
+   "minimumAge": null,
+   "isDemo": false,
+   "evidence": [
+    {
+     "id": "minecraft-0",
+     "packageName": "com.mojang.minecraftpe",
+     "claimType": "MINIMUM_AGE",
+     "claim": "Minecraft allows players of all ages; accounts for players under 16 in the US and EU (or 19 in South Korea) are designated as Child accounts that require an associated adult Microsoft account and only allow parent accounts to modify settings.",
+     "sourceUrl": "https://www.minecraft.net/en-us/article/parental-controls",
+     "sourceTitle": "Parental Controls in Minecraft | Minecraft",
+     "publisher": "Mojang AB / Microsoft Corporation",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Child accounts are all accounts for those under the age of 16 for the US & EU, and 19 for South Korea. If there isn't an adult account associated with the child account, the adult must make a Microsoft account and associate the already-created child account with it. Only parent accounts can modify settings.",
+     "publishedAt": "2023-09-22"
+    },
+    {
+     "id": "minecraft-1",
+     "packageName": "com.mojang.minecraftpe",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "Microsoft's Privacy Statement applies to all Minecraft Services and requires parental or guardian consent or authorization before users under 13 (or local statutory age) create an account.",
+     "sourceUrl": "https://privacy.microsoft.com/en-us/privacystatement",
+     "sourceTitle": "Microsoft Privacy Statement – Microsoft privacy",
+     "publisher": "Microsoft Corporation",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "For users under the age of 13 or as specified by law in their jurisdiction, certain Microsoft products and services will either block users under that age or require parental or guardian consent or authorization before use, including when creating an account."
+    },
+    {
+     "id": "minecraft-2",
+     "packageName": "com.mojang.minecraftpe",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Microsoft states it does not deliver personalized advertising to children whose Microsoft account birthdate identifies them as under 18 years of age.",
+     "sourceUrl": "https://privacy.microsoft.com/en-us/privacystatement",
+     "sourceTitle": "Microsoft Privacy Statement – Microsoft privacy",
+     "publisher": "Microsoft Corporation",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "We do not deliver personalized advertising to children whose birthdate in their Microsoft account identifies them as under 18 years of age."
+    },
+    {
+     "id": "minecraft-3",
+     "packageName": "com.mojang.minecraftpe",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Microsoft states it uses security technologies and procedures, including limited-access systems in controlled facilities and encryption of confidential data in transit, to protect personal data.",
+     "sourceUrl": "https://privacy.microsoft.com/en-us/privacystatement",
+     "sourceTitle": "Microsoft Privacy Statement – Microsoft privacy",
+     "publisher": "Microsoft Corporation",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Microsoft is committed to protecting the security of your personal data and uses a variety of security technologies and procedures to help protect your personal data from unauthorized access, use, or disclosure."
+    },
+    {
+     "id": "minecraft-4",
+     "packageName": "com.mojang.minecraftpe",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Parents can configure Xbox/Microsoft account online safety settings to allow or block joining multiplayer games, joining clubs, adding Xbox Live friends, and communicating via voice, text, or invites (Everyone, Friends, or Block).",
+     "sourceUrl": "https://www.minecraft.net/en-us/article/parental-controls",
+     "sourceTitle": "Parental Controls in Minecraft | Minecraft",
+     "publisher": "Mojang AB / Microsoft Corporation",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "To enable chat for people not on your child’s friends list, click “Privacy” in the table header, and then locate the setting labeled “Others can communicate with voice, text, or invites.” Choose Everyone , Friends, or Block .",
+     "publishedAt": "2023-09-22"
+    },
+    {
+     "id": "minecraft-5",
+     "packageName": "com.mojang.minecraftpe",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Minecraft includes an in-game Player Reporting screen where players can mute/hide all chat messages from a player or report abusive messages with surrounding chat context to Minecraft moderators.",
+     "sourceUrl": "https://www.minecraft.net/en-us/article/parental-controls",
+     "sourceTitle": "Parental Controls in Minecraft | Minecraft",
+     "publisher": "Mojang AB / Microsoft Corporation",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "The button marked with a chat box allows you to hide all messages from a player. If you hide a player’s messages, you’ll no longer be able to see those messages – though other players will. The button marked with a yellow warning symbol allows you to report an abusive message.",
+     "publishedAt": "2023-09-22"
+    },
+    {
+     "id": "minecraft-6",
+     "packageName": "com.mojang.minecraftpe",
+     "claimType": "CONTENT_POLICY",
+     "claim": "Minecraft's Community Standards enforce a zero-tolerance policy against hate speech, terrorist or violent extremist content, bullying, harassment, sexual solicitation, fraud, or threats, while noting Mojang does not pre-screen all user-created worlds in Realms.",
+     "sourceUrl": "https://www.minecraft.net/en-us/eula",
+     "sourceTitle": "Minecraft EULA | Minecraft",
+     "publisher": "Mojang AB / Microsoft Corporation",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "To keep the Minecraft community welcoming and inclusive for everyone, we have a zero-tolerance policy towards hate speech, terrorist or violent extremist content, bullying, harassing, sexual solicitation, fraud, or threatening others."
+    },
+    {
+     "id": "minecraft-7",
+     "packageName": "com.mojang.minecraftpe",
+     "claimType": "CONTENT_POLICY",
+     "claim": "In Minecraft Realms, users have freedom to create their own worlds and Mojang states it is technically impossible to proactively monitor every bit of user content, though it removes unlawful or violating content upon complaint.",
+     "sourceUrl": "https://www.minecraft.net/en-us/eula",
+     "sourceTitle": "Minecraft EULA | Minecraft",
+     "publisher": "Mojang AB / Microsoft Corporation",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Because we provide users with the freedom to create their own worlds within their Realms, and its technically impossible for us to monitor every bit of user content in our Realms, please note that: the views expressed in any user content are the views of the individual authors or creators and not us or anyone connected with us unless we specify otherwise;"
+    },
+    {
+     "id": "minecraft-8",
+     "packageName": "com.mojang.minecraftpe",
+     "claimType": "MONETIZATION",
+     "claim": "Minecraft is a paid game that also offers optional paid subscriptions (Minecraft Realms and Marketplace Pass) and downloadable Marketplace content (skin packs, texture packs, and add-ons).",
+     "sourceUrl": "https://www.minecraft.net/en-us/eula",
+     "sourceTitle": "Minecraft EULA | Minecraft",
+     "publisher": "Mojang AB / Microsoft Corporation",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Minecraft Realms (“Realms”) is our online service that allows people to play with others on dedicated servers that are hosted by us. Realms is not included with your purchase of Minecraft; it is an add-on to the game."
+    },
+    {
+     "id": "minecraft-9",
+     "packageName": "com.mojang.minecraftpe",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Xbox/Microsoft family settings include Ask a Parent purchase approval, passkeys, and child allowance limits for store purchases.",
+     "sourceUrl": "https://www.xbox.com/en-US/family-hub",
+     "sourceTitle": "Xbox Family Hub | Xbox",
+     "publisher": "Microsoft Corporation",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "With Ask a Parent, you’ll receive an email when your kids want to purchase a game or app and need your help to fund the purchase. Or you can create a passkey to limit purchases made on your account."
+    },
+    {
+     "id": "minecraft-10",
+     "packageName": "com.mojang.minecraftpe",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Parents can set daily game and device screen-time schedules and receive activity reports for their child's Microsoft account via Xbox Family Settings or account.microsoft.com/family.",
+     "sourceUrl": "https://www.xbox.com/en-US/family-hub",
+     "sourceTitle": "Xbox Family Hub | Xbox",
+     "publisher": "Microsoft Corporation",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Set a time limit for a specific game or app in your Microsoft family group account. These time limits are shared across your XBOX consoles and Windows devices through account.microsoft.com ."
+    }
+   ],
+   "dimensions": [
+    {
+     "dimension": "PRIVACY",
+     "baseSeverity": 2.0,
+     "traits": [],
+     "evidenceIds": [
+      "minecraft-1",
+      "minecraft-2"
+     ],
+     "concern": "Microsoft's Privacy Statement governs Minecraft Services, requiring parental consent for under-13 Microsoft accounts and prohibiting personalized advertising for accounts under 18.",
+     "remainingRisk": "Multiplayer servers operated by third parties may have their own data practices if a child joins non-official servers.",
+     "parentAction": "Create a child Microsoft account in your Microsoft family group so under-18 ad restrictions and parental consent controls apply.",
+     "mitigations": [
+      {
+       "id": "minecraft-m1",
+       "dimension": "PRIVACY",
+       "evidenceIds": [
+        "minecraft-1"
+       ],
+       "effectiveness": 0.2,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Users under 13 require parental or guardian consent or authorization when creating a Microsoft account.",
+       "ageBands": [
+        "UNDER_13"
+       ]
+      },
+      {
+       "id": "minecraft-m2",
+       "dimension": "PRIVACY",
+       "evidenceIds": [
+        "minecraft-2"
+       ],
+       "effectiveness": 0.3,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Microsoft does not deliver personalized advertising to accounts whose birthdate identifies the user as under 18.",
+       "ageBands": [
+        "UNDER_13",
+        "AGE_13_15",
+        "AGE_16_17"
+       ]
+      }
+     ]
+    },
+    {
+     "dimension": "SECURITY",
+     "baseSeverity": 2.0,
+     "traits": [],
+     "evidenceIds": [
+      "minecraft-3"
+     ],
+     "concern": "Uses Microsoft account authentication and Microsoft security infrastructure, with parental controls locked to the associated adult Microsoft account.",
+     "remainingRisk": "Only developer documentation was verified; no Minecraft Bedrock Android client vulnerability advisories were collected.",
+     "parentAction": "Keep Minecraft updated to the latest release and protect the parent Microsoft account with two-step verification.",
+     "mitigations": []
+    },
+    {
+     "dimension": "STRANGER_CONTACT",
+     "baseSeverity": 3.0,
+     "traits": [],
+     "evidenceIds": [
+      "minecraft-0",
+      "minecraft-4",
+      "minecraft-5"
+     ],
+     "concern": "Supports online multiplayer Realms, servers, clubs, and voice/text chat; child accounts (<16 in US/EU) have online multiplayer and chat settings controlled by the parent account.",
+     "remainingRisk": "If a parent sets 'Others can communicate with voice, text, or invites' to Everyone, the child can chat with strangers on multiplayer servers.",
+     "parentAction": "In account.xbox.com/settings, set 'Others can communicate with voice, text, or invites' to Friends or Block for your child's account.",
+     "mitigations": [
+      {
+       "id": "minecraft-m3",
+       "dimension": "STRANGER_CONTACT",
+       "evidenceIds": [
+        "minecraft-0",
+        "minecraft-4"
+       ],
+       "effectiveness": 0.35,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Parents control whether a child account (<16) can join multiplayer games, add friends, or communicate with Everyone, Friends, or Block."
+      },
+      {
+       "id": "minecraft-m4",
+       "dimension": "STRANGER_CONTACT",
+       "evidenceIds": [
+        "minecraft-5"
+       ],
+       "effectiveness": 0.15,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Players can mute all messages from any player or report abusive chat messages to moderators from the pause menu."
+      }
+     ]
+    },
+    {
+     "dimension": "CONTENT",
+     "baseSeverity": 2.5,
+     "traits": [],
+     "evidenceIds": [
+      "minecraft-6",
+      "minecraft-7"
+     ],
+     "concern": "Block-building sandbox game with Community Standards prohibiting hate speech, harassment, and sexual solicitation; user-created worlds in Realms and multiplayer servers are not pre-screened.",
+     "remainingRisk": "Mojang notes it is technically impossible to pre-screen all user-built creations inside private Realms or servers.",
+     "parentAction": "Play in single-player or family-only Realms with younger children and review any multiplayer servers before allowing access.",
+     "mitigations": [
+      {
+       "id": "minecraft-m5",
+       "dimension": "CONTENT",
+       "evidenceIds": [
+        "minecraft-6"
+       ],
+       "effectiveness": 0.2,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Minecraft enforces Community Standards with zero tolerance for hate speech, sexual solicitation, bullying, and threats."
+      }
+     ]
+    },
+    {
+     "dimension": "SPENDING",
+     "baseSeverity": 2.5,
+     "traits": [],
+     "evidenceIds": [
+      "minecraft-8",
+      "minecraft-9"
+     ],
+     "concern": "Paid base game that also offers optional paid subscriptions (Minecraft Realms) and downloadable Marketplace content.",
+     "remainingRisk": "Marketplace add-ons and Realms subscriptions cost extra beyond the initial game purchase.",
+     "parentAction": "Enable 'Ask a Parent' purchase approval on your child's Microsoft account and require Google Play authentication.",
+     "mitigations": [
+      {
+       "id": "minecraft-m6",
+       "dimension": "SPENDING",
+       "evidenceIds": [
+        "minecraft-9"
+       ],
+       "effectiveness": 0.25,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Microsoft Family Settings provides 'Ask a Parent' purchase approval and spending passkeys."
+      }
+     ]
+    },
+    {
+     "dimension": "ENGAGEMENT",
+     "baseSeverity": 2.5,
+     "traits": [],
+     "evidenceIds": [
+      "minecraft-10"
+     ],
+     "concern": "Open-ended creative and survival sandbox play can lead to long play sessions without natural stopping points.",
+     "remainingRisk": "The Android app relies on OS-level or Microsoft Family screen-time limits rather than a built-in in-app session timer.",
+     "parentAction": "Set daily game time limits via Google Family Link or Microsoft Family Settings.",
+     "mitigations": [
+      {
+       "id": "minecraft-m7",
+       "dimension": "ENGAGEMENT",
+       "evidenceIds": [
+        "minecraft-10"
+       ],
+       "effectiveness": 0.2,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Parents can set game and device screen-time limits and view activity reports in Microsoft Family Settings."
+      }
+     ]
+    }
+   ],
+   "reviewThemes": [],
+   "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
   }
  ]
 }

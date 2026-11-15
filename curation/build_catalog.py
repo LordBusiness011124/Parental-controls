@@ -361,5 +361,32 @@ def clash_royale(ids):
 apps.append(build("clash_royale", "com.supercell.clashroyale", "clashroyale", "Clash Royale", "Supercell", "https://play.google.com/store/apps/details?id=com.supercell.clashroyale", "Games", None,
                   [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], clash_royale))
 
+# ---- Minecraft: all six dimensions covered from official Minecraft, Xbox Family Hub, and Microsoft Privacy Statement docs. Designed for all ages with Microsoft Child Accounts under 16.
+def minecraft(ids):
+    p = "minecraft"
+    return [
+     dim("PRIVACY", 2.0, ids(1, 2), "Microsoft's Privacy Statement governs Minecraft Services, requiring parental consent for under-13 Microsoft accounts and prohibiting personalized advertising for accounts under 18.",
+         "Multiplayer servers operated by third parties may have their own data practices if a child joins non-official servers.", "Create a child Microsoft account in your Microsoft family group so under-18 ad restrictions and parental consent controls apply.",
+         [mit(p, 1, "PRIVACY", ids(1), 0.2, ON, "Users under 13 require parental or guardian consent or authorization when creating a Microsoft account.", [U13]),
+          mit(p, 2, "PRIVACY", ids(2), 0.3, ON, "Microsoft does not deliver personalized advertising to accounts whose birthdate identifies the user as under 18.", [U13, T, O])]),
+     dim("SECURITY", 2.0, ids(3), "Uses Microsoft account authentication and Microsoft security infrastructure, with parental controls locked to the associated adult Microsoft account.",
+         "Only developer documentation was verified; no Minecraft Bedrock Android client vulnerability advisories were collected.", "Keep Minecraft updated to the latest release and protect the parent Microsoft account with two-step verification.", []),
+     dim("STRANGER_CONTACT", 3.0, ids(0, 4, 5), "Supports online multiplayer Realms, servers, clubs, and voice/text chat; child accounts (<16 in US/EU) have online multiplayer and chat settings controlled by the parent account.",
+         "If a parent sets 'Others can communicate with voice, text, or invites' to Everyone, the child can chat with strangers on multiplayer servers.", "In account.xbox.com/settings, set 'Others can communicate with voice, text, or invites' to Friends or Block for your child's account.",
+         [mit(p, 3, "STRANGER_CONTACT", ids(0, 4), 0.35, REC, "Parents control whether a child account (<16) can join multiplayer games, add friends, or communicate with Everyone, Friends, or Block."),
+          mit(p, 4, "STRANGER_CONTACT", ids(5), 0.15, ON, "Players can mute all messages from any player or report abusive chat messages to moderators from the pause menu.")]),
+     dim("CONTENT", 2.5, ids(6, 7), "Block-building sandbox game with Community Standards prohibiting hate speech, harassment, and sexual solicitation; user-created worlds in Realms and multiplayer servers are not pre-screened.",
+         "Mojang notes it is technically impossible to pre-screen all user-built creations inside private Realms or servers.", "Play in single-player or family-only Realms with younger children and review any multiplayer servers before allowing access.",
+         [mit(p, 5, "CONTENT", ids(6), 0.2, ON, "Minecraft enforces Community Standards with zero tolerance for hate speech, sexual solicitation, bullying, and threats.")]),
+     dim("SPENDING", 2.5, ids(8, 9), "Paid base game that also offers optional paid subscriptions (Minecraft Realms) and downloadable Marketplace content.",
+         "Marketplace add-ons and Realms subscriptions cost extra beyond the initial game purchase.", "Enable 'Ask a Parent' purchase approval on your child's Microsoft account and require Google Play authentication.",
+         [mit(p, 6, "SPENDING", ids(9), 0.25, REC, "Microsoft Family Settings provides 'Ask a Parent' purchase approval and spending passkeys.")]),
+     dim("ENGAGEMENT", 2.5, ids(10), "Open-ended creative and survival sandbox play can lead to long play sessions without natural stopping points.",
+         "The Android app relies on OS-level or Microsoft Family screen-time limits rather than a built-in in-app session timer.", "Set daily game time limits via Google Family Link or Microsoft Family Settings.",
+         [mit(p, 7, "ENGAGEMENT", ids(10), 0.2, REC, "Parents can set game and device screen-time limits and view activity reports in Microsoft Family Settings.")]),
+    ]
+apps.append(build("minecraft", "com.mojang.minecraftpe", "minecraft", "Minecraft", "Mojang", "https://play.google.com/store/apps/details?id=com.mojang.minecraftpe", "Games", None,
+                  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], minecraft))
+
 json.dump({"revision": "real-2026-11-14", "apps": apps}, open(OUT, "w"), indent=1, ensure_ascii=False)
 print("wrote", os.path.relpath(OUT), [(a["identity"]["displayName"], len(a["evidence"]), len(a["dimensions"])) for a in apps])
