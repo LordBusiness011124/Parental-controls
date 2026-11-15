@@ -247,5 +247,37 @@ def youtube_kids(ids):
 apps.append(build("youtube_kids", "com.google.android.apps.youtube.kids", "youtubekids", "YouTube Kids", "Google LLC", "https://play.google.com/store/apps/details?id=com.google.android.apps.youtube.kids", "Video", None,
                   [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], youtube_kids))
 
+# ---- Snapchat: all six dimensions covered from official Snap Inc. privacy, safety, and paid features policies. Minimum age 13.
+def snapchat(ids):
+    p = "snapchat"
+    return [
+     dim("PRIVACY", 3.0, ids(1, 2, 3), "Snap serves personalized ads (with category and targeting restrictions for teens); direct Snaps and Chats delete by default, and Snap Map location sharing is off by default.",
+         "Users who opt into Snap Map share precise location with selected friends, and recipients can always screenshot or save Snaps.", "Check Snap Map location-sharing settings together and keep Ghost Mode on unless sharing with trusted family.",
+         [mit(p, 1, "PRIVACY", ids(1), 0.25, ON, "Location sharing on the Snap Map is off by default for all users and cannot be shared with non-friends."),
+          mit(p, 2, "PRIVACY", ids(2), 0.15, ON, "Additional content and targeting restrictions apply to ads shown to teens.", [T, O]),
+          mit(p, 3, "PRIVACY", ids(3), 0.15, ON, "Direct Snaps and Chats delete by default and are not scanned to personalize recommendations or show ads.")],
+         traits=["LOCATION_SHARING"]),
+     dim("SECURITY", 2.0, ids(4), "Snapchat offers two-factor authentication (via authenticator app or SMS) and device session management to protect accounts.",
+         "Only developer security guidance was collected; no independent security advisories or vulnerability disclosures were verified.", "Turn on two-factor authentication using an authenticator app and review linked devices.",
+         [mit(p, 4, "SECURITY", ids(4), 0.15, REC, "Users can enable two-factor authentication and manage active device sessions.")]),
+     dim("STRANGER_CONTACT", 3.0, ids(5, 6), "Ephemeral photo, video, and chat platform; teen accounts are private by default and can only message mutually accepted friends or saved phone contacts.",
+         "Family Centre shows who a teen has chatted with in the past 7 days and their friend list, but intentionally does not show message contents.", "Enroll in Family Centre to review new friends and recent chat partners with your teen.",
+         [mit(p, 5, "STRANGER_CONTACT", ids(5), 0.3, ON, "Teen accounts are private by default and restrict communication to mutually accepted friends or saved device contacts.", [T, O]),
+          mit(p, 6, "STRANGER_CONTACT", ids(6), 0.2, REC, "Family Centre lets parents view their teen's complete friend list and who they have chatted with over the past 7 days.", [T, O])]),
+     dim("CONTENT", 3.0, ids(7, 8), "Includes public Stories, Spotlight short-form videos, and the My AI chatbot.",
+         "Automated and human review filters public content for teens, but parents must enroll in Family Centre to enforce the strictest sensitive-content setting or disable My AI.", "Use Family Centre to restrict sensitive content in Stories and Spotlight and disable My AI if desired.",
+         [mit(p, 7, "CONTENT", ids(7), 0.2, ON, "Snapchat uses human review and machine learning to keep age-inappropriate public content out of teen recommendations.", [T, O]),
+          mit(p, 8, "CONTENT", ids(8), 0.25, REC, "Family Centre allows parents to limit sensitive content in Stories and Spotlight to the strictest setting and disable My AI.", [T, O])]),
+     dim("SPENDING", 2.5, ids(9), "Offers auto-renewing Paid Subscriptions (Snapchat+) and immediate one-time paid features such as Snapstreak Restore, which cannot be cancelled once purchased.",
+         "Snapstreak Restore monetizes the loss of a daily messaging streak and is non-cancellable upon purchase.", "Require parental approval for app-store purchases and avoid linking a payment card to a teen's Snapchat account.", []),
+     dim("ENGAGEMENT", 3.5, ids(9, 10, 11), "Snapstreaks (including paid Snapstreak Restores) and Spotlight short-form video feeds encourage daily habitual return.",
+         "Family Centre reports average daily time spent across features over the past week rather than enforcing a hard daily lock.", "Review weekly screen-time breakdowns in Family Centre and talk about healthy boundaries around Snapstreaks.",
+         [mit(p, 9, "ENGAGEMENT", ids(10), 0.15, REC, "Family Centre shows parents their teen's average daily time spent on Snapchat with a breakdown by feature.", [T, O]),
+          mit(p, 10, "ENGAGEMENT", ids(11), 0.1, ON, "Teen accounts do not see public favourite counts on their Stories or Spotlight posts.", [T, O])],
+         traits=["AUTOPLAY_INFINITE_FEED"]),
+    ]
+apps.append(build("snapchat", "com.snapchat.android", "snapchat", "Snapchat", "Snap Inc", "https://play.google.com/store/apps/details?id=com.snapchat.android", "Social", 13,
+                  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], snapchat))
+
 json.dump({"revision": "real-2026-11-14", "apps": apps}, open(OUT, "w"), indent=1, ensure_ascii=False)
 print("wrote", os.path.relpath(OUT), [(a["identity"]["displayName"], len(a["evidence"]), len(a["dimensions"])) for a in apps])

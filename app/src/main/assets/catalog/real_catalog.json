@@ -3164,6 +3164,406 @@
    ],
    "reviewThemes": [],
    "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
+  },
+  {
+   "identity": {
+    "packageName": "com.snapchat.android",
+    "developer": "Snap Inc",
+    "displayName": "Snapchat",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.snapchat.android"
+   },
+   "category": "Social",
+   "minimumAge": 13,
+   "isDemo": false,
+   "evidence": [
+    {
+     "id": "snapchat-0",
+     "packageName": "com.snapchat.android",
+     "claimType": "MINIMUM_AGE",
+     "claim": "Snap's Privacy Policy states that its services are directed to individuals 13 years and older and requires users to confirm they are at least 13 to create an account.",
+     "sourceUrl": "https://values.snap.com/privacy/privacy-policy",
+     "sourceTitle": "Privacy Policy | Snapchat Privacy",
+     "publisher": "Snap Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Our Services are directed to individuals 13 years and older. Our Services are not directed to children under the age of 13, and you must confirm that you are 13 years or older in order to create an account and use our Services."
+    },
+    {
+     "id": "snapchat-1",
+     "packageName": "com.snapchat.android",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Location sharing on the Snap Map is off by default for all users, and users who opt in can only share their precise location with selected friends on Snapchat.",
+     "sourceUrl": "https://values.snap.com/privacy/teens",
+     "sourceTitle": "Teens | Snapchat Privacy",
+     "publisher": "Snap Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Location sharing on the Snap Map is off by default for all Snapchatters. Snapchatters who do want to share their precise location can only share that location with their friends on Snapchat, and can choose which of those friends can see their location on the Snap Map by adjusting their settings."
+    },
+    {
+     "id": "snapchat-2",
+     "packageName": "com.snapchat.android",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "Snap reviews ads on Snapchat and applies additional restrictions to both the content and targeting of ads for teen accounts.",
+     "sourceUrl": "https://values.snap.com/privacy/teens",
+     "sourceTitle": "Teens | Snapchat Privacy",
+     "publisher": "Snap Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Ads on Snapchat are subject to category and location-specific review to identify and restrict ads that violate our ads policies, and additional restrictions apply to both the content and targeting of ads for teens."
+    },
+    {
+     "id": "snapchat-3",
+     "packageName": "com.snapchat.android",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "Direct Snaps and Chats between friends delete by default and are not scanned to personalize recommendations or show ads.",
+     "sourceUrl": "https://values.snap.com/privacy/privacy-by-product",
+     "sourceTitle": "Privacy by product | Snapchat Privacy",
+     "publisher": "Snap Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Snaps and Chats are private and delete by default, including Voice and Video Chats between you and your friends – meaning we don’t scan their content to personalise your experience, make recommendations or show you ads."
+    },
+    {
+     "id": "snapchat-4",
+     "packageName": "com.snapchat.android",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Snapchat provides two-factor authentication and session management features to help users secure their accounts.",
+     "sourceUrl": "https://values.snap.com/privacy/privacy-through-security",
+     "sourceTitle": "Privacy Through Security | Snapchat Privacy",
+     "publisher": "Snap Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Snapchat also provides you with features like two-factor authentication and session management to help secure your account."
+    },
+    {
+     "id": "snapchat-5",
+     "packageName": "com.snapchat.android",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Teen accounts on Snapchat are private by default, hiding friend lists and restricting direct communication to mutually accepted friends or saved phone contacts.",
+     "sourceUrl": "https://values.snap.com/privacy/teens",
+     "sourceTitle": "Teens | Snapchat Privacy",
+     "publisher": "Snap Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Like all Snapchat accounts, teen accounts are private by default. This means that friend lists are private, and that Snapchatters can only communicate with mutually accepted friends, or those whose numbers they have already saved to their contacts."
+    },
+    {
+     "id": "snapchat-6",
+     "packageName": "com.snapchat.android",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Family Centre allows enrolled parents to see which Snapchat friends or Groups their teens have chatted with in the last seven days without revealing message contents.",
+     "sourceUrl": "https://values.snap.com/privacy/teens",
+     "sourceTitle": "Teens | Snapchat Privacy",
+     "publisher": "Snap Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "See which Snapchat friends or Groups their teens have chatted with in the last seven days, in a way that still protects their privacy by not revealing the actual contents of their conversations."
+    },
+    {
+     "id": "snapchat-7",
+     "packageName": "com.snapchat.android",
+     "claimType": "CONTENT_POLICY",
+     "claim": "Snapchat uses human review and machine learning to identify user-generated public content that may not be appropriate so it is not eligible for recommendation to teen accounts.",
+     "sourceUrl": "https://values.snap.com/privacy/teens",
+     "sourceTitle": "Teens | Snapchat Privacy",
+     "publisher": "Snap Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "For example, we use a combination of human review and machine learning to identify user-generated public content that some may not find appropriate so it is not eligible for recommendation to teen accounts."
+    },
+    {
+     "id": "snapchat-8",
+     "packageName": "com.snapchat.android",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Family Centre lets parents limit their teens' ability to view sensitive content in Stories and Spotlight to the strictest setting and disable the My AI chatbot from responding to their teen.",
+     "sourceUrl": "https://values.snap.com/privacy/teens",
+     "sourceTitle": "Teens | Snapchat Privacy",
+     "publisher": "Snap Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Limit their teens’ ability to view sensitive content in Stories and Spotlight to the strictest setting. Note: Teens already receive filtered content on Stories/Spotlight compared to 18+ Snapchatters. Disable My AI, our AI-powered chatbot, from responding to their teen."
+    },
+    {
+     "id": "snapchat-9",
+     "packageName": "com.snapchat.android",
+     "claimType": "MONETIZATION",
+     "claim": "Snapchat sells auto-renewing Paid Subscriptions (Snapchat+) and immediate one-time paid services such as Snapstreak Restore, which is completed immediately upon purchase and cannot be cancelled.",
+     "sourceUrl": "https://www.snap.com/en-US/terms/paid-features",
+     "sourceTitle": "Paid Features Terms - Snap Inc.",
+     "publisher": "Snap Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "“Snapstreak Restore” is a digital service that can be purchased in order to restore a Snapstreak that has expired. Delivery and performance of each Snapstreak Restore is completed immediately following purchase and payment processing and therefore cannot be cancelled."
+    },
+    {
+     "id": "snapchat-10",
+     "packageName": "com.snapchat.android",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Family Centre lets parents see the average amount of time their teen spent on Snapchat each day over the past week with a breakdown by feature.",
+     "sourceUrl": "https://values.snap.com/privacy/teens",
+     "sourceTitle": "Teens | Snapchat Privacy",
+     "publisher": "Snap Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "See the average amount of time their teen spent on Snapchat each day over the past week, with a breakdown by feature – whether their teen is Chatting or Snapping with friends, creating with the Camera, exploring with the Snap Map, or watching content on Spotlight."
+    },
+    {
+     "id": "snapchat-11",
+     "packageName": "com.snapchat.android",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Teen Snapchatters do not see how many people favourited their Stories or Spotlights.",
+     "sourceUrl": "https://values.snap.com/privacy/teens",
+     "sourceTitle": "Teens | Snapchat Privacy",
+     "publisher": "Snap Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Teen Snapchatters will not see how many people “favourited” their Stories or Spotlights, keeping the focus on creativity over pressure to collect public approval metrics."
+    }
+   ],
+   "dimensions": [
+    {
+     "dimension": "PRIVACY",
+     "baseSeverity": 3.0,
+     "traits": [
+      "LOCATION_SHARING"
+     ],
+     "evidenceIds": [
+      "snapchat-1",
+      "snapchat-2",
+      "snapchat-3"
+     ],
+     "concern": "Snap serves personalized ads (with category and targeting restrictions for teens); direct Snaps and Chats delete by default, and Snap Map location sharing is off by default.",
+     "remainingRisk": "Users who opt into Snap Map share precise location with selected friends, and recipients can always screenshot or save Snaps.",
+     "parentAction": "Check Snap Map location-sharing settings together and keep Ghost Mode on unless sharing with trusted family.",
+     "mitigations": [
+      {
+       "id": "snapchat-m1",
+       "dimension": "PRIVACY",
+       "evidenceIds": [
+        "snapchat-1"
+       ],
+       "effectiveness": 0.25,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Location sharing on the Snap Map is off by default for all users and cannot be shared with non-friends."
+      },
+      {
+       "id": "snapchat-m2",
+       "dimension": "PRIVACY",
+       "evidenceIds": [
+        "snapchat-2"
+       ],
+       "effectiveness": 0.15,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Additional content and targeting restrictions apply to ads shown to teens.",
+       "ageBands": [
+        "AGE_13_15",
+        "AGE_16_17"
+       ]
+      },
+      {
+       "id": "snapchat-m3",
+       "dimension": "PRIVACY",
+       "evidenceIds": [
+        "snapchat-3"
+       ],
+       "effectiveness": 0.15,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Direct Snaps and Chats delete by default and are not scanned to personalize recommendations or show ads."
+      }
+     ]
+    },
+    {
+     "dimension": "SECURITY",
+     "baseSeverity": 2.0,
+     "traits": [],
+     "evidenceIds": [
+      "snapchat-4"
+     ],
+     "concern": "Snapchat offers two-factor authentication (via authenticator app or SMS) and device session management to protect accounts.",
+     "remainingRisk": "Only developer security guidance was collected; no independent security advisories or vulnerability disclosures were verified.",
+     "parentAction": "Turn on two-factor authentication using an authenticator app and review linked devices.",
+     "mitigations": [
+      {
+       "id": "snapchat-m4",
+       "dimension": "SECURITY",
+       "evidenceIds": [
+        "snapchat-4"
+       ],
+       "effectiveness": 0.15,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Users can enable two-factor authentication and manage active device sessions."
+      }
+     ]
+    },
+    {
+     "dimension": "STRANGER_CONTACT",
+     "baseSeverity": 3.0,
+     "traits": [],
+     "evidenceIds": [
+      "snapchat-5",
+      "snapchat-6"
+     ],
+     "concern": "Ephemeral photo, video, and chat platform; teen accounts are private by default and can only message mutually accepted friends or saved phone contacts.",
+     "remainingRisk": "Family Centre shows who a teen has chatted with in the past 7 days and their friend list, but intentionally does not show message contents.",
+     "parentAction": "Enroll in Family Centre to review new friends and recent chat partners with your teen.",
+     "mitigations": [
+      {
+       "id": "snapchat-m5",
+       "dimension": "STRANGER_CONTACT",
+       "evidenceIds": [
+        "snapchat-5"
+       ],
+       "effectiveness": 0.3,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Teen accounts are private by default and restrict communication to mutually accepted friends or saved device contacts.",
+       "ageBands": [
+        "AGE_13_15",
+        "AGE_16_17"
+       ]
+      },
+      {
+       "id": "snapchat-m6",
+       "dimension": "STRANGER_CONTACT",
+       "evidenceIds": [
+        "snapchat-6"
+       ],
+       "effectiveness": 0.2,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Family Centre lets parents view their teen's complete friend list and who they have chatted with over the past 7 days.",
+       "ageBands": [
+        "AGE_13_15",
+        "AGE_16_17"
+       ]
+      }
+     ]
+    },
+    {
+     "dimension": "CONTENT",
+     "baseSeverity": 3.0,
+     "traits": [],
+     "evidenceIds": [
+      "snapchat-7",
+      "snapchat-8"
+     ],
+     "concern": "Includes public Stories, Spotlight short-form videos, and the My AI chatbot.",
+     "remainingRisk": "Automated and human review filters public content for teens, but parents must enroll in Family Centre to enforce the strictest sensitive-content setting or disable My AI.",
+     "parentAction": "Use Family Centre to restrict sensitive content in Stories and Spotlight and disable My AI if desired.",
+     "mitigations": [
+      {
+       "id": "snapchat-m7",
+       "dimension": "CONTENT",
+       "evidenceIds": [
+        "snapchat-7"
+       ],
+       "effectiveness": 0.2,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Snapchat uses human review and machine learning to keep age-inappropriate public content out of teen recommendations.",
+       "ageBands": [
+        "AGE_13_15",
+        "AGE_16_17"
+       ]
+      },
+      {
+       "id": "snapchat-m8",
+       "dimension": "CONTENT",
+       "evidenceIds": [
+        "snapchat-8"
+       ],
+       "effectiveness": 0.25,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Family Centre allows parents to limit sensitive content in Stories and Spotlight to the strictest setting and disable My AI.",
+       "ageBands": [
+        "AGE_13_15",
+        "AGE_16_17"
+       ]
+      }
+     ]
+    },
+    {
+     "dimension": "SPENDING",
+     "baseSeverity": 2.5,
+     "traits": [],
+     "evidenceIds": [
+      "snapchat-9"
+     ],
+     "concern": "Offers auto-renewing Paid Subscriptions (Snapchat+) and immediate one-time paid features such as Snapstreak Restore, which cannot be cancelled once purchased.",
+     "remainingRisk": "Snapstreak Restore monetizes the loss of a daily messaging streak and is non-cancellable upon purchase.",
+     "parentAction": "Require parental approval for app-store purchases and avoid linking a payment card to a teen's Snapchat account.",
+     "mitigations": []
+    },
+    {
+     "dimension": "ENGAGEMENT",
+     "baseSeverity": 3.5,
+     "traits": [
+      "AUTOPLAY_INFINITE_FEED"
+     ],
+     "evidenceIds": [
+      "snapchat-9",
+      "snapchat-10",
+      "snapchat-11"
+     ],
+     "concern": "Snapstreaks (including paid Snapstreak Restores) and Spotlight short-form video feeds encourage daily habitual return.",
+     "remainingRisk": "Family Centre reports average daily time spent across features over the past week rather than enforcing a hard daily lock.",
+     "parentAction": "Review weekly screen-time breakdowns in Family Centre and talk about healthy boundaries around Snapstreaks.",
+     "mitigations": [
+      {
+       "id": "snapchat-m9",
+       "dimension": "ENGAGEMENT",
+       "evidenceIds": [
+        "snapchat-10"
+       ],
+       "effectiveness": 0.15,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Family Centre shows parents their teen's average daily time spent on Snapchat with a breakdown by feature.",
+       "ageBands": [
+        "AGE_13_15",
+        "AGE_16_17"
+       ]
+      },
+      {
+       "id": "snapchat-m10",
+       "dimension": "ENGAGEMENT",
+       "evidenceIds": [
+        "snapchat-11"
+       ],
+       "effectiveness": 0.1,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Teen accounts do not see public favourite counts on their Stories or Spotlight posts.",
+       "ageBands": [
+        "AGE_13_15",
+        "AGE_16_17"
+       ]
+      }
+     ]
+    }
+   ],
+   "reviewThemes": [],
+   "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
   }
  ]
 }
