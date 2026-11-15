@@ -417,5 +417,29 @@ def pinterest(ids):
 apps.append(build("pinterest", "com.pinterest", "pinterest", "Pinterest", "Pinterest", "https://play.google.com/store/apps/details?id=com.pinterest", "Social", 13,
                   [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], pinterest))
 
+# ---- Telegram: 5 of 6 dimensions covered from official Telegram Privacy Policy, Terms of Service, and FAQ. ENGAGEMENT is left unassessed because Telegram's official documentation contains no claims on engagement design or screen-time controls. Unscored.
+def telegram(ids):
+    p = "telegram"
+    return [
+     dim("PRIVACY", 3.0, ids(1, 2, 3), "Standard cloud chats store messages and media on Telegram's servers (encrypted with distributed keys) rather than end-to-end encrypting by default; phone numbers are visible only to saved contacts by default, and metadata (IP, devices) may be retained up to 12 months.",
+         "End-to-end encryption applies only to Secret Chats, not standard cloud chats or groups.", "In Settings > Privacy and Security, set Phone Number visibility to Nobody or My Contacts.",
+         [mit(p, 1, "PRIVACY", ids(2), 0.2, ON, "By default, a user's phone number is visible only to people added to their address book as contacts.")]),
+     dim("SECURITY", 2.5, ids(4, 5), "Supports optional end-to-end encrypted Secret Chats, Two-Step Verification passwords, and remote termination of active device sessions.",
+         "Two-Step Verification and Secret Chats are not enabled by default on new accounts.", "Turn on Two-Step Verification in Settings > Privacy and Security and review Active Sessions.",
+         [mit(p, 2, "SECURITY", ids(4), 0.15, REC, "Users can start Secret Chats that use device-specific end-to-end encryption."),
+          mit(p, 3, "SECURITY", ids(5), 0.2, REC, "Users can enable Two-Step Verification so a phone number alone cannot log into the account.")]),
+     dim("STRANGER_CONTACT", 4.0, ids(6, 7), "Setting a public username places the account in Global Search so anyone can message the user without knowing their phone number; also supports public channels, 200,000-member groups, Live Location, and People Nearby.",
+         "There is no parent-managed account mode or teen-specific default messaging lock.", "Do not set a public username on a minor's account and keep People Nearby / Live Location turned off.",
+         [], traits=["OPEN_STRANGER_MESSAGING", "LOCATION_SHARING"]),
+     dim("CONTENT", 3.5, ids(8, 9), "Public channels, bots, and large groups can host unmoderated user content; Terms prohibit violence, child abuse, illegal goods, and illegal pornography on public channels/bots, and apps include a Report button.",
+         "Moderation on Telegram primarily targets illegal content and reported spam/abuse rather than age-inappropriate mature content.", "Avoid unsupervised access to public Telegram channels and bots for younger teens.",
+         [mit(p, 4, "CONTENT", ids(9), 0.1, ON, "All Telegram apps provide a Report button on messages to flag illegal content to moderators.")],
+         traits=["UNMODERATED_USER_CONTENT"]),
+     dim("SPENDING", 2.5, ids(10, 11), "Offers recurring Telegram Premium subscriptions and in-app purchases of Telegram Stars to buy digital goods, games, and paid channel posts in bots and mini-apps.",
+         "Deleting the Telegram app or account does not cancel an active recurring Telegram Premium subscription.", "Require Google Play authentication for all purchases and manage subscriptions in Google Play.", []),
+    ]
+apps.append(build("telegram", "org.telegram.messenger", "telegram", "Telegram", "Telegram FZ-LLC", "https://play.google.com/store/apps/details?id=org.telegram.messenger", "Messaging", None,
+                  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], telegram))
+
 json.dump({"revision": "real-2026-11-14", "apps": apps}, open(OUT, "w"), indent=1, ensure_ascii=False)
 print("wrote", os.path.relpath(OUT), [(a["identity"]["displayName"], len(a["evidence"]), len(a["dimensions"])) for a in apps])

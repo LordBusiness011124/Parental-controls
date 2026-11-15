@@ -5332,6 +5332,305 @@
    ],
    "reviewThemes": [],
    "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
+  },
+  {
+   "identity": {
+    "packageName": "org.telegram.messenger",
+    "developer": "Telegram FZ-LLC",
+    "displayName": "Telegram",
+    "storeUrl": "https://play.google.com/store/apps/details?id=org.telegram.messenger"
+   },
+   "category": "Messaging",
+   "minimumAge": null,
+   "isDemo": false,
+   "evidence": [
+    {
+     "id": "telegram-0",
+     "packageName": "org.telegram.messenger",
+     "claimType": "MINIMUM_AGE",
+     "claim": "Telegram's Terms of Service state that users in EU countries, the United Kingdom, and Australia must be at least 18 years old to sign up, without specifying a global minimum age for other regions.",
+     "sourceUrl": "https://telegram.org/tos",
+     "sourceTitle": "Terms of Service — Telegram",
+     "publisher": "Telegram Messenger Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Users in EU countries, the United Kingdom and Australia must be at least 18 years old to sign up."
+    },
+    {
+     "id": "telegram-1",
+     "packageName": "org.telegram.messenger",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "Standard Telegram cloud chats store messages, photos, videos, and documents on Telegram's servers (encrypted at rest with distributed keys) so they sync across devices, rather than using end-to-end encryption by default.",
+     "sourceUrl": "https://telegram.org/privacy",
+     "sourceTitle": "Telegram Privacy Policy",
+     "publisher": "Telegram Messenger Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Telegram is a cloud service. We store messages, photos, videos and documents from your cloud chats on our servers so that you can access your data from any of your devices anytime without having to rely on third-party backups."
+    },
+    {
+     "id": "telegram-2",
+     "packageName": "org.telegram.messenger",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "By default, a user's phone number is only visible to people added to their address book as contacts, and can be restricted further in Settings > Privacy and Security > Phone Number.",
+     "sourceUrl": "https://telegram.org/faq",
+     "sourceTitle": "Telegram FAQ",
+     "publisher": "Telegram Messenger Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "On Telegram, you can send messages in private chats and groups without making your phone number visible. By default, your number is only visible to people who you've added to your address book as contacts. You can further modify this in Settings > Privacy and Security > Phone Number ."
+    },
+    {
+     "id": "telegram-3",
+     "packageName": "org.telegram.messenger",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "To prevent spam and Terms of Service violations, Telegram may collect metadata such as IP address, devices and apps used, and username change history, retained for up to 12 months.",
+     "sourceUrl": "https://telegram.org/privacy",
+     "sourceTitle": "Telegram Privacy Policy",
+     "publisher": "Telegram Messenger Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "To improve the security of your account, as well as to prevent spam , abuse, and other violations of our Terms of Service, we may collect metadata such as your IP address, devices and Telegram apps you've used, history of username changes, etc. If collected, this metadata can be kept for 12 months maximum."
+    },
+    {
+     "id": "telegram-4",
+     "packageName": "org.telegram.messenger",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Optional Secret Chats use end-to-end encryption where only the sender and recipient hold the encryption key.",
+     "sourceUrl": "https://telegram.org/privacy",
+     "sourceTitle": "Telegram Privacy Policy",
+     "publisher": "Telegram Messenger Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Secret chats use end-to-end encryption. This means that all data is encrypted with a key that only you and the recipient know. There is no way for us or anybody else without direct access to your device to learn what content is being sent in those messages."
+    },
+    {
+     "id": "telegram-5",
+     "packageName": "org.telegram.messenger",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Users can enable Two-Step Verification in Privacy and Security settings so a phone number alone is not sufficient to log in, and can terminate active sessions on other devices.",
+     "sourceUrl": "https://telegram.org/faq",
+     "sourceTitle": "Telegram FAQ",
+     "publisher": "Telegram Messenger Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Telegram Settings > Privacy and Security and turn on Two-Step Verification. This way the phone number alone will not be enough to log in to your account. Go to Settings > Devices (or Privacy & Security > Active Sessions) and terminate your Telegram session on the old device."
+    },
+    {
+     "id": "telegram-6",
+     "packageName": "org.telegram.messenger",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "If a user sets a public username on Telegram, they appear in Global Search results and anyone who finds them can send them messages even without knowing their phone number.",
+     "sourceUrl": "https://telegram.org/faq",
+     "sourceTitle": "Telegram FAQ",
+     "publisher": "Telegram Messenger Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "You can set a public username on Telegram. It then becomes possible for other users to find you by that username – you will appear in search under 'global results'. Please note that people who find you will be able to send you messages, even if they don't know your number."
+    },
+    {
+     "id": "telegram-7",
+     "packageName": "org.telegram.messenger",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "Telegram supports group chats of up to 200,000 members, public channels, and optional Live Location or 'Make Myself Visible' in People Nearby.",
+     "sourceUrl": "https://telegram.org/privacy",
+     "sourceTitle": "Telegram Privacy Policy",
+     "publisher": "Telegram Messenger Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "If you share your Live Location in any chat or turn on ’Make Myself Visible’ in People Nearby , Telegram will use your data to display your location to those users with whom you are sharing it, even when the app is closed – for as long as you keep these optional features activated."
+    },
+    {
+     "id": "telegram-8",
+     "packageName": "org.telegram.messenger",
+     "claimType": "CONTENT_POLICY",
+     "claim": "Telegram's Terms of Service prohibit promoting violence or posting illegal pornographic content on publicly viewable Telegram channels and bots, or engaging in child abuse or illegal goods sales.",
+     "sourceUrl": "https://telegram.org/tos",
+     "sourceTitle": "Terms of Service — Telegram",
+     "publisher": "Telegram Messenger Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "By signing up for Telegram, you accept our Privacy Policy and agree not to: Use our service to send spam or scam users. Promote violence on publicly viewable Telegram channels, bots, etc. Post illegal pornographic content on publicly viewable Telegram channels, bots, etc."
+    },
+    {
+     "id": "telegram-9",
+     "packageName": "org.telegram.messenger",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Telegram apps include in-app Report buttons to flag illegal content to moderators, and moderators may review messages reported by recipients for spam, phishing, or Terms violations.",
+     "sourceUrl": "https://telegram.org/faq",
+     "sourceTitle": "Telegram FAQ",
+     "publisher": "Telegram Messenger Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "All Telegram apps have 'Report' buttons that let you flag illegal content for our moderators — in just a few taps. On Telegram for Android, tap the message and select Report from the menu."
+    },
+    {
+     "id": "telegram-10",
+     "packageName": "org.telegram.messenger",
+     "claimType": "MONETIZATION",
+     "claim": "Telegram offers recurring monthly or yearly Telegram Premium subscriptions and in-app purchases of Telegram Stars, which are spent on digital goods, games, and paid channel posts in bots and mini-apps.",
+     "sourceUrl": "https://telegram.org/faq",
+     "sourceTitle": "Telegram FAQ",
+     "publisher": "Telegram Messenger Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "In 2024, Telegram launched Telegram Stars to enable payments for digital goods and services across the Telegram ecosystem. Users can buy stars through in-app purchases via Apple and Google or PremiumBot , then spend them on digital products and games , supporting content creators"
+    },
+    {
+     "id": "telegram-11",
+     "packageName": "org.telegram.messenger",
+     "claimType": "MONETIZATION",
+     "claim": "Canceled Telegram Premium subscriptions are non-refundable for the remainder of the billing period, and deleting a Telegram account or app does not cancel the recurring subscription.",
+     "sourceUrl": "https://telegram.org/tos",
+     "sourceTitle": "Terms of Service — Telegram",
+     "publisher": "Telegram Messenger Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Deleting your Telegram account or removing the Telegram application from your device does not cancel your subscription."
+    }
+   ],
+   "dimensions": [
+    {
+     "dimension": "PRIVACY",
+     "baseSeverity": 3.0,
+     "traits": [],
+     "evidenceIds": [
+      "telegram-1",
+      "telegram-2",
+      "telegram-3"
+     ],
+     "concern": "Standard cloud chats store messages and media on Telegram's servers (encrypted with distributed keys) rather than end-to-end encrypting by default; phone numbers are visible only to saved contacts by default, and metadata (IP, devices) may be retained up to 12 months.",
+     "remainingRisk": "End-to-end encryption applies only to Secret Chats, not standard cloud chats or groups.",
+     "parentAction": "In Settings > Privacy and Security, set Phone Number visibility to Nobody or My Contacts.",
+     "mitigations": [
+      {
+       "id": "telegram-m1",
+       "dimension": "PRIVACY",
+       "evidenceIds": [
+        "telegram-2"
+       ],
+       "effectiveness": 0.2,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "By default, a user's phone number is visible only to people added to their address book as contacts."
+      }
+     ]
+    },
+    {
+     "dimension": "SECURITY",
+     "baseSeverity": 2.5,
+     "traits": [],
+     "evidenceIds": [
+      "telegram-4",
+      "telegram-5"
+     ],
+     "concern": "Supports optional end-to-end encrypted Secret Chats, Two-Step Verification passwords, and remote termination of active device sessions.",
+     "remainingRisk": "Two-Step Verification and Secret Chats are not enabled by default on new accounts.",
+     "parentAction": "Turn on Two-Step Verification in Settings > Privacy and Security and review Active Sessions.",
+     "mitigations": [
+      {
+       "id": "telegram-m2",
+       "dimension": "SECURITY",
+       "evidenceIds": [
+        "telegram-4"
+       ],
+       "effectiveness": 0.15,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Users can start Secret Chats that use device-specific end-to-end encryption."
+      },
+      {
+       "id": "telegram-m3",
+       "dimension": "SECURITY",
+       "evidenceIds": [
+        "telegram-5"
+       ],
+       "effectiveness": 0.2,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Users can enable Two-Step Verification so a phone number alone cannot log into the account."
+      }
+     ]
+    },
+    {
+     "dimension": "STRANGER_CONTACT",
+     "baseSeverity": 4.0,
+     "traits": [
+      "OPEN_STRANGER_MESSAGING",
+      "LOCATION_SHARING"
+     ],
+     "evidenceIds": [
+      "telegram-6",
+      "telegram-7"
+     ],
+     "concern": "Setting a public username places the account in Global Search so anyone can message the user without knowing their phone number; also supports public channels, 200,000-member groups, Live Location, and People Nearby.",
+     "remainingRisk": "There is no parent-managed account mode or teen-specific default messaging lock.",
+     "parentAction": "Do not set a public username on a minor's account and keep People Nearby / Live Location turned off.",
+     "mitigations": []
+    },
+    {
+     "dimension": "CONTENT",
+     "baseSeverity": 3.5,
+     "traits": [
+      "UNMODERATED_USER_CONTENT"
+     ],
+     "evidenceIds": [
+      "telegram-8",
+      "telegram-9"
+     ],
+     "concern": "Public channels, bots, and large groups can host unmoderated user content; Terms prohibit violence, child abuse, illegal goods, and illegal pornography on public channels/bots, and apps include a Report button.",
+     "remainingRisk": "Moderation on Telegram primarily targets illegal content and reported spam/abuse rather than age-inappropriate mature content.",
+     "parentAction": "Avoid unsupervised access to public Telegram channels and bots for younger teens.",
+     "mitigations": [
+      {
+       "id": "telegram-m4",
+       "dimension": "CONTENT",
+       "evidenceIds": [
+        "telegram-9"
+       ],
+       "effectiveness": 0.1,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "All Telegram apps provide a Report button on messages to flag illegal content to moderators."
+      }
+     ]
+    },
+    {
+     "dimension": "SPENDING",
+     "baseSeverity": 2.5,
+     "traits": [],
+     "evidenceIds": [
+      "telegram-10",
+      "telegram-11"
+     ],
+     "concern": "Offers recurring Telegram Premium subscriptions and in-app purchases of Telegram Stars to buy digital goods, games, and paid channel posts in bots and mini-apps.",
+     "remainingRisk": "Deleting the Telegram app or account does not cancel an active recurring Telegram Premium subscription.",
+     "parentAction": "Require Google Play authentication for all purchases and manage subscriptions in Google Play.",
+     "mitigations": []
+    }
+   ],
+   "reviewThemes": [],
+   "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
   }
  ]
 }
