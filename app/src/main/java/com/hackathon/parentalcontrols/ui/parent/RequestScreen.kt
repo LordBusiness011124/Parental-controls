@@ -75,7 +75,7 @@ fun RequestScreen(
             Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("Safety report", style = MaterialTheme.typography.titleMedium)
                 when {
-                    app == null -> Text("This app has not been reviewed. There is no score and no verified evidence for it. Preliminary findings are not available in this build. Look it up yourself before deciding; do not treat a missing report as a safe app.")
+                    app == null -> Text("This app has not been reviewed. There is no score. Look it up yourself before deciding; a missing report does not mean the app is safe.")
                     assessment?.score != null -> Text("Score ${assessment.score}/100 — ${assessment.label}. Confidence ${assessment.confidence.level.label}.")
                     else -> Text("Insufficient evidence — no score.")
                 }
@@ -84,6 +84,8 @@ fun RequestScreen(
                 Text("No decision is made automatically from a score.", style = MaterialTheme.typography.bodySmall)
             }
         }
+
+        if (app == null) PreliminaryResearchCard(request.packageName, container)
 
         if (request.status != RequestStatus.PENDING) {
             Text("Decided: ${request.status.label}${request.decisionNote?.let { " — $it" } ?: ""}")

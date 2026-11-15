@@ -36,6 +36,8 @@ enum class SourceTier(val label: String, val quality: Double) {
     DEVELOPER_DOC("Developer documentation", 0.8),
     ATTRIBUTED_DISCLOSURE("Attributed disclosure", 0.7),
     NEWS_REPORT("News report", 0.5),
+    /** Auto-researched pages whose publisher/identity has not been reviewed by a person. */
+    UNREVIEWED("Unreviewed source", 0.4),
     ANECDOTE("Anecdote", 0.2),
 }
 
@@ -65,6 +67,8 @@ data class Evidence(
     val isDemo: Boolean = false,
     /** Exact text copied from the source that supports [claim]; machine-checked against the page when curated. */
     val quote: String? = null,
+    /** Which dimension this claim bears on (null for minimum-age claims and older curated items). */
+    val dimension: Dimension? = null,
 )
 
 enum class VerificationState(val label: String, val creditedInBaseline: Boolean) {

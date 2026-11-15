@@ -13,10 +13,10 @@ import com.hackathon.parentalcontrols.domain.requests.RequestStatus
 // Usage, alert and snapshot tables are added in later build steps with real migrations.
 @Database(
     entities = [ChildProfileEntity::class, AppRequestEntity::class, AppPolicyEntity::class, DecisionAuditEntity::class,
-        UsageCheckpointEntity::class, PermissionSnapshotEntity::class, SecurityAlertEntity::class],
-    version = 4,
+        UsageCheckpointEntity::class, PermissionSnapshotEntity::class, SecurityAlertEntity::class, AutoResearchEntity::class],
+    version = 5,
     exportSchema = true,
-    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3), AutoMigration(from = 3, to = 4)],
+    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3), AutoMigration(from = 3, to = 4), AutoMigration(from = 4, to = 5)],
 )
 @TypeConverters(Converters::class)
 abstract class AppDatabase : RoomDatabase() {
@@ -24,6 +24,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun requestDao(): RequestDao
     abstract fun usageDao(): UsageDao
     abstract fun alertDao(): AlertDao
+    abstract fun autoResearchDao(): AutoResearchDao
 }
 
 class Converters {

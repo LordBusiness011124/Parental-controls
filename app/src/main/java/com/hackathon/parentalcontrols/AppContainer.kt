@@ -99,5 +99,7 @@ class AppContainer(context: Context) {
         WorkManager.getInstance(appContext).enqueueUniqueWork("alert-checks-now", ExistingWorkPolicy.REPLACE, OneTimeWorkRequestBuilder<EvidenceRefreshWorker>().build())
     }
 
+    val autoResearchRepository by lazy { com.hackathon.parentalcontrols.data.db.AutoResearchRepository(database.autoResearchDao()) }
+    val researchService by lazy { com.hackathon.parentalcontrols.domain.research.ResearchService(aiProvider, com.hackathon.parentalcontrols.data.research.HttpPageFetcher(), aiGuard) }
     val session: SessionManager by lazy { SessionManager(SystemClock::elapsedRealtime) }
 }
