@@ -2799,6 +2799,371 @@
    ],
    "reviewThemes": [],
    "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
+  },
+  {
+   "identity": {
+    "packageName": "com.google.android.apps.youtube.kids",
+    "developer": "Google LLC",
+    "displayName": "YouTube Kids",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.google.android.apps.youtube.kids"
+   },
+   "category": "Video",
+   "minimumAge": null,
+   "isDemo": false,
+   "evidence": [
+    {
+     "id": "youtubekids-0",
+     "packageName": "com.google.android.apps.youtube.kids",
+     "claimType": "MINIMUM_AGE",
+     "claim": "YouTube's family guide describes YouTube Kids as a separate app for kids with content settings for Preschool (4 and under), Younger (ages 5-8), and Older (ages 9-12).",
+     "sourceUrl": "https://support.google.com/youtube/answer/10315420?hl=en",
+     "sourceTitle": "Understand your choices as a family - YouTube Help",
+     "publisher": "Google LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "The content available changes according to the YouTube Kids content setting parents choose at account creation. Preschool: Designed with kids 4 and under in mind Younger: Designed with kids ages 5–8 in mind Older: Designed with kids ages 9–12 in mind"
+    },
+    {
+     "id": "youtubekids-1",
+     "packageName": "com.google.android.apps.youtube.kids",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "The YouTube Kids Privacy Notice states the app collects device information, log information including IP address, unique identifiers, and app activity (videos watched and search terms), and does not collect personal information like name, address, or contact information from a child.",
+     "sourceUrl": "https://kids.youtube.com/t/privacynotice",
+     "sourceTitle": "YouTube Kids Privacy Notice - YouTube",
+     "publisher": "Google LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "YouTube Kids doesn't collect personal information like name, address, or contact information from your child. App activity. This information includes the videos your child watches, their search terms, and other interactions with content and ads in the app.",
+     "publishedAt": "2026-01-22"
+    },
+    {
+     "id": "youtubekids-2",
+     "packageName": "com.google.android.apps.youtube.kids",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "The YouTube Kids Privacy Notice states that if a child uses voice search, the app briefly collects voice information to process the feature and immediately deletes it.",
+     "sourceUrl": "https://kids.youtube.com/t/privacynotice",
+     "sourceTitle": "YouTube Kids Privacy Notice - YouTube",
+     "publisher": "Google LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "If a child uses audio features in the app such as voice search, the app briefly collects voice information. This information is processed to allow for use of the audio feature and immediately deleted.",
+     "publishedAt": "2026-01-22"
+    },
+    {
+     "id": "youtubekids-3",
+     "packageName": "com.google.android.apps.youtube.kids",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "The YouTube Kids Privacy Notice states the app uses unique identifiers for contextual advertising and frequency capping and does not allow interest-based advertising or remarketing.",
+     "sourceUrl": "https://kids.youtube.com/t/privacynotice",
+     "sourceTitle": "YouTube Kids Privacy Notice - YouTube",
+     "publisher": "Google LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "We use unique identifiers to provide contextual advertising, including ad frequency capping.The app does not allow interest-based advertising or remarketing.",
+     "publishedAt": "2026-01-22"
+    },
+    {
+     "id": "youtubekids-4",
+     "packageName": "com.google.android.apps.youtube.kids",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Google's Privacy Policy states it uses encryption to keep data private in transit and offers security features such as 2-Step Verification and Security Checkup to protect Google accounts.",
+     "sourceUrl": "https://policies.google.com/privacy",
+     "sourceTitle": "Privacy Policy – Privacy & Terms – Google",
+     "publisher": "Google LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "We use encryption to keep your data private while in transit We offer a range of security features, like Safe Browsing , Security Checkup, and 2 Step Verification to help you protect your account",
+     "publishedAt": "2026-10-16"
+    },
+    {
+     "id": "youtubekids-5",
+     "packageName": "com.google.android.apps.youtube.kids",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "The YouTube Kids Privacy Notice states that YouTube Kids does not allow a child to share personal information with third parties or make it publicly available.",
+     "sourceUrl": "https://kids.youtube.com/t/privacynotice",
+     "sourceTitle": "YouTube Kids Privacy Notice - YouTube",
+     "publisher": "Google LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "YouTube Kids does not allow your child to share personal information with third parties or make it publicly available.",
+     "publishedAt": "2026-01-22"
+    },
+    {
+     "id": "youtubekids-6",
+     "packageName": "com.google.android.apps.youtube.kids",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "In the Approved content only setting on YouTube Kids, a child can only watch videos, channels, and collections handpicked by the parent and cannot search for videos.",
+     "sourceUrl": "https://support.google.com/youtubekids/answer/6172308?hl=en",
+     "sourceTitle": "Parental controls for YouTube Kids profiles - Android phone & tablet - YouTube For Families Help",
+     "publisher": "Google LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Approved content only In this setting, your child can only watch videos, channels, and collections that you’ve handpicked. Collections are videos and channels grouped by topics, such as science and music, picked by the YouTube Kids teams or by our partners. In this setting, your child can’t search for any videos in YouTube Kids."
+    },
+    {
+     "id": "youtubekids-7",
+     "packageName": "com.google.android.apps.youtube.kids",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Parents can turn off the Search feature in YouTube Kids to restrict their child to a more limited set of videos and channels verified by YouTube Kids.",
+     "sourceUrl": "https://support.google.com/youtubekids/answer/6172308?hl=en",
+     "sourceTitle": "Parental controls for YouTube Kids profiles - Android phone & tablet - YouTube For Families Help",
+     "publisher": "Google LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "With the Search feature turned off, your child can’t search for videos. Your child will also be limited to videos and channels verified by YouTube Kids."
+    },
+    {
+     "id": "youtubekids-8",
+     "packageName": "com.google.android.apps.youtube.kids",
+     "claimType": "MONETIZATION",
+     "claim": "YouTube Kids shows limited Paid Ads marked as Ad or Sponsored that are reviewed for policy compliance and do not include click-throughs to websites or product purchase flows.",
+     "sourceUrl": "https://support.google.com/youtubekids/answer/6130541?hl=en",
+     "sourceTitle": "Ads in YouTube Kids - YouTube For Families Help",
+     "publisher": "Google LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "We only show Paid Ads that are approved as family-friendly and all Paid Ads undergo a rigorous review process for compliance with our policies. Paid Ads won’t include any click-throughs to websites or product purchase flows."
+    },
+    {
+     "id": "youtubekids-9",
+     "packageName": "com.google.android.apps.youtube.kids",
+     "claimType": "MONETIZATION",
+     "claim": "YouTube Kids states that user-uploaded videos are not Paid Ads and may include content about or from companies that sell products.",
+     "sourceUrl": "https://support.google.com/youtubekids/answer/6130541?hl=en",
+     "sourceTitle": "Ads in YouTube Kids - YouTube For Families Help",
+     "publisher": "Google LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Videos uploaded by users to YouTube are not Paid Ads and therefore they are not marked as an Ad nor are they subject to our advertising policies. This may also include content about or from companies who may have also purchased Ads in the app."
+    },
+    {
+     "id": "youtubekids-10",
+     "packageName": "com.google.android.apps.youtube.kids",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "YouTube Kids includes a built-in timer that lets parents set a session time limit and locks the app once the limit is reached.",
+     "sourceUrl": "https://support.google.com/youtubekids/answer/6130558?hl=en",
+     "sourceTitle": "Limit screen time on YouTube Kids - YouTube For Families Help",
+     "publisher": "Google LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Our built-in timer lets parents limit screen time by telling kids when it’s time to stop watching. The timer will display a friendly alert and stop the app when the session is over, so you don’t have to."
+    },
+    {
+     "id": "youtubekids-11",
+     "packageName": "com.google.android.apps.youtube.kids",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Parents can turn off Autoplay on YouTube Kids so the child cannot turn it back on.",
+     "sourceUrl": "https://support.google.com/youtubekids/answer/6172308?hl=en",
+     "sourceTitle": "Parental controls for YouTube Kids profiles - Android phone & tablet - YouTube For Families Help",
+     "publisher": "Google LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "You can turn off Autoplay for your child by selecting Disable autoplay . Your child can’t turn on Autoplay when this setting is on."
+    }
+   ],
+   "dimensions": [
+    {
+     "dimension": "PRIVACY",
+     "baseSeverity": 2.0,
+     "traits": [],
+     "evidenceIds": [
+      "youtubekids-1",
+      "youtubekids-2",
+      "youtubekids-3"
+     ],
+     "concern": "Collects device info, IP address, unique identifiers, and watch/search activity to recommend videos and cap contextual ads; does not collect name, address, or contact details from the child.",
+     "remainingRisk": "Watch and search history are used for in-app recommendations unless paused or cleared by a parent.",
+     "parentAction": "Pause or clear watch and search history in parental settings if you prefer non-recommended browsing.",
+     "mitigations": [
+      {
+       "id": "youtubekids-m1",
+       "dimension": "PRIVACY",
+       "evidenceIds": [
+        "youtubekids-1",
+        "youtubekids-3"
+       ],
+       "effectiveness": 0.3,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "YouTube Kids does not collect name or contact info from the child and prohibits interest-based advertising and remarketing."
+      },
+      {
+       "id": "youtubekids-m2",
+       "dimension": "PRIVACY",
+       "evidenceIds": [
+        "youtubekids-2"
+       ],
+       "effectiveness": 0.1,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Voice search audio is processed briefly to run the search and immediately deleted."
+      }
+     ]
+    },
+    {
+     "dimension": "SECURITY",
+     "baseSeverity": 2.0,
+     "traits": [],
+     "evidenceIds": [
+      "youtubekids-4"
+     ],
+     "concern": "Google states it uses encryption in transit and provides 2-Step Verification and Security Checkup to protect parent Google Accounts.",
+     "remainingRisk": "No YouTube Kids Android vulnerability advisories were collected; absence of reported incidents does not prove absence of vulnerabilities.",
+     "parentAction": "Set a custom parental passcode in the app and protect the parent Google Account with 2-Step Verification.",
+     "mitigations": [
+      {
+       "id": "youtubekids-m3",
+       "dimension": "SECURITY",
+       "evidenceIds": [
+        "youtubekids-4"
+       ],
+       "effectiveness": 0.15,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Google offers 2-Step Verification and Security Checkup for linked parent accounts."
+      }
+     ]
+    },
+    {
+     "dimension": "STRANGER_CONTACT",
+     "baseSeverity": 1.0,
+     "traits": [],
+     "evidenceIds": [
+      "youtubekids-5"
+     ],
+     "concern": "The app does not allow children to share personal information with third parties or make it publicly available.",
+     "remainingRisk": "Only the Privacy Notice statement was verified.",
+     "parentAction": "Keep children in YouTube Kids rather than an unsupervised account if you want to avoid public social features.",
+     "mitigations": [
+      {
+       "id": "youtubekids-m4",
+       "dimension": "STRANGER_CONTACT",
+       "evidenceIds": [
+        "youtubekids-5"
+       ],
+       "effectiveness": 0.35,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "YouTube Kids does not allow children to share personal information with third parties or make it publicly available."
+      }
+     ]
+    },
+    {
+     "dimension": "CONTENT",
+     "baseSeverity": 2.5,
+     "traits": [],
+     "evidenceIds": [
+      "youtubekids-0",
+      "youtubekids-6",
+      "youtubekids-7"
+     ],
+     "concern": "Curated and filtered video library for children; automated filters can still miss unsuitable videos when search is open.",
+     "remainingRisk": "Broad content modes rely on automated filtering unless the parent turns off Search or uses Approved content only.",
+     "parentAction": "Choose the age-appropriate content mode, turn off Search, or enable Approved content only.",
+     "mitigations": [
+      {
+       "id": "youtubekids-m5",
+       "dimension": "CONTENT",
+       "evidenceIds": [
+        "youtubekids-6"
+       ],
+       "effectiveness": 0.35,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "In Approved content only mode, a child can only watch videos, channels, and collections handpicked by the parent and cannot search."
+      },
+      {
+       "id": "youtubekids-m6",
+       "dimension": "CONTENT",
+       "evidenceIds": [
+        "youtubekids-7"
+       ],
+       "effectiveness": 0.2,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Turning off Search restricts the child to videos and channels verified by YouTube Kids."
+      }
+     ]
+    },
+    {
+     "dimension": "SPENDING",
+     "baseSeverity": 2.0,
+     "traits": [],
+     "evidenceIds": [
+      "youtubekids-8",
+      "youtubekids-9"
+     ],
+     "concern": "Shows limited Paid Ads marked as Ad or Sponsored, and user-uploaded videos may feature commercial products or brands that are not marked as Paid Ads.",
+     "remainingRisk": "Children can still see commercial themes in user-uploaded videos even though Paid Ads have no click-through links or purchase flows.",
+     "parentAction": "Talk with your child about videos that showcase toys or products.",
+     "mitigations": [
+      {
+       "id": "youtubekids-m7",
+       "dimension": "SPENDING",
+       "evidenceIds": [
+        "youtubekids-8"
+       ],
+       "effectiveness": 0.3,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Paid Ads are reviewed for family-friendly compliance and do not include click-throughs to websites or product purchase flows."
+      }
+     ]
+    },
+    {
+     "dimension": "ENGAGEMENT",
+     "baseSeverity": 2.5,
+     "traits": [],
+     "evidenceIds": [
+      "youtubekids-10",
+      "youtubekids-11"
+     ],
+     "concern": "Recommended videos and autoplay can extend viewing sessions for young children.",
+     "remainingRisk": "The built-in timer and autoplay disable switch must be turned on by a parent.",
+     "parentAction": "Use the built-in session timer and turn off Autoplay in parental settings.",
+     "mitigations": [
+      {
+       "id": "youtubekids-m8",
+       "dimension": "ENGAGEMENT",
+       "evidenceIds": [
+        "youtubekids-10"
+       ],
+       "effectiveness": 0.3,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "The built-in timer lets parents set a session limit and locks the app when time is up."
+      },
+      {
+       "id": "youtubekids-m9",
+       "dimension": "ENGAGEMENT",
+       "evidenceIds": [
+        "youtubekids-11"
+       ],
+       "effectiveness": 0.2,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Parents can disable Autoplay so the child cannot turn it back on."
+      }
+     ]
+    }
+   ],
+   "reviewThemes": [],
+   "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
   }
  ]
 }

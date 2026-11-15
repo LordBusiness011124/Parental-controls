@@ -218,5 +218,34 @@ def youtube(ids):
 apps.append(build("youtube", "com.google.android.youtube", "youtube", "YouTube", "Google LLC", "https://play.google.com/store/apps/details?id=com.google.android.youtube", "Video", 13,
                   [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], youtube))
 
+# ---- YouTube Kids: all six dimensions covered from official YouTube Kids Privacy Notice and Help Center. Designed for children; no hard minimum age.
+def youtube_kids(ids):
+    p = "youtubekids"
+    return [
+     dim("PRIVACY", 2.0, ids(1, 2, 3), "Collects device info, IP address, unique identifiers, and watch/search activity to recommend videos and cap contextual ads; does not collect name, address, or contact details from the child.",
+         "Watch and search history are used for in-app recommendations unless paused or cleared by a parent.", "Pause or clear watch and search history in parental settings if you prefer non-recommended browsing.",
+         [mit(p, 1, "PRIVACY", ids(1, 3), 0.3, ON, "YouTube Kids does not collect name or contact info from the child and prohibits interest-based advertising and remarketing."),
+          mit(p, 2, "PRIVACY", ids(2), 0.1, ON, "Voice search audio is processed briefly to run the search and immediately deleted.")]),
+     dim("SECURITY", 2.0, ids(4), "Google states it uses encryption in transit and provides 2-Step Verification and Security Checkup to protect parent Google Accounts.",
+         "No YouTube Kids Android vulnerability advisories were collected; absence of reported incidents does not prove absence of vulnerabilities.", "Set a custom parental passcode in the app and protect the parent Google Account with 2-Step Verification.",
+         [mit(p, 3, "SECURITY", ids(4), 0.15, REC, "Google offers 2-Step Verification and Security Checkup for linked parent accounts.")]),
+     dim("STRANGER_CONTACT", 1.0, ids(5), "The app does not allow children to share personal information with third parties or make it publicly available.",
+         "Only the Privacy Notice statement was verified.", "Keep children in YouTube Kids rather than an unsupervised account if you want to avoid public social features.",
+         [mit(p, 4, "STRANGER_CONTACT", ids(5), 0.35, ON, "YouTube Kids does not allow children to share personal information with third parties or make it publicly available.")]),
+     dim("CONTENT", 2.5, ids(0, 6, 7), "Curated and filtered video library for children; automated filters can still miss unsuitable videos when search is open.",
+         "Broad content modes rely on automated filtering unless the parent turns off Search or uses Approved content only.", "Choose the age-appropriate content mode, turn off Search, or enable Approved content only.",
+         [mit(p, 5, "CONTENT", ids(6), 0.35, REC, "In Approved content only mode, a child can only watch videos, channels, and collections handpicked by the parent and cannot search."),
+          mit(p, 6, "CONTENT", ids(7), 0.2, REC, "Turning off Search restricts the child to videos and channels verified by YouTube Kids.")]),
+     dim("SPENDING", 2.0, ids(8, 9), "Shows limited Paid Ads marked as Ad or Sponsored, and user-uploaded videos may feature commercial products or brands that are not marked as Paid Ads.",
+         "Children can still see commercial themes in user-uploaded videos even though Paid Ads have no click-through links or purchase flows.", "Talk with your child about videos that showcase toys or products.",
+         [mit(p, 7, "SPENDING", ids(8), 0.3, ON, "Paid Ads are reviewed for family-friendly compliance and do not include click-throughs to websites or product purchase flows.")]),
+     dim("ENGAGEMENT", 2.5, ids(10, 11), "Recommended videos and autoplay can extend viewing sessions for young children.",
+         "The built-in timer and autoplay disable switch must be turned on by a parent.", "Use the built-in session timer and turn off Autoplay in parental settings.",
+         [mit(p, 8, "ENGAGEMENT", ids(10), 0.3, REC, "The built-in timer lets parents set a session limit and locks the app when time is up."),
+          mit(p, 9, "ENGAGEMENT", ids(11), 0.2, REC, "Parents can disable Autoplay so the child cannot turn it back on.")]),
+    ]
+apps.append(build("youtube_kids", "com.google.android.apps.youtube.kids", "youtubekids", "YouTube Kids", "Google LLC", "https://play.google.com/store/apps/details?id=com.google.android.apps.youtube.kids", "Video", None,
+                  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], youtube_kids))
+
 json.dump({"revision": "real-2026-11-14", "apps": apps}, open(OUT, "w"), indent=1, ensure_ascii=False)
 print("wrote", os.path.relpath(OUT), [(a["identity"]["displayName"], len(a["evidence"]), len(a["dimensions"])) for a in apps])
