@@ -279,5 +279,34 @@ def snapchat(ids):
 apps.append(build("snapchat", "com.snapchat.android", "snapchat", "Snapchat", "Snap Inc", "https://play.google.com/store/apps/details?id=com.snapchat.android", "Social", 13,
                   [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], snapchat))
 
+# ---- Spotify: all six dimensions covered from official Spotify US legal, parental guide, and support docs. Minimum age 13 (with managed accounts available for under-13s).
+def spotify(ids):
+    p = "spotify"
+    return [
+     dim("PRIVACY", 2.5, ids(1, 2, 3), "Processes personal data for tailored advertising on standard accounts unless opted out; under-18 accounts hide listening activity by default, and under-13 managed accounts exclude targeted ads.",
+         "Standard teen accounts can still receive tailored ads unless Tailored Ads is switched off in privacy settings.", "Turn off Tailored Ads in account privacy settings and use a Managed Account for under-13 listeners.",
+         [mit(p, 1, "PRIVACY", ids(2), 0.3, ON, "Managed accounts for under-13s are ad-free on Premium Family or limited to informational Spotify feature ads with no purchase links on Free.", [U13]),
+          mit(p, 2, "PRIVACY", ids(3), 0.2, ON, "Sharing listening activity and recently played artists on public profiles is off by default for users under 18.", [U13, T, O])]),
+     dim("SECURITY", 2.0, ids(4), "Spotify states it uses pseudonymization, encryption, access controls, and retention policies to protect personal data.",
+         "Only developer policy statements were verified; no independent vulnerability advisories were collected.", "Use a unique password and use Sign out everywhere if a shared device was used.", []),
+     dim("STRANGER_CONTACT", 2.0, ids(5, 6, 7), "Primarily an audio streaming app; Spotify's messaging feature is restricted to users 16+, follower lists are off by default under 18, and under-13 managed accounts are private and non-searchable.",
+         "Older teens (16-17) can access Spotify's messaging feature and public playlists.", "Use a Managed Account for under-13s and review Privacy and Social toggles with teens.",
+         [mit(p, 3, "STRANGER_CONTACT", ids(5), 0.25, ON, "Spotify's messaging feature is only available to users aged 16 and over.", [U13, T]),
+          mit(p, 4, "STRANGER_CONTACT", ids(6), 0.35, ON, "Managed accounts for under-13 listeners have private, non-searchable profiles and cannot discover other users or join Jam and Blend.", [U13]),
+          mit(p, 5, "STRANGER_CONTACT", ids(7), 0.15, ON, "Follower and following lists on profiles are off by default for users younger than 18.", [U13, T, O])]),
+     dim("CONTENT", 3.0, ids(8, 9), "Catalog includes music with explicit lyrics, unrated podcasts, audiobooks, and 18+ music videos alongside family-friendly music.",
+         "Explicit tags depend on information provided by rights-holders; podcasts and audiobooks are excluded on under-13 managed accounts.", "Use a Managed Account for under-13s or disable Explicit Content in Family plan / parental settings.",
+         [mit(p, 6, "CONTENT", ids(9), 0.35, ON, "Managed accounts automatically disable explicit content, Videos/Canvas, audiobooks, and podcasts by default.", [U13]),
+          mit(p, 7, "CONTENT", ids(9), 0.25, REC, "Parents and Family plan managers can switch off explicit content and block specific artists or tracks.", [T, O])]),
+     dim("SPENDING", 1.5, ids(1, 10), "Subscription streaming service with optional audiobook hour top-ups; on Premium Family, only the plan manager pays for the plan or buys extra audiobook hours.",
+         "Free-tier managed accounts only hear informational ads about Spotify features with no direct purchase links.", "Keep children on member or managed accounts rather than the plan manager account.",
+         [mit(p, 8, "SPENDING", ids(10), 0.25, ON, "Only the Premium Family plan manager can sign up, pay for the plan, or purchase extra audiobook listening hours.")]),
+     dim("ENGAGEMENT", 2.0, ids(11), "Autoplay continuously plays similar songs after an album or playlist ends unless turned off in Playback settings.",
+         "Audio background listening carries lower screen-capture pressure than short-form video feeds, and Autoplay can be toggled off.", "Switch off Autoplay in Playback settings if continuous playback keeps your child up at night.",
+         [mit(p, 9, "ENGAGEMENT", ids(11), 0.15, REC, "Users can switch Autoplay off in Playback settings.")]),
+    ]
+apps.append(build("spotify", "com.spotify.music", "spotify", "Spotify", "Spotify AB", "https://play.google.com/store/apps/details?id=com.spotify.music", "Music & Audio", 13,
+                  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], spotify))
+
 json.dump({"revision": "real-2026-11-14", "apps": apps}, open(OUT, "w"), indent=1, ensure_ascii=False)
 print("wrote", os.path.relpath(OUT), [(a["identity"]["displayName"], len(a["evidence"]), len(a["dimensions"])) for a in apps])

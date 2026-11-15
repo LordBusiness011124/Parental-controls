@@ -3564,6 +3564,393 @@
    ],
    "reviewThemes": [],
    "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
+  },
+  {
+   "identity": {
+    "packageName": "com.spotify.music",
+    "developer": "Spotify AB",
+    "displayName": "Spotify",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.spotify.music"
+   },
+   "category": "Music & Audio",
+   "minimumAge": 13,
+   "isDemo": false,
+   "evidence": [
+    {
+     "id": "spotify-0",
+     "packageName": "com.spotify.music",
+     "claimType": "MINIMUM_AGE",
+     "claim": "Spotify's Terms of Use require users to be 18 or older, or 13 or older with parental or guardian consent; primary account holders on family plans may also create managed accounts for young listeners.",
+     "sourceUrl": "https://www.spotify.com/us/legal/end-user-agreement/",
+     "sourceTitle": "Spotify Terms of Use",
+     "publisher": "Spotify USA Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "BY USING THE SPOTIFY SERVICE, YOU AFFIRM THAT YOU ARE 18 YEARS OR OLDER TO ENTER INTO THESE TERMS, OR, IF YOU ARE NOT, THAT YOU ARE 13 YEARS OR OLDER AND HAVE OBTAINED PARENTAL OR GUARDIAN CONSENT TO ENTER INTO THESE TERMS."
+    },
+    {
+     "id": "spotify-1",
+     "packageName": "com.spotify.music",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "Spotify processes personal data for tailored advertising (interest-based or cross-context behavioral advertising) unless the user opts out via Tailored Ads settings.",
+     "sourceUrl": "https://www.spotify.com/us/legal/privacy-policy/",
+     "sourceTitle": "Spotify Privacy Policy",
+     "publisher": "Spotify USA Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "What is tailored advertising? This is when we use information about you to personalize ads to be more relevant. This is also known as interest based advertising, targeted advertising, or what some states may define as, ‘sharing or selling’ for purposes of cross-context behavioural advertising.",
+     "publishedAt": "2026-07-01"
+    },
+    {
+     "id": "spotify-2",
+     "packageName": "com.spotify.music",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Managed accounts for young listeners under 13 have ad-free listening on Premium Family, and on the free tier only receive informational ads about Spotify features with no direct purchase links.",
+     "sourceUrl": "https://www.spotify.com/us/safetyandprivacy/parental-guide",
+     "sourceTitle": "Safety and Privacy center - Guidance for parents or caregivers",
+     "publisher": "Spotify AB",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Managed accounts on our Premium Family plan have ad-free music listening. While managed accounts on our free service do have advertising, the experience is limited to informational ads about Spotify features and there are no direct purchase links."
+    },
+    {
+     "id": "spotify-3",
+     "packageName": "com.spotify.music",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Sharing listening activity to followers' Friend Activity feeds and showing recently played artists on public profiles are off by default for users younger than 18.",
+     "sourceUrl": "https://support.spotify.com/us/article/privacy-and-social-controls/",
+     "sourceTitle": "Privacy and social controls - Spotify",
+     "publisher": "Spotify AB",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Listening activity - Turn this on to share your listening activity to your followers’ Friend Activity feed. Private session (above) overrides this temporarily. Default: on (for those 18 or older), default: off (for those younger than 18)"
+    },
+    {
+     "id": "spotify-4",
+     "packageName": "com.spotify.music",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Spotify states it uses pseudonymization, encryption, access controls, and retention policies to guard against unauthorized access to personal data, and provides 'Sign out everywhere' and third-party app access removal.",
+     "sourceUrl": "https://www.spotify.com/us/legal/privacy-policy/",
+     "sourceTitle": "Spotify Privacy Policy",
+     "publisher": "Spotify USA Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "We have put various safeguards in place to guard against unauthorized access and unnecessary retention of personal data in our systems. These include pseudonymization, encryption, access, and retention policies.",
+     "publishedAt": "2026-07-01"
+    },
+    {
+     "id": "spotify-5",
+     "packageName": "com.spotify.music",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Spotify's messaging feature is restricted to users aged 16 and over.",
+     "sourceUrl": "https://www.spotify.com/us/safetyandprivacy/parental-guide",
+     "sourceTitle": "Safety and Privacy center - Guidance for parents or caregivers",
+     "publisher": "Spotify AB",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Messages: Spotify's messaging feature is only available to users aged 16 and over"
+    },
+    {
+     "id": "spotify-6",
+     "packageName": "com.spotify.music",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Managed accounts for under-13 listeners have private, non-searchable profiles and cannot search for other users, access Messages, or join Jam and Blend.",
+     "sourceUrl": "https://www.spotify.com/us/safetyandprivacy/parental-guide",
+     "sourceTitle": "Safety and Privacy center - Guidance for parents or caregivers",
+     "publisher": "Spotify AB",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Limited interactivity: Managed account profiles are private and not searchable or discoverable. They also cannot search for or discover other Spotify users or take part in Jam and Blend."
+    },
+    {
+     "id": "spotify-7",
+     "packageName": "com.spotify.music",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Showing follower and following lists on a Spotify profile is off by default for users younger than 18.",
+     "sourceUrl": "https://support.spotify.com/us/article/privacy-and-social-controls/",
+     "sourceTitle": "Privacy and social controls - Spotify",
+     "publisher": "Spotify AB",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Followers & following - Turn this on to allow Spotify listeners to see what other listeners you follow and which listeners follow you. Default: on (for those 18 or older), default: off (for those younger than 18)"
+    },
+    {
+     "id": "spotify-8",
+     "packageName": "com.spotify.music",
+     "claimType": "CONTENT_POLICY",
+     "claim": "Spotify's catalog includes explicit songs, podcasts, and audiobooks, tagged based on information received from rights-holders, as well as music videos tagged as 18+.",
+     "sourceUrl": "https://support.spotify.com/us/article/explicit-content/",
+     "sourceTitle": "Explicit content settings - Spotify",
+     "publisher": "Spotify AB",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Spotify includes explicit content because we offer it how the artist intends it to be heard. Look out for EXPLICIT or E tags on any releases. Note: We tag explicit content depending on information we receive from rights-holders."
+    },
+    {
+     "id": "spotify-9",
+     "packageName": "com.spotify.music",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Parents and caregivers can turn off explicit content and disable specific artists or tracks; for managed accounts, explicit content, podcasts, audiobooks, and Videos/Canvas are off by default.",
+     "sourceUrl": "https://www.spotify.com/us/safetyandprivacy/parental-guide",
+     "sourceTitle": "Safety and Privacy center - Guidance for parents or caregivers",
+     "publisher": "Spotify AB",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "The Explicit Content filter: parents/caregivers can turn off songs that are tagged as explicit by creators and rightsholders. Explicit content is automatically turned off for managed accounts, with an option for parents/caregivers to change this via their Settings."
+    },
+    {
+     "id": "spotify-10",
+     "packageName": "com.spotify.music",
+     "claimType": "MONETIZATION",
+     "claim": "On a Premium Family plan, only the plan manager signs up and pays for the subscription or purchases extra audiobook listening hours for plan members.",
+     "sourceUrl": "https://support.spotify.com/us/article/family-plan/",
+     "sourceTitle": "Family plan - Spotify",
+     "publisher": "Spotify AB",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Only the plan manager has access to audiobook listening time included in the Premium Family/Duo plans. However, the plan manager can purchase audiobook listening hours for plan members separately."
+    },
+    {
+     "id": "spotify-11",
+     "packageName": "com.spotify.music",
+     "claimType": "ENGAGEMENT_DESIGN",
+     "claim": "When an album, playlist, or song selection ends, Spotify's Autoplay automatically plays similar songs continuously unless switched off in Playback settings.",
+     "sourceUrl": "https://support.spotify.com/us/article/autoplay/",
+     "sourceTitle": "Autoplay tracks - Spotify",
+     "publisher": "Spotify AB",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "When you reach the end of an album, playlist, or selection of songs, Spotify automatically plays similar songs so the music never stops. Pick your device for how to switch Autoplay on and off."
+    }
+   ],
+   "dimensions": [
+    {
+     "dimension": "PRIVACY",
+     "baseSeverity": 2.5,
+     "traits": [],
+     "evidenceIds": [
+      "spotify-1",
+      "spotify-2",
+      "spotify-3"
+     ],
+     "concern": "Processes personal data for tailored advertising on standard accounts unless opted out; under-18 accounts hide listening activity by default, and under-13 managed accounts exclude targeted ads.",
+     "remainingRisk": "Standard teen accounts can still receive tailored ads unless Tailored Ads is switched off in privacy settings.",
+     "parentAction": "Turn off Tailored Ads in account privacy settings and use a Managed Account for under-13 listeners.",
+     "mitigations": [
+      {
+       "id": "spotify-m1",
+       "dimension": "PRIVACY",
+       "evidenceIds": [
+        "spotify-2"
+       ],
+       "effectiveness": 0.3,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Managed accounts for under-13s are ad-free on Premium Family or limited to informational Spotify feature ads with no purchase links on Free.",
+       "ageBands": [
+        "UNDER_13"
+       ]
+      },
+      {
+       "id": "spotify-m2",
+       "dimension": "PRIVACY",
+       "evidenceIds": [
+        "spotify-3"
+       ],
+       "effectiveness": 0.2,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Sharing listening activity and recently played artists on public profiles is off by default for users under 18.",
+       "ageBands": [
+        "UNDER_13",
+        "AGE_13_15",
+        "AGE_16_17"
+       ]
+      }
+     ]
+    },
+    {
+     "dimension": "SECURITY",
+     "baseSeverity": 2.0,
+     "traits": [],
+     "evidenceIds": [
+      "spotify-4"
+     ],
+     "concern": "Spotify states it uses pseudonymization, encryption, access controls, and retention policies to protect personal data.",
+     "remainingRisk": "Only developer policy statements were verified; no independent vulnerability advisories were collected.",
+     "parentAction": "Use a unique password and use Sign out everywhere if a shared device was used.",
+     "mitigations": []
+    },
+    {
+     "dimension": "STRANGER_CONTACT",
+     "baseSeverity": 2.0,
+     "traits": [],
+     "evidenceIds": [
+      "spotify-5",
+      "spotify-6",
+      "spotify-7"
+     ],
+     "concern": "Primarily an audio streaming app; Spotify's messaging feature is restricted to users 16+, follower lists are off by default under 18, and under-13 managed accounts are private and non-searchable.",
+     "remainingRisk": "Older teens (16-17) can access Spotify's messaging feature and public playlists.",
+     "parentAction": "Use a Managed Account for under-13s and review Privacy and Social toggles with teens.",
+     "mitigations": [
+      {
+       "id": "spotify-m3",
+       "dimension": "STRANGER_CONTACT",
+       "evidenceIds": [
+        "spotify-5"
+       ],
+       "effectiveness": 0.25,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Spotify's messaging feature is only available to users aged 16 and over.",
+       "ageBands": [
+        "UNDER_13",
+        "AGE_13_15"
+       ]
+      },
+      {
+       "id": "spotify-m4",
+       "dimension": "STRANGER_CONTACT",
+       "evidenceIds": [
+        "spotify-6"
+       ],
+       "effectiveness": 0.35,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Managed accounts for under-13 listeners have private, non-searchable profiles and cannot discover other users or join Jam and Blend.",
+       "ageBands": [
+        "UNDER_13"
+       ]
+      },
+      {
+       "id": "spotify-m5",
+       "dimension": "STRANGER_CONTACT",
+       "evidenceIds": [
+        "spotify-7"
+       ],
+       "effectiveness": 0.15,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Follower and following lists on profiles are off by default for users younger than 18.",
+       "ageBands": [
+        "UNDER_13",
+        "AGE_13_15",
+        "AGE_16_17"
+       ]
+      }
+     ]
+    },
+    {
+     "dimension": "CONTENT",
+     "baseSeverity": 3.0,
+     "traits": [],
+     "evidenceIds": [
+      "spotify-8",
+      "spotify-9"
+     ],
+     "concern": "Catalog includes music with explicit lyrics, unrated podcasts, audiobooks, and 18+ music videos alongside family-friendly music.",
+     "remainingRisk": "Explicit tags depend on information provided by rights-holders; podcasts and audiobooks are excluded on under-13 managed accounts.",
+     "parentAction": "Use a Managed Account for under-13s or disable Explicit Content in Family plan / parental settings.",
+     "mitigations": [
+      {
+       "id": "spotify-m6",
+       "dimension": "CONTENT",
+       "evidenceIds": [
+        "spotify-9"
+       ],
+       "effectiveness": 0.35,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Managed accounts automatically disable explicit content, Videos/Canvas, audiobooks, and podcasts by default.",
+       "ageBands": [
+        "UNDER_13"
+       ]
+      },
+      {
+       "id": "spotify-m7",
+       "dimension": "CONTENT",
+       "evidenceIds": [
+        "spotify-9"
+       ],
+       "effectiveness": 0.25,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Parents and Family plan managers can switch off explicit content and block specific artists or tracks.",
+       "ageBands": [
+        "AGE_13_15",
+        "AGE_16_17"
+       ]
+      }
+     ]
+    },
+    {
+     "dimension": "SPENDING",
+     "baseSeverity": 1.5,
+     "traits": [],
+     "evidenceIds": [
+      "spotify-1",
+      "spotify-10"
+     ],
+     "concern": "Subscription streaming service with optional audiobook hour top-ups; on Premium Family, only the plan manager pays for the plan or buys extra audiobook hours.",
+     "remainingRisk": "Free-tier managed accounts only hear informational ads about Spotify features with no direct purchase links.",
+     "parentAction": "Keep children on member or managed accounts rather than the plan manager account.",
+     "mitigations": [
+      {
+       "id": "spotify-m8",
+       "dimension": "SPENDING",
+       "evidenceIds": [
+        "spotify-10"
+       ],
+       "effectiveness": 0.25,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Only the Premium Family plan manager can sign up, pay for the plan, or purchase extra audiobook listening hours."
+      }
+     ]
+    },
+    {
+     "dimension": "ENGAGEMENT",
+     "baseSeverity": 2.0,
+     "traits": [],
+     "evidenceIds": [
+      "spotify-11"
+     ],
+     "concern": "Autoplay continuously plays similar songs after an album or playlist ends unless turned off in Playback settings.",
+     "remainingRisk": "Audio background listening carries lower screen-capture pressure than short-form video feeds, and Autoplay can be toggled off.",
+     "parentAction": "Switch off Autoplay in Playback settings if continuous playback keeps your child up at night.",
+     "mitigations": [
+      {
+       "id": "spotify-m9",
+       "dimension": "ENGAGEMENT",
+       "evidenceIds": [
+        "spotify-11"
+       ],
+       "effectiveness": 0.15,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Users can switch Autoplay off in Playback settings."
+      }
+     ]
+    }
+   ],
+   "reviewThemes": [],
+   "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
   }
  ]
 }
