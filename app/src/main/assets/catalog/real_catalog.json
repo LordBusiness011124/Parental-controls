@@ -5631,6 +5631,262 @@
    ],
    "reviewThemes": [],
    "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
+  },
+  {
+   "identity": {
+    "packageName": "com.king.candycrushsaga",
+    "developer": "King",
+    "displayName": "Candy Crush Saga",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.king.candycrushsaga"
+   },
+   "category": "Games",
+   "minimumAge": 13,
+   "isDemo": false,
+   "evidence": [
+    {
+     "id": "candycrush-0",
+     "packageName": "com.king.candycrushsaga",
+     "claimType": "MINIMUM_AGE",
+     "claim": "King's Terms of Use require users to be at least 13 years old to access or use its Games and Services, with a parent or guardian agreeing to the Terms on behalf of minors aged 13 or older.",
+     "sourceUrl": "https://www.king.com/termsAndConditions",
+     "sourceTitle": "King Games - Terms of Use",
+     "publisher": "King.com Limited",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "you are at least 13 years old, or else you must not use our Services. If you are the parent or guardian of a minor aged 13 or older (depending on the applicable laws of your country), you are agreeing to these Terms on your behalf and on behalf of your minor(s) who you have authorised to use the Service pursuant to these Terms."
+    },
+    {
+     "id": "candycrush-1",
+     "packageName": "com.king.candycrushsaga",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "King collects gameplay, purchase, device, and social-network connection data, and uses information to customize in-game offers and target ads for third-party products and services.",
+     "sourceUrl": "https://www.king.com/privacyPolicy",
+     "sourceTitle": "Privacy Policy - King",
+     "publisher": "King.com Limited",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "We use information that we hold about you to better target ads for third party products and services to players that might be most interested in them. These ads will be shown to you within our Games or Services."
+    },
+    {
+     "id": "candycrush-2",
+     "packageName": "com.king.candycrushsaga",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "King states it does not knowingly collect or solicit personal information from or target interest-based advertising to anyone under the age of 13 (or higher local age threshold).",
+     "sourceUrl": "https://www.king.com/privacyPolicy",
+     "sourceTitle": "Privacy Policy - King",
+     "publisher": "King.com Limited",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "We do not knowingly collect or solicit personal information from or target interest-based advertising to anyone under the age of 13 or a higher age where required by local law"
+    },
+    {
+     "id": "candycrush-3",
+     "packageName": "com.king.candycrushsaga",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Players can opt out of targeted in-game ads via the in-app Privacy and Security settings.",
+     "sourceUrl": "https://www.king.com/privacyPolicy",
+     "sourceTitle": "Privacy Policy - King",
+     "publisher": "King.com Limited",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "You can update your preferences via the Privacy and Security setting in that Game. You can also submit an opt-out request for all of our Games here ."
+    },
+    {
+     "id": "candycrush-4",
+     "packageName": "com.king.candycrushsaga",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "King states it takes technical, organizational, and physical security measures to protect player information from unauthorized access, loss, and misuse.",
+     "sourceUrl": "https://www.king.com/privacyPolicy",
+     "sourceTitle": "Privacy Policy - King",
+     "publisher": "King.com Limited",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "King takes appropriate technical, organizational and physical security measures to protect your information from unauthorized access, loss and misuse."
+    },
+    {
+     "id": "candycrush-5",
+     "packageName": "com.king.candycrushsaga",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "Some King Services include chat functionality allowing players to send messages to other players, which King stores and reserves the right to monitor.",
+     "sourceUrl": "https://www.king.com/privacyPolicy",
+     "sourceTitle": "Privacy Policy - King",
+     "publisher": "King.com Limited",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Some of our Services include chat functionality. allowing players to send messages to other players. Your messages will be used and stored by us: (a) to convey your messages; and (b) to enable you and your recipients to view your message history where supported"
+    },
+    {
+     "id": "candycrush-6",
+     "packageName": "com.king.candycrushsaga",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "A player's King Profile username is displayed on leaderboards if they are a top player and is searchable if they sync a third-party account and have not opted out.",
+     "sourceUrl": "https://www.king.com/privacyPolicy",
+     "sourceTitle": "Privacy Policy - King",
+     "publisher": "King.com Limited",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "For example, your King Profile username will be displayed on leaderboards if you are a top player in one of our Games. If you have synced a third-party account with your King Profile, we, or our third-party partners or licensees, will make your username available to be searched by other users if you have not opted out of this feature"
+    },
+    {
+     "id": "candycrush-7",
+     "packageName": "com.king.candycrushsaga",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "King uses automated content filters to exclude illegal, harmful, or prohibited user content (such as usernames, profile photos, and in-game chat messages).",
+     "sourceUrl": "https://www.king.com/termsAndConditions",
+     "sourceTitle": "King Games - Terms of Use",
+     "publisher": "King.com Limited",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "We use appropriate tools and procedures to proactively monitor Content across our Services. For example, we use automated content filters to exclude content that is illegal, harmful or otherwise not permitted by these Terms"
+    },
+    {
+     "id": "candycrush-8",
+     "packageName": "com.king.candycrushsaga",
+     "claimType": "MONETIZATION",
+     "claim": "King Games offer virtual currencies such as gold bars and gems ('Virtual Money'), in-game items or services ('Virtual Goods'), and paid subscriptions.",
+     "sourceUrl": "https://www.king.com/termsAndConditions",
+     "sourceTitle": "King Games - Terms of Use",
+     "publisher": "King.com Limited",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Our Games may include virtual currencies such as gold bars and gems (\" Virtual Money \"), items or services for use within our Games (\" Virtual Goods \") or paid subscriptions for Virtual Money or Virtual Goods (\" Subscriptions \")."
+    },
+    {
+     "id": "candycrush-9",
+     "packageName": "com.king.candycrushsaga",
+     "claimType": "MONETIZATION",
+     "claim": "All sales of Virtual Money and Virtual Goods in King Games are, in principle, final and non-refundable (subject to statutory EEA withdrawal rights).",
+     "sourceUrl": "https://www.king.com/termsAndConditions",
+     "sourceTitle": "King Games - Terms of Use",
+     "publisher": "King.com Limited",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "all sales of Virtual Money and/or Virtual Goods by us to you are, in principle, final and non-refundable."
+    }
+   ],
+   "dimensions": [
+    {
+     "dimension": "PRIVACY",
+     "baseSeverity": 3.0,
+     "traits": [],
+     "evidenceIds": [
+      "candycrush-1",
+      "candycrush-2",
+      "candycrush-3"
+     ],
+     "concern": "Collects gameplay, device, and purchase data to customize in-game offers and target third-party ads; prohibits targeted ads under 13 (or higher local age threshold) and provides an in-app targeted-ad opt-out.",
+     "remainingRisk": "Teens aged 13+ may still receive targeted ads and customized in-game offers unless they opt out in Privacy and Security settings.",
+     "parentAction": "Open the in-game Privacy and Security settings to opt out of targeted advertising.",
+     "mitigations": [
+      {
+       "id": "candycrush-m1",
+       "dimension": "PRIVACY",
+       "evidenceIds": [
+        "candycrush-2"
+       ],
+       "effectiveness": 0.2,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "King states it does not knowingly collect personal information from or target interest-based ads to anyone under 13.",
+       "ageBands": [
+        "UNDER_13"
+       ]
+      },
+      {
+       "id": "candycrush-m2",
+       "dimension": "PRIVACY",
+       "evidenceIds": [
+        "candycrush-3"
+       ],
+       "effectiveness": 0.2,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Players can opt out of targeted ads in the in-game Privacy and Security settings."
+      }
+     ]
+    },
+    {
+     "dimension": "SECURITY",
+     "baseSeverity": 2.0,
+     "traits": [],
+     "evidenceIds": [
+      "candycrush-4"
+     ],
+     "concern": "King states it applies technical, organizational, and physical security measures to protect player data from unauthorized access.",
+     "remainingRisk": "Only King's Privacy Policy statement was verified; no independent vulnerability advisories were collected.",
+     "parentAction": "Avoid linking social network accounts unnecessarily.",
+     "mitigations": []
+    },
+    {
+     "dimension": "STRANGER_CONTACT",
+     "baseSeverity": 2.0,
+     "traits": [],
+     "evidenceIds": [
+      "candycrush-5",
+      "candycrush-6"
+     ],
+     "concern": "Primarily a single-player puzzle game, though King Services include leaderboard usernames, searchable profiles when synced with third-party accounts, and chat in some King Services.",
+     "remainingRisk": "Syncing a third-party account makes the King Profile username searchable unless opted out.",
+     "parentAction": "Do not sync a child's social network account to a King Profile.",
+     "mitigations": []
+    },
+    {
+     "dimension": "CONTENT",
+     "baseSeverity": 1.5,
+     "traits": [],
+     "evidenceIds": [
+      "candycrush-7"
+     ],
+     "concern": "Casual match-3 puzzle game; King uses automated content filters to exclude illegal, harmful, or prohibited content in usernames, profile photos, and chat.",
+     "remainingRisk": "Only King's Terms of Use content-filtering statement was verified.",
+     "parentAction": "Choose a non-identifying username and avatar.",
+     "mitigations": [
+      {
+       "id": "candycrush-m3",
+       "dimension": "CONTENT",
+       "evidenceIds": [
+        "candycrush-7"
+       ],
+       "effectiveness": 0.25,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Automated content filters proactively block illegal, harmful, or prohibited content across King Services."
+      }
+     ]
+    },
+    {
+     "dimension": "SPENDING",
+     "baseSeverity": 3.5,
+     "traits": [],
+     "evidenceIds": [
+      "candycrush-8",
+      "candycrush-9"
+     ],
+     "concern": "Offers non-refundable virtual currencies (gold bars and gems), virtual goods (boosters/extra moves), and paid subscriptions, alongside customized in-game offers.",
+     "remainingRisk": "Purchases of Virtual Money and Virtual Goods are final and non-refundable outside statutory EEA withdrawal windows.",
+     "parentAction": "Require Google Play authentication for all purchases and do not save unguarded payment methods on the device.",
+     "mitigations": []
+    }
+   ],
+   "reviewThemes": [],
+   "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
   }
  ]
 }

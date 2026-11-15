@@ -441,5 +441,26 @@ def telegram(ids):
 apps.append(build("telegram", "org.telegram.messenger", "telegram", "Telegram", "Telegram FZ-LLC", "https://play.google.com/store/apps/details?id=org.telegram.messenger", "Messaging", None,
                   [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], telegram))
 
+# ---- Candy Crush Saga: 5 of 6 dimensions covered from official King Privacy Policy and Terms of Use. ENGAGEMENT is left unassessed because King's static legal and privacy pages do not document engagement mechanics, timers, or screen-time controls. Minimum age 13; unscored.
+def candy_crush(ids):
+    p = "candycrush"
+    return [
+     dim("PRIVACY", 3.0, ids(1, 2, 3), "Collects gameplay, device, and purchase data to customize in-game offers and target third-party ads; prohibits targeted ads under 13 (or higher local age threshold) and provides an in-app targeted-ad opt-out.",
+         "Teens aged 13+ may still receive targeted ads and customized in-game offers unless they opt out in Privacy and Security settings.", "Open the in-game Privacy and Security settings to opt out of targeted advertising.",
+         [mit(p, 1, "PRIVACY", ids(2), 0.2, ON, "King states it does not knowingly collect personal information from or target interest-based ads to anyone under 13.", [U13]),
+          mit(p, 2, "PRIVACY", ids(3), 0.2, REC, "Players can opt out of targeted ads in the in-game Privacy and Security settings.")]),
+     dim("SECURITY", 2.0, ids(4), "King states it applies technical, organizational, and physical security measures to protect player data from unauthorized access.",
+         "Only King's Privacy Policy statement was verified; no independent vulnerability advisories were collected.", "Avoid linking social network accounts unnecessarily.", []),
+     dim("STRANGER_CONTACT", 2.0, ids(5, 6), "Primarily a single-player puzzle game, though King Services include leaderboard usernames, searchable profiles when synced with third-party accounts, and chat in some King Services.",
+         "Syncing a third-party account makes the King Profile username searchable unless opted out.", "Do not sync a child's social network account to a King Profile.", []),
+     dim("CONTENT", 1.5, ids(7), "Casual match-3 puzzle game; King uses automated content filters to exclude illegal, harmful, or prohibited content in usernames, profile photos, and chat.",
+         "Only King's Terms of Use content-filtering statement was verified.", "Choose a non-identifying username and avatar.",
+         [mit(p, 3, "CONTENT", ids(7), 0.25, ON, "Automated content filters proactively block illegal, harmful, or prohibited content across King Services.")]),
+     dim("SPENDING", 3.5, ids(8, 9), "Offers non-refundable virtual currencies (gold bars and gems), virtual goods (boosters/extra moves), and paid subscriptions, alongside customized in-game offers.",
+         "Purchases of Virtual Money and Virtual Goods are final and non-refundable outside statutory EEA withdrawal windows.", "Require Google Play authentication for all purchases and do not save unguarded payment methods on the device.", []),
+    ]
+apps.append(build("candy_crush", "com.king.candycrushsaga", "candycrush", "Candy Crush Saga", "King", "https://play.google.com/store/apps/details?id=com.king.candycrushsaga", "Games", 13,
+                  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], candy_crush))
+
 json.dump({"revision": "real-2026-11-14", "apps": apps}, open(OUT, "w"), indent=1, ensure_ascii=False)
 print("wrote", os.path.relpath(OUT), [(a["identity"]["displayName"], len(a["evidence"]), len(a["dimensions"])) for a in apps])
