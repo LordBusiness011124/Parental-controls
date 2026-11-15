@@ -188,5 +188,35 @@ def whatsapp(ids):
 apps.append(build("whatsapp", "com.whatsapp", "whatsapp", "WhatsApp", "WhatsApp LLC", "https://play.google.com/store/apps/details?id=com.whatsapp", "Messaging", 13,
                   [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], whatsapp))
 
+# ---- YouTube: all six dimensions covered from official Google/YouTube documentation. Minimum age 13 for standard use (supervised accounts available under 13).
+def youtube(ids):
+    p = "youtube"
+    return [
+     dim("PRIVACY", 3.0, ids(1, 2), "Google collects activity information and may show personalized ads on YouTube depending on settings; personalized ads are prohibited for under-13 supervised accounts and on content set as made for kids.",
+         "Teens on standard accounts may still see personalized ads unless turned off in Google ad settings.", "Review ad personalization and activity controls in the linked Google Account.",
+         [mit(p, 1, "PRIVACY", ids(2), 0.3, ON, "YouTube prohibits personalized ads, remarketing, and personalized targeting for under-13 supervised accounts and on content set as made for kids.", [U13])]),
+     dim("SECURITY", 2.0, ids(3), "Google states it uses encryption in transit and provides Safe Browsing, Security Checkup, and 2-Step Verification to protect accounts.",
+         "No YouTube Android client vulnerability advisories were collected; absence of reported incidents does not prove absence of vulnerabilities.", "Turn on 2-Step Verification on the Google Account.",
+         [mit(p, 2, "SECURITY", ids(3), 0.15, REC, "Google offers 2-Step Verification and Security Checkup to protect accounts.")]),
+     dim("STRANGER_CONTACT", 2.5, ids(4, 5, 6), "Public comments and live chat exist on videos; supervised kid accounts cannot write comments, and comments are turned off on made-for-kids content.",
+         "Standard teen accounts can read and post comments and interact on channels.", "Use a supervised account for under-13s and review comment moderation and blocking tools with teens.",
+         [mit(p, 3, "STRANGER_CONTACT", ids(4, 5), 0.35, ON, "Kids on supervised accounts cannot write comments, and readable comments use stricter filters and have third-party links removed.", [U13]),
+          mit(p, 4, "STRANGER_CONTACT", ids(6), 0.1, REC, "Users can block accounts, report harassment, and moderate channel comments.")]),
+     dim("CONTENT", 3.5, ids(7, 8), "User-uploaded video library includes mature material alongside general content.",
+         "Automated filters and Restricted Mode do not catch every unsuitable video.", "Use a supervised account with an age-appropriate content setting or enable Restricted Mode.",
+         [mit(p, 5, "CONTENT", ids(7), 0.25, ON, "Age-restricted videos are not viewable to users under 18 or signed out.", [U13, T, O]),
+          mit(p, 6, "CONTENT", ids(8), 0.2, REC, "Parents can set up a supervised kid account with a chosen content level setting that limits accessible videos.", [U13])]),
+     dim("SPENDING", 2.5, ids(9), "Viewers can buy non-refundable Super Chat, Super Stickers, and Super Thanks, billed through Google Play on Android.",
+         "Purchase availability depends on account age and Google Play payment authentication.", "Require authentication for all Google Play purchases and do not save payment methods on a child's account.", []),
+     dim("ENGAGEMENT", 3.5, ids(10, 11, 12), "Video recommendations, Shorts, and Autoplay encourage extended viewing sessions.",
+         "Teens on standard accounts can dismiss break or bedtime reminders and re-enable Autoplay.", "Keep Autoplay off and use Family Center or device limits to cap daily watch time.",
+         [mit(p, 7, "ENGAGEMENT", ids(10, 11), 0.2, ON, "Take a break and bedtime reminders are turned on by default for users aged 13-17.", [T, O]),
+          mit(p, 8, "ENGAGEMENT", ids(12), 0.15, ON, "Autoplay is turned off by default for users aged 13-17.", [T, O]),
+          mit(p, 9, "ENGAGEMENT", ids(12), 0.2, REC, "Parents can disable Autoplay on supervised accounts so the child cannot turn it on.", [U13])],
+         traits=["AUTOPLAY_INFINITE_FEED"]),
+    ]
+apps.append(build("youtube", "com.google.android.youtube", "youtube", "YouTube", "Google LLC", "https://play.google.com/store/apps/details?id=com.google.android.youtube", "Video", 13,
+                  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], youtube))
+
 json.dump({"revision": "real-2026-11-14", "apps": apps}, open(OUT, "w"), indent=1, ensure_ascii=False)
 print("wrote", os.path.relpath(OUT), [(a["identity"]["displayName"], len(a["evidence"]), len(a["dimensions"])) for a in apps])

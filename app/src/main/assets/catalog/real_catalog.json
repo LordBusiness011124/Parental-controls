@@ -2395,6 +2395,410 @@
    ],
    "reviewThemes": [],
    "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
+  },
+  {
+   "identity": {
+    "packageName": "com.google.android.youtube",
+    "developer": "Google LLC",
+    "displayName": "YouTube",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.google.android.youtube"
+   },
+   "category": "Video",
+   "minimumAge": 13,
+   "isDemo": false,
+   "evidence": [
+    {
+     "id": "youtube-0",
+     "packageName": "com.google.android.youtube",
+     "claimType": "MINIMUM_AGE",
+     "claim": "YouTube's Terms of Service state a user must be at least 13 years old to use the Service, though children of all ages may use the Service and YouTube Kids if enabled by a parent or legal guardian.",
+     "sourceUrl": "https://www.youtube.com/t/terms",
+     "sourceTitle": "Terms of Service",
+     "publisher": "YouTube (Google LLC)",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "You must be at least 13 years old to use the Service; however, children of all ages may use the Service and YouTube Kids (where available) if enabled by a parent or legal guardian.",
+     "publishedAt": "2023-12-15"
+    },
+    {
+     "id": "youtube-1",
+     "packageName": "com.google.android.youtube",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "Google's Privacy Policy states it may show personalized ads based on user interests and activity across Google services such as Search and YouTube, depending on settings.",
+     "sourceUrl": "https://policies.google.com/privacy",
+     "sourceTitle": "Privacy Policy – Privacy & Terms – Google",
+     "publisher": "Google LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Depending on your settings, we may also show you personalized ads based on your interests, activity, or personalized content from Google services.",
+     "publishedAt": "2026-10-16"
+    },
+    {
+     "id": "youtube-2",
+     "packageName": "com.google.android.youtube",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "YouTube states that personalized ads, remarketing, and other personalized targeting features are prohibited on YouTube for Google Accounts managed by Family Link for children under 13 and on content set as made for kids.",
+     "sourceUrl": "https://support.google.com/youtube/answer/9713557?hl=en",
+     "sourceTitle": "How ads work on YouTube for supervised accounts and content set as \"made for kids\" - YouTube Help",
+     "publisher": "Google LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "In order to comply with the Children’s Online Privacy Protection Act and other laws, personalized ads, remarketing, and other personalized targeting features are prohibited on YouTube for: Google Accounts managed by Family Link for children under the age of 13 (or relevant age in your country ), referred to here as supervised accounts Content set as made for kids"
+    },
+    {
+     "id": "youtube-3",
+     "packageName": "com.google.android.youtube",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Google's Privacy Policy states it uses encryption to keep data private in transit and offers security features including Safe Browsing, Security Checkup, and 2-Step Verification to protect accounts.",
+     "sourceUrl": "https://policies.google.com/privacy",
+     "sourceTitle": "Privacy Policy – Privacy & Terms – Google",
+     "publisher": "Google LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "We use encryption to keep your data private while in transit We offer a range of security features, like Safe Browsing , Security Checkup, and 2 Step Verification to help you protect your account",
+     "publishedAt": "2026-10-16"
+    },
+    {
+     "id": "youtube-4",
+     "packageName": "com.google.android.youtube",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "YouTube states that kids with a supervised kid account set to the Teens or Older teens content setting can read but not write comments, and comments are turned off on made for kids content.",
+     "sourceUrl": "https://support.google.com/youtube/answer/14323217?hl=en",
+     "sourceTitle": "Video comments for supervised kid accounts - YouTube Help",
+     "publisher": "Google LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Kids with a supervised kid account set to the “Older teens” or “Teens” content setting can read but not write comments."
+    },
+    {
+     "id": "youtube-5",
+     "packageName": "com.google.android.youtube",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "YouTube states that the comment experience for supervised kid accounts includes stricter comment filters and removes comments with links to third-party websites.",
+     "sourceUrl": "https://support.google.com/youtube/answer/14323217?hl=en",
+     "sourceTitle": "Video comments for supervised kid accounts - YouTube Help",
+     "publisher": "Google LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "For added safety, the comment experience for supervised kid accounts also includes: Stricter comment filters for younger audiences. The removal of comments with links that would direct kids to third-party websites."
+    },
+    {
+     "id": "youtube-6",
+     "packageName": "com.google.android.youtube",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "YouTube's parent guide for teens states teens can block users, report harassment in videos, channels or comments, and moderate channel comments before they appear.",
+     "sourceUrl": "https://support.google.com/youtube/answer/2802272?hl=en",
+     "sourceTitle": "Tips & resources for parents of teens on YouTube - YouTube Help",
+     "publisher": "Google LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "You or your teen can report harassment in videos, channels/profiles, or comments. Restricted Mode: Enabling this setting on your teen’s device screens out potentially mature content on YouTube."
+    },
+    {
+     "id": "youtube-7",
+     "packageName": "com.google.android.youtube",
+     "claimType": "CONTENT_POLICY",
+     "claim": "YouTube states that age-restricted videos are not viewable to users who are under 18 years of age or signed out.",
+     "sourceUrl": "https://support.google.com/youtube/answer/2802167?hl=en",
+     "sourceTitle": "Age-restricted content - YouTube Help",
+     "publisher": "Google LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Age-restricted videos are not viewable to users who are under 18 years of age or signed out. Age-restricted videos cannot be watched on most third-party websites."
+    },
+    {
+     "id": "youtube-8",
+     "packageName": "com.google.android.youtube",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "When a parent sets up a supervised kid account on YouTube, they select a content setting (Older kids, Teens, or Older teens) that limits the videos and music their child can access.",
+     "sourceUrl": "https://support.google.com/youtube/answer/10314074?hl=en",
+     "sourceTitle": "Set up supervised kid accounts - YouTube Help",
+     "publisher": "Google LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "In both cases, when a parent sets up a supervised kid account, they select a content setting that limits the videos and music their child has access to."
+    },
+    {
+     "id": "youtube-9",
+     "packageName": "com.google.android.youtube",
+     "claimType": "MONETIZATION",
+     "claim": "YouTube offers Super Chat, Super Stickers, Super Thanks and YouTube Giving as voluntary, non-refundable paid features, with Android purchases billed via Google Play.",
+     "sourceUrl": "https://support.google.com/youtube/answer/12017323?hl=en-SG&ref_topic=12013284",
+     "sourceTitle": "Refunds for Super Chat, Super Stickers and Super Thanks - YouTube Help",
+     "publisher": "Google LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Super Chat, Super Stickers, Super Thanks and YouTube Giving are voluntary, non-refundable payments. If you notice an unauthorised Super Chat, Super Stickers, Super Thanks or YouTube Giving charge on your account, you can report the unauthorised charge ."
+    },
+    {
+     "id": "youtube-10",
+     "packageName": "com.google.android.youtube",
+     "claimType": "ENGAGEMENT_DESIGN",
+     "claim": "On YouTube, the take a break reminder is set to On by default for users aged 13-17 and pauses the video until dismissed or resumed.",
+     "sourceUrl": "https://support.google.com/youtube/answer/9012523?hl=en",
+     "sourceTitle": "Take a break reminder - Android phone & tablet - YouTube Help",
+     "publisher": "Google LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "For users aged 13–17 on YouTube, the take a break reminder is set to “ On ” by default. For users 18 or over, the default setting is “ Off .”"
+    },
+    {
+     "id": "youtube-11",
+     "packageName": "com.google.android.youtube",
+     "claimType": "ENGAGEMENT_DESIGN",
+     "claim": "On YouTube, the bedtime reminder is set to On by default for users aged 13-17, prompting them to stop watching videos and go to bed.",
+     "sourceUrl": "https://support.google.com/youtube/answer/9884905?hl=en&co=GENIE.Platform%3DAndroid",
+     "sourceTitle": "Set a bedtime reminder - Android phone & tablet - YouTube Help",
+     "publisher": "Google LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Note: For users aged 13-17 on YouTube, the bedtime reminder is set to On by default. For users 18 or over, the default setting is Off ."
+    },
+    {
+     "id": "youtube-12",
+     "packageName": "com.google.android.youtube",
+     "claimType": "ENGAGEMENT_DESIGN",
+     "claim": "When Autoplay is on, another related video automatically plays after a video ends; for users aged 13-17 Autoplay is turned off by default, and parents can disable Autoplay on supervised accounts.",
+     "sourceUrl": "https://support.google.com/youtube/answer/6327615?hl=en",
+     "sourceTitle": "Autoplay videos - YouTube Help",
+     "publisher": "Google LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "When Autoplay is on, another related video will automatically play after a video ends. How to Autoplay Videos on YouTube Subscribe to the YouTube Viewers channel for the latest news, updates, and tips. Keep in mind: For users aged 13-17 on YouTube, Autoplay is turned off by default."
+    }
+   ],
+   "dimensions": [
+    {
+     "dimension": "PRIVACY",
+     "baseSeverity": 3.0,
+     "traits": [],
+     "evidenceIds": [
+      "youtube-1",
+      "youtube-2"
+     ],
+     "concern": "Google collects activity information and may show personalized ads on YouTube depending on settings; personalized ads are prohibited for under-13 supervised accounts and on content set as made for kids.",
+     "remainingRisk": "Teens on standard accounts may still see personalized ads unless turned off in Google ad settings.",
+     "parentAction": "Review ad personalization and activity controls in the linked Google Account.",
+     "mitigations": [
+      {
+       "id": "youtube-m1",
+       "dimension": "PRIVACY",
+       "evidenceIds": [
+        "youtube-2"
+       ],
+       "effectiveness": 0.3,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "YouTube prohibits personalized ads, remarketing, and personalized targeting for under-13 supervised accounts and on content set as made for kids.",
+       "ageBands": [
+        "UNDER_13"
+       ]
+      }
+     ]
+    },
+    {
+     "dimension": "SECURITY",
+     "baseSeverity": 2.0,
+     "traits": [],
+     "evidenceIds": [
+      "youtube-3"
+     ],
+     "concern": "Google states it uses encryption in transit and provides Safe Browsing, Security Checkup, and 2-Step Verification to protect accounts.",
+     "remainingRisk": "No YouTube Android client vulnerability advisories were collected; absence of reported incidents does not prove absence of vulnerabilities.",
+     "parentAction": "Turn on 2-Step Verification on the Google Account.",
+     "mitigations": [
+      {
+       "id": "youtube-m2",
+       "dimension": "SECURITY",
+       "evidenceIds": [
+        "youtube-3"
+       ],
+       "effectiveness": 0.15,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Google offers 2-Step Verification and Security Checkup to protect accounts."
+      }
+     ]
+    },
+    {
+     "dimension": "STRANGER_CONTACT",
+     "baseSeverity": 2.5,
+     "traits": [],
+     "evidenceIds": [
+      "youtube-4",
+      "youtube-5",
+      "youtube-6"
+     ],
+     "concern": "Public comments and live chat exist on videos; supervised kid accounts cannot write comments, and comments are turned off on made-for-kids content.",
+     "remainingRisk": "Standard teen accounts can read and post comments and interact on channels.",
+     "parentAction": "Use a supervised account for under-13s and review comment moderation and blocking tools with teens.",
+     "mitigations": [
+      {
+       "id": "youtube-m3",
+       "dimension": "STRANGER_CONTACT",
+       "evidenceIds": [
+        "youtube-4",
+        "youtube-5"
+       ],
+       "effectiveness": 0.35,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Kids on supervised accounts cannot write comments, and readable comments use stricter filters and have third-party links removed.",
+       "ageBands": [
+        "UNDER_13"
+       ]
+      },
+      {
+       "id": "youtube-m4",
+       "dimension": "STRANGER_CONTACT",
+       "evidenceIds": [
+        "youtube-6"
+       ],
+       "effectiveness": 0.1,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Users can block accounts, report harassment, and moderate channel comments."
+      }
+     ]
+    },
+    {
+     "dimension": "CONTENT",
+     "baseSeverity": 3.5,
+     "traits": [],
+     "evidenceIds": [
+      "youtube-7",
+      "youtube-8"
+     ],
+     "concern": "User-uploaded video library includes mature material alongside general content.",
+     "remainingRisk": "Automated filters and Restricted Mode do not catch every unsuitable video.",
+     "parentAction": "Use a supervised account with an age-appropriate content setting or enable Restricted Mode.",
+     "mitigations": [
+      {
+       "id": "youtube-m5",
+       "dimension": "CONTENT",
+       "evidenceIds": [
+        "youtube-7"
+       ],
+       "effectiveness": 0.25,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Age-restricted videos are not viewable to users under 18 or signed out.",
+       "ageBands": [
+        "UNDER_13",
+        "AGE_13_15",
+        "AGE_16_17"
+       ]
+      },
+      {
+       "id": "youtube-m6",
+       "dimension": "CONTENT",
+       "evidenceIds": [
+        "youtube-8"
+       ],
+       "effectiveness": 0.2,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Parents can set up a supervised kid account with a chosen content level setting that limits accessible videos.",
+       "ageBands": [
+        "UNDER_13"
+       ]
+      }
+     ]
+    },
+    {
+     "dimension": "SPENDING",
+     "baseSeverity": 2.5,
+     "traits": [],
+     "evidenceIds": [
+      "youtube-9"
+     ],
+     "concern": "Viewers can buy non-refundable Super Chat, Super Stickers, and Super Thanks, billed through Google Play on Android.",
+     "remainingRisk": "Purchase availability depends on account age and Google Play payment authentication.",
+     "parentAction": "Require authentication for all Google Play purchases and do not save payment methods on a child's account.",
+     "mitigations": []
+    },
+    {
+     "dimension": "ENGAGEMENT",
+     "baseSeverity": 3.5,
+     "traits": [
+      "AUTOPLAY_INFINITE_FEED"
+     ],
+     "evidenceIds": [
+      "youtube-10",
+      "youtube-11",
+      "youtube-12"
+     ],
+     "concern": "Video recommendations, Shorts, and Autoplay encourage extended viewing sessions.",
+     "remainingRisk": "Teens on standard accounts can dismiss break or bedtime reminders and re-enable Autoplay.",
+     "parentAction": "Keep Autoplay off and use Family Center or device limits to cap daily watch time.",
+     "mitigations": [
+      {
+       "id": "youtube-m7",
+       "dimension": "ENGAGEMENT",
+       "evidenceIds": [
+        "youtube-10",
+        "youtube-11"
+       ],
+       "effectiveness": 0.2,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Take a break and bedtime reminders are turned on by default for users aged 13-17.",
+       "ageBands": [
+        "AGE_13_15",
+        "AGE_16_17"
+       ]
+      },
+      {
+       "id": "youtube-m8",
+       "dimension": "ENGAGEMENT",
+       "evidenceIds": [
+        "youtube-12"
+       ],
+       "effectiveness": 0.15,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Autoplay is turned off by default for users aged 13-17.",
+       "ageBands": [
+        "AGE_13_15",
+        "AGE_16_17"
+       ]
+      },
+      {
+       "id": "youtube-m9",
+       "dimension": "ENGAGEMENT",
+       "evidenceIds": [
+        "youtube-12"
+       ],
+       "effectiveness": 0.2,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Parents can disable Autoplay on supervised accounts so the child cannot turn it on.",
+       "ageBands": [
+        "UNDER_13"
+       ]
+      }
+     ]
+    }
+   ],
+   "reviewThemes": [],
+   "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
   }
  ]
 }
