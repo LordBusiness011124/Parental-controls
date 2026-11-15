@@ -3,6 +3,7 @@ package com.hackathon.parentalcontrols.ui.parent
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -57,16 +58,19 @@ fun ParentShell(profile: ChildProfile, container: AppContainer, onSwitchToChild:
     }
 }
 
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 private fun ParentDashboard(
     profile: ChildProfile, catalog: Catalog?, container: AppContainer,
     onOpenRequest: (Long) -> Unit, onOpenReport: (String) -> Unit, onOpenInstalled: () -> Unit, onSwitchToChild: () -> Unit,
 ) {
     val repo = container.requestRepository
-    val pending by repo.observePending(profile.id).collectAsState(emptyList())
+    val pendingState by repo.observePending(profile.id).collectAsState(null)
+    val pending = pendingState.orEmpty()
     val policies by repo.observePolicies(profile.id).collectAsState(emptyList())
     val usage by container.usageDao.observeDay(container.todayKey()).collectAsState(emptyList())
-    val alerts by container.alertRepository.observeAll().collectAsState(emptyList())
+    val alertsState by container.alertRepository.observeAll().collectAsState(null)
+    val alerts = alertsState.orEmpty()
     var checkMsg by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
     fun nameOf(pkg: String) = catalog?.find(pkg)?.identity?.displayName ?: "$pkg (not reviewed)"
@@ -83,13 +87,13 @@ private fun ParentDashboard(
 
         Text("Alerts (${alerts.count { it.acknowledgedAt == null }} new)", style = MaterialTheme.typography.titleMedium)
         Text("Local alerts show on this shared device. Periodic checks are delayed by Android and are not instant breach notices. Nothing here changes a decision automatically.", style = MaterialTheme.typography.bodySmall)
-        if (alerts.isEmpty()) Text("No alerts.")
+        if (alertsState == null) Text("Loading…") else if (alerts.isEmpty()) Text("No alerts.")
         alerts.forEach { a ->
             Card(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text("${a.type.label} · ${a.statusLabel}${if (a.isDemo) " · DEMO" else ""}", style = MaterialTheme.typography.titleSmall)
                     Text(a.message)
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         if (catalog?.find(a.packageName) != null) OutlinedButton(onClick = { onOpenReport(a.packageName) }) { Text("Review") }
                         if (a.acknowledgedAt == null) OutlinedButton(onClick = { scope.launch { container.alertRepository.acknowledge(a.id) } }) { Text("Acknowledge") }
                         if (a.resolvedAt == null) OutlinedButton(onClick = { scope.launch { container.alertRepository.resolve(a.id) } }) { Text("Resolve") }
@@ -97,14 +101,14 @@ private fun ParentDashboard(
                 }
             }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = { scope.launch { checkMsg = "Found ${container.checkForAlerts()} new item(s)." } }) { Text("Check now") }
             OutlinedButton(onClick = { scope.launch { checkMsg = if (container.simulateDemoAdvisory()) "Demo advisory added." else "Demo advisory already added." } }) { Text("Simulate advisory (DEMO)") }
         }
         checkMsg?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
 
         Text("Pending requests (${pending.size})", style = MaterialTheme.typography.titleMedium)
-        if (pending.isEmpty()) Text("Nothing is waiting for you.")
+        if (pendingState == null) Text("Loading…") else if (pending.isEmpty()) Text("Nothing is waiting for you.")
         pending.forEach { r ->
             Card(Modifier.fillMaxWidth().clickable { onOpenRequest(r.id) }) {
                 Column(Modifier.padding(14.dp)) {
@@ -123,7 +127,7 @@ private fun ParentDashboard(
                     Text(nameOf(p.packageName), style = MaterialTheme.typography.titleSmall)
                     Text("${p.describe()} (revision ${p.revision})")
                     Text("Used today: ${"%.1f".format((usage.firstOrNull { it.packageName == p.packageName }?.durationMillis ?: 0L) / 60_000.0)} min", style = MaterialTheme.typography.bodySmall)
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         if (catalog?.find(p.packageName) != null) OutlinedButton(onClick = { onOpenReport(p.packageName) }) { Text("Report") }
                         if (p.decision != PolicyDecision.DENIED) OutlinedButton(onClick = {
                             scope.launch { repo.changePolicy(p.childId, p.packageName, PolicyDecision.DENIED, null, null) }
