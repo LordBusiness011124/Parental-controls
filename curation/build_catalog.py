@@ -336,5 +336,30 @@ def netflix(ids):
 apps.append(build("netflix", "com.netflix.mediaclient", "netflix", "Netflix", "Netflix, Inc.", "https://play.google.com/store/apps/details?id=com.netflix.mediaclient", "Video", None,
                   [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], netflix))
 
+# ---- Clash Royale: all six dimensions covered from official Supercell Parent's Guide, Privacy Policy, and Safe and Fair Play Policy. No general age limit; Young Player mode applies under 16.
+def clash_royale(ids):
+    p = "clashroyale"
+    return [
+     dim("PRIVACY", 2.0, ids(1, 2), "Limits data processing to internal operations for players under 16 and does not serve personalized ads or share young players' personal data for marketing.",
+         "Players who enter an age of 16+ are subject to standard analytics and personalized advertising unless they opt out.", "Make sure your child enters their real age when first launching the game so Young Player privacy protections apply.",
+         [mit(p, 1, "PRIVACY", ids(1, 2), 0.35, ON, "For players under 16, Supercell limits data processing to internal operations and does not serve personalized ads or offers.", [U13, T])]),
+     dim("SECURITY", 2.0, ids(3), "Supercell ID authenticates logins with two-step email verification codes rather than reusable passwords, and offers Account Protection.",
+         "Only Supercell's Parent's Guide was verified for account security; no independent vulnerability advisories were collected.", "Link the game to a parent-controlled Supercell ID email and enable Account Protection.",
+         [mit(p, 2, "SECURITY", ids(3), 0.15, REC, "Parents can set up a Supercell ID with two-step email verification codes using a parent-controlled email address.")]),
+     dim("STRANGER_CONTACT", 2.5, ids(4, 5), "Players can join player-created Clans with group text chat; Young Players are restricted to Family Friendly Teams with stricter personal-info and link filtering.",
+         "Clan chat is still multi-player group chat if a child joins an open Clan.", "Ensure your child's age is set accurately so they are restricted to Family Friendly Clans, or agree on a private family/friends Clan.",
+         [mit(p, 3, "STRANGER_CONTACT", ids(5), 0.3, ON, "Young Players can only join Family Friendly Teams that filter personal information and external links.", [U13, T])]),
+     dim("CONTENT", 2.0, ids(6, 7), "Fantasy strategy card battle game; user-submitted text in Clan chat, player names, and Clan descriptions is checked by an always-on word filter and human moderation.",
+         "Automated chat filters can miss novel phrasing in Clan chat.", "Show your child how to tap a chat message and select Report if someone is disruptive.",
+         [mit(p, 4, "CONTENT", ids(6), 0.25, ON, "An automated word filter is enabled by default across all chat, player names, team names, and descriptions.")]),
+     dim("SPENDING", 3.5, ids(8, 9), "Free-to-play game with non-refundable real-money in-app purchases ranging from $0.99 to $99.99 (plus taxes) to speed up progress, buy cosmetics, or acquire resources.",
+         "Progression speed-ups and high-tier bundles ($99.99) create commercial pressure during competitive play.", "Require parental approval for all Google Play purchases and do not store unguarded payment methods on the device.", []),
+     dim("ENGAGEMENT", 3.0, ids(10, 11), "Special events, limited-time challenges with unique rewards, and ID Rewards missions encourage frequent return play.",
+         "Built-in daily timers are not provided inside the app; Supercell offers support-assisted temporary account self-exclusion on parental request.", "Use Android Family Link daily time limits, or contact Supercell Support if you want a temporary self-exclusion break.",
+         [mit(p, 5, "ENGAGEMENT", ids(11), 0.1, REC, "Parents can request a temporary self-exclusion account suspension from Supercell Support while preserving game progress.")]),
+    ]
+apps.append(build("clash_royale", "com.supercell.clashroyale", "clashroyale", "Clash Royale", "Supercell", "https://play.google.com/store/apps/details?id=com.supercell.clashroyale", "Games", None,
+                  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], clash_royale))
+
 json.dump({"revision": "real-2026-11-14", "apps": apps}, open(OUT, "w"), indent=1, ensure_ascii=False)
 print("wrote", os.path.relpath(OUT), [(a["identity"]["displayName"], len(a["evidence"]), len(a["dimensions"])) for a in apps])

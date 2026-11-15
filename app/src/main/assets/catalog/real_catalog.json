@@ -4298,6 +4298,333 @@
    ],
    "reviewThemes": [],
    "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
+  },
+  {
+   "identity": {
+    "packageName": "com.supercell.clashroyale",
+    "developer": "Supercell",
+    "displayName": "Clash Royale",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.supercell.clashroyale"
+   },
+   "category": "Games",
+   "minimumAge": null,
+   "isDemo": false,
+   "evidence": [
+    {
+     "id": "clashroyale-0",
+     "packageName": "com.supercell.clashroyale",
+     "claimType": "MINIMUM_AGE",
+     "claim": "Supercell states its games do not have general age limits, instead providing a Young Player experience for players under 16 (or local age threshold) and requiring legal guardian approval of the Terms of Service for minors.",
+     "sourceUrl": "https://supercell.com/en/parents/",
+     "sourceTitle": "Parent's Guide × Supercell",
+     "publisher": "Supercell Oy",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Our games do not have general age limits. We have created a gaming experience suitable for our younger audience and precondition certain features with a legal guardian’s approval. Moreover, under our Terms of Service, users under the legal age of majority in their country of residence need their legal guardian’s approval of the Terms of Service before registering an account."
+    },
+    {
+     "id": "clashroyale-1",
+     "packageName": "com.supercell.clashroyale",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "For adult accounts, Supercell and its partners collect device and gameplay data to personalize services and serve behaviorally targeted advertising unless opted out; for players under 16, Supercell limits data processing to internal operations.",
+     "sourceUrl": "https://supercell.com/en/privacy-policy/",
+     "sourceTitle": "Privacy Policy × Supercell",
+     "publisher": "Supercell Oy",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "For these Services, when a player indicates they are under 16 (or the applicable age in their territory), we will limit their access to certain features, such as social media and chat features, as well as certain types of notification alerts. We also limit the processing of personal data to only what is necessary to support the internal operations of our Services.",
+     "publishedAt": "2025-10-28"
+    },
+    {
+     "id": "clashroyale-2",
+     "packageName": "com.supercell.clashroyale",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Supercell does not provide personalized ads or personalized offers to young players in-game and does not share their personal data with third parties for marketing or ad targeting.",
+     "sourceUrl": "https://supercell.com/en/parents/",
+     "sourceTitle": "Parent's Guide × Supercell",
+     "publisher": "Supercell Oy",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "We do not provide personalised ads or personalised offers to young players in-game and do not share their personal data with third parties for marketing or ad targeting purposes."
+    },
+    {
+     "id": "clashroyale-3",
+     "packageName": "com.supercell.clashroyale",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Supercell ID uses two-step email authentication (sending a verification code to the linked email address) and offers an optional Account Protection feature to safeguard against malicious recovery attempts.",
+     "sourceUrl": "https://supercell.com/en/parents/",
+     "sourceTitle": "Parent's Guide × Supercell",
+     "publisher": "Supercell Oy",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "It offers a secure login system that helps prevent unauthorised access to the child's game account with two-step email authentication. When a player logs into their Supercell ID account, a verification code is sent to the email address associated with the account eliminating the need to remember passwords."
+    },
+    {
+     "id": "clashroyale-4",
+     "packageName": "com.supercell.clashroyale",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Players can join player-created alliances (Clans in Clash Royale) that can be open, invite-only, or closed and include text chat with clan members.",
+     "sourceUrl": "https://supercell.com/en/parents/",
+     "sourceTitle": "Parent's Guide × Supercell",
+     "publisher": "Supercell Oy",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "In all our games, players can talk to other players by joining an alliance (which is named as Task Force, Clan, Club, Team, Group, Lobby, or Neighbourhood, depending on the game). Alliances are player-created social groups for players to come together to cooperate, and compete together, inside the games."
+    },
+    {
+     "id": "clashroyale-5",
+     "packageName": "com.supercell.clashroyale",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Young players can only join Family Friendly Teams, which apply a stricter automated filter to block personal information disclosure or external links.",
+     "sourceUrl": "https://supercell.com/en/parents/",
+     "sourceTitle": "Parent's Guide × Supercell",
+     "publisher": "Supercell Oy",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "To better care for our younger players’ safety, we take special care to ensure we filter content that could reveal personal information or redirect young players to different locations online. Young Players can only join these Family Friendly Teams."
+    },
+    {
+     "id": "clashroyale-6",
+     "packageName": "com.supercell.clashroyale",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Supercell enables a word filter by default across all chat, player names, team names, and descriptions, with a stricter filter for young players and family-friendly teams.",
+     "sourceUrl": "https://supercell.com/en/parents/",
+     "sourceTitle": "Parent's Guide × Supercell",
+     "publisher": "Supercell Oy",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "The filter ensures a positive and safe experience by reviewing all text and name submissions in our games, including chat, player names, team names, and descriptions. Enabled by default, it guarantees that everyone has an enjoyable experience while playing Supercell games."
+    },
+    {
+     "id": "clashroyale-7",
+     "packageName": "com.supercell.clashroyale",
+     "claimType": "CONTENT_POLICY",
+     "claim": "Supercell prohibits hate speech, sexually explicit banter, threats, bullying, and excessive swearing in chat and team names, enforcing rules with automated systems and trained moderators.",
+     "sourceUrl": "https://supercell.com/en/safe-and-fair-play/",
+     "sourceTitle": "Safe and Fair Policy × Supercell",
+     "publisher": "Supercell Oy",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "While much of our systems are automated, we also employ trained moderators who focus on leaderboards, tournament participants and community sourced reports."
+    },
+    {
+     "id": "clashroyale-8",
+     "packageName": "com.supercell.clashroyale",
+     "claimType": "MONETIZATION",
+     "claim": "Clash Royale is free to download and play with optional real-money in-app purchases ranging from $0.99 to $99.99 (plus taxes in US app stores) to speed up progress, buy cosmetics, or acquire resources.",
+     "sourceUrl": "https://supercell.com/en/parents/",
+     "sourceTitle": "Parent's Guide × Supercell",
+     "publisher": "Supercell Oy",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "All Supercell games are free to download and play, offering optional \"in-app purchases\". In-app purchases are never required to play the game but can be used to enhance certain gameplay elements. In-app purchases vary in price, ranging from $0.99 to $99.99 (without taxes) in U.S. app stores, for example."
+    },
+    {
+     "id": "clashroyale-9",
+     "packageName": "com.supercell.clashroyale",
+     "claimType": "MONETIZATION",
+     "claim": "In-app purchases in Supercell games are generally non-refundable.",
+     "sourceUrl": "https://supercell.com/en/parents/",
+     "sourceTitle": "Parent's Guide × Supercell",
+     "publisher": "Supercell Oy",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "As with most downloadable software products, items bought in our games (in-app purchases) are non-refundable. In rare cases, exceptions can be applied."
+    },
+    {
+     "id": "clashroyale-10",
+     "packageName": "com.supercell.clashroyale",
+     "claimType": "ENGAGEMENT_DESIGN",
+     "claim": "Supercell games run special events and limited-time challenges that offer unique rewards, as well as an ID Rewards mission program.",
+     "sourceUrl": "https://supercell.com/en/parents/",
+     "sourceTitle": "Parent's Guide × Supercell",
+     "publisher": "Supercell Oy",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "At times there are special events and limited-time challenges that offer unique rewards and experiences."
+    },
+    {
+     "id": "clashroyale-11",
+     "packageName": "com.supercell.clashroyale",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Parents can request a temporary self-exclusion break on their child's behalf, during which Supercell suspends the account and later restores progress when ready.",
+     "sourceUrl": "https://supercell.com/en/parents/",
+     "sourceTitle": "Parent's Guide × Supercell",
+     "publisher": "Supercell Oy",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "If parents want their child to take a break from a game, there is also a self-exclusion option available, which parents can request on their child’s behalf. When the child is ready to resume playing, we can assist with unsuspending the account and restoring their progress."
+    }
+   ],
+   "dimensions": [
+    {
+     "dimension": "PRIVACY",
+     "baseSeverity": 2.0,
+     "traits": [],
+     "evidenceIds": [
+      "clashroyale-1",
+      "clashroyale-2"
+     ],
+     "concern": "Limits data processing to internal operations for players under 16 and does not serve personalized ads or share young players' personal data for marketing.",
+     "remainingRisk": "Players who enter an age of 16+ are subject to standard analytics and personalized advertising unless they opt out.",
+     "parentAction": "Make sure your child enters their real age when first launching the game so Young Player privacy protections apply.",
+     "mitigations": [
+      {
+       "id": "clashroyale-m1",
+       "dimension": "PRIVACY",
+       "evidenceIds": [
+        "clashroyale-1",
+        "clashroyale-2"
+       ],
+       "effectiveness": 0.35,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "For players under 16, Supercell limits data processing to internal operations and does not serve personalized ads or offers.",
+       "ageBands": [
+        "UNDER_13",
+        "AGE_13_15"
+       ]
+      }
+     ]
+    },
+    {
+     "dimension": "SECURITY",
+     "baseSeverity": 2.0,
+     "traits": [],
+     "evidenceIds": [
+      "clashroyale-3"
+     ],
+     "concern": "Supercell ID authenticates logins with two-step email verification codes rather than reusable passwords, and offers Account Protection.",
+     "remainingRisk": "Only Supercell's Parent's Guide was verified for account security; no independent vulnerability advisories were collected.",
+     "parentAction": "Link the game to a parent-controlled Supercell ID email and enable Account Protection.",
+     "mitigations": [
+      {
+       "id": "clashroyale-m2",
+       "dimension": "SECURITY",
+       "evidenceIds": [
+        "clashroyale-3"
+       ],
+       "effectiveness": 0.15,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Parents can set up a Supercell ID with two-step email verification codes using a parent-controlled email address."
+      }
+     ]
+    },
+    {
+     "dimension": "STRANGER_CONTACT",
+     "baseSeverity": 2.5,
+     "traits": [],
+     "evidenceIds": [
+      "clashroyale-4",
+      "clashroyale-5"
+     ],
+     "concern": "Players can join player-created Clans with group text chat; Young Players are restricted to Family Friendly Teams with stricter personal-info and link filtering.",
+     "remainingRisk": "Clan chat is still multi-player group chat if a child joins an open Clan.",
+     "parentAction": "Ensure your child's age is set accurately so they are restricted to Family Friendly Clans, or agree on a private family/friends Clan.",
+     "mitigations": [
+      {
+       "id": "clashroyale-m3",
+       "dimension": "STRANGER_CONTACT",
+       "evidenceIds": [
+        "clashroyale-5"
+       ],
+       "effectiveness": 0.3,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Young Players can only join Family Friendly Teams that filter personal information and external links.",
+       "ageBands": [
+        "UNDER_13",
+        "AGE_13_15"
+       ]
+      }
+     ]
+    },
+    {
+     "dimension": "CONTENT",
+     "baseSeverity": 2.0,
+     "traits": [],
+     "evidenceIds": [
+      "clashroyale-6",
+      "clashroyale-7"
+     ],
+     "concern": "Fantasy strategy card battle game; user-submitted text in Clan chat, player names, and Clan descriptions is checked by an always-on word filter and human moderation.",
+     "remainingRisk": "Automated chat filters can miss novel phrasing in Clan chat.",
+     "parentAction": "Show your child how to tap a chat message and select Report if someone is disruptive.",
+     "mitigations": [
+      {
+       "id": "clashroyale-m4",
+       "dimension": "CONTENT",
+       "evidenceIds": [
+        "clashroyale-6"
+       ],
+       "effectiveness": 0.25,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "An automated word filter is enabled by default across all chat, player names, team names, and descriptions."
+      }
+     ]
+    },
+    {
+     "dimension": "SPENDING",
+     "baseSeverity": 3.5,
+     "traits": [],
+     "evidenceIds": [
+      "clashroyale-8",
+      "clashroyale-9"
+     ],
+     "concern": "Free-to-play game with non-refundable real-money in-app purchases ranging from $0.99 to $99.99 (plus taxes) to speed up progress, buy cosmetics, or acquire resources.",
+     "remainingRisk": "Progression speed-ups and high-tier bundles ($99.99) create commercial pressure during competitive play.",
+     "parentAction": "Require parental approval for all Google Play purchases and do not store unguarded payment methods on the device.",
+     "mitigations": []
+    },
+    {
+     "dimension": "ENGAGEMENT",
+     "baseSeverity": 3.0,
+     "traits": [],
+     "evidenceIds": [
+      "clashroyale-10",
+      "clashroyale-11"
+     ],
+     "concern": "Special events, limited-time challenges with unique rewards, and ID Rewards missions encourage frequent return play.",
+     "remainingRisk": "Built-in daily timers are not provided inside the app; Supercell offers support-assisted temporary account self-exclusion on parental request.",
+     "parentAction": "Use Android Family Link daily time limits, or contact Supercell Support if you want a temporary self-exclusion break.",
+     "mitigations": [
+      {
+       "id": "clashroyale-m5",
+       "dimension": "ENGAGEMENT",
+       "evidenceIds": [
+        "clashroyale-11"
+       ],
+       "effectiveness": 0.1,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Parents can request a temporary self-exclusion account suspension from Supercell Support while preserving game progress."
+      }
+     ]
+    }
+   ],
+   "reviewThemes": [],
+   "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
   }
  ]
 }
