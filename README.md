@@ -13,10 +13,10 @@ The safety score is an **explainable product heuristic**, not a probability of h
 | Request → report → decision → child status | Works. Tested on emulator and with Room instrumentation tests. |
 | Blocking + daily limits (accessibility service) | Works on the Android 15 emulator for one test app. **Not tested on a physical device.** Best effort only. |
 | Permission inspection and change alerts | Works on emulator against real installed apps. |
-| Gemini explanations | Code complete and unit-tested with a fake provider. **Never run against live Gemini** (no Firebase project). |
+| Gemini explanations | **Verified live on the emulator** through Firebase AI Logic with App Check (debug token) on the free Spark plan: real `gemini-3.5-flash` output passed validation and was used. Also checked against the Gemini API directly, including prompt-injection resistance. Not yet tried from the on-screen toggle/button, a release build (Play Integrity), or a physical device. |
 | Play link sharing | Works on emulator. |
 | Real, researched app reports | **Started.** Six real apps researched on 2026-11-14 from primary sources; only claims whose quote was machine-checked against the source page are included. TikTok, Roblox, Instagram, Discord and Duolingo have all six dimensions covered and get a score (each dimension rests on only 1-4 sources; confidence stays at MEDIUM or below). WhatsApp has 1 verifiable claim (Meta blocks automated fetching) and shows *Insufficient evidence*. Three clearly labeled **fictional** demo apps remain for the offline demo. |
-| Evidence freshness check | Age-based check always works. The AI "check with web search" button is code-complete but **never run against live Gemini**. |
+| Evidence freshness check | Age-based check always works. The AI "check with web search" button reaches Gemini but **Google Search grounding hit the free-tier quota**, so the app shows "The free AI quota was reached" and keeps the age-based check; it likely needs a billed plan to run. |
 
 ## Build and run
 
@@ -105,9 +105,16 @@ In the emulator, enable *Family App Check* under Settings → Accessibility to d
 
 Not used because they cost money: Vertex AI backend, billed Gemini tiers, and a Google Play developer account ($25 one-time, only needed to publish; sideloading an APK is free). The app protects the free tier: AI is off by default, runs only when a parent presses a button, is capped at 20 real calls per day (cache hits are free), stops retrying and pauses for 15 minutes when the backend reports quota exhaustion, and nothing calls AI in the background. Google Search grounding for the freshness check may need a billed plan; if it returns a quota error the app just says so and keeps the age-based check.
 
+## Firebase setup notes (learned the hard way)
+
+- Use a **dedicated API key** restricted to **both** *Firebase AI Logic API* and *Firebase App Check API* (an AI Studio Gemini key cannot be combined with them). Optionally restrict it to the Android app (package + SHA-1).
+- Register the app in App Check (Play Integrity) and add the debug build's debug token under *Manage debug tokens*. Debug tokens are secrets; delete them when done.
+- Gemini 3.x thinking models count reasoning tokens toward `maxOutputTokens`; the provider uses 6000 to avoid `MAX_TOKENS` stops.
+- On-device live test: `adb shell am instrument -w -e class com.hackathon.parentalcontrols.FirebaseGeminiLiveTest com.hackathon.parentalcontrols.test/androidx.test.runner.AndroidJUnitRunner` (skips if Firebase is not configured). Running `connectedDebugAndroidTest` uninstalls the app and erases its data.
+
 ## What is left to finish (needs a person)
 
-1. **Firebase (free Spark plan):** add Firebase to a Google Cloud project, register the Android app `com.hackathon.parentalcontrols`, enable AI Logic with the Gemini Developer API, register App Check (Play Integrity; debug token for debug builds), then set `firebase.projectId`, `firebase.appId`, `firebase.apiKey`, `gemini.model` in `~/.gradle/gradle.properties`. Test on the emulator and confirm the explanation works through `FirebaseGeminiProvider`.
+1. **Firebase:** done and verified on the emulator (see notes above). Remaining: confirm the in-app toggle and button, and test a release build with real Play Integrity.
 2. **Test on a real Android phone.** Accessibility event behaviour differs by manufacturer and Android version; blocking, time counting, the overlay and recovery must be checked on the target device before claiming they work there.
 3. **Test with TalkBack and large text** (designed for, never tested).
 4. **Review the real reports** for accuracy and tone before showing them to anyone: severity numbers are curator judgments, and each dimension rests on only a few sources.

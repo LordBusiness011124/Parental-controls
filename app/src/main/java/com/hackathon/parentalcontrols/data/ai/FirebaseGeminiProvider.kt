@@ -57,7 +57,7 @@ class FirebaseGeminiProvider(private val context: Context) : AiExplanationProvid
     private suspend fun call(firebase: FirebaseApp, prompt: String, system: String, grounded: Boolean): String {
         val model = Firebase.ai(firebase, backend = GenerativeBackend.googleAI()).generativeModel(
             modelName = BuildConfig.GEMINI_MODEL,
-            generationConfig = generationConfig { if (!grounded) responseMimeType = "application/json"; temperature = 0.2f; maxOutputTokens = 1500 },
+            generationConfig = generationConfig { if (!grounded) responseMimeType = "application/json"; temperature = 0.2f; maxOutputTokens = 6000 },
             systemInstruction = content { text(system) },
             tools = if (grounded) listOf(Tool.googleSearch()) else null,
         )
