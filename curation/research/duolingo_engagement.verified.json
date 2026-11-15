@@ -2,7 +2,7 @@
  "app": "Duolingo",
  "package": "com.duolingo",
  "uncoveredDimensions": [],
- "notes": "Official help center (support.duolingo.com redirects to JS-only duolingo.com/help) returned no text, so no notification-off or parental time-limit evidence was verified. Only the official Duolingo blog streak article was fetched. Quotes came via WebFetch's summarizing model and may not be byte-exact; machine-check them.",
+ "notes": "Official help center (support.duolingo.com redirects to JS-only duolingo.com/help) returned no text, so no notification-off or parental time-limit evidence was verified. Only the official Duolingo blog streak article was fetched.",
  "evidence": [
   {
    "dimension": "ENGAGEMENT",
@@ -16,7 +16,7 @@
    "publishedAt": "2022-01-31",
    "eventDate": null,
    "status": "NOT_APPLICABLE",
-   "checkedAt": "2026-11-14",
+   "checkedAt": "2026-11-15",
    "verification": "VERIFIED",
    "verifyNote": ""
   },
@@ -32,7 +32,7 @@
    "publishedAt": "2022-01-31",
    "eventDate": null,
    "status": "NOT_APPLICABLE",
-   "checkedAt": "2026-11-14",
+   "checkedAt": "2026-11-15",
    "verification": "VERIFIED",
    "verifyNote": ""
   },
@@ -48,7 +48,23 @@
    "publishedAt": "2022-01-31",
    "eventDate": null,
    "status": "NOT_APPLICABLE",
-   "checkedAt": "2026-11-14",
+   "checkedAt": "2026-11-15",
+   "verification": "VERIFIED",
+   "verifyNote": ""
+  },
+  {
+   "dimension": "ENGAGEMENT",
+   "claimType": "ENGAGEMENT_DESIGN",
+   "claim": "Duolingo states that as a streak grows it taps into loss aversion, reminding learners to complete a lesson so they do not lose their progress.",
+   "quote": "This is when we tap into “loss aversion,” an internal bias in your brain that makes you particularly averse to losing something, like a learning streak.",
+   "sourceUrl": "https://blog.duolingo.com/how-duolingo-streak-builds-habit/",
+   "sourceTitle": "The habit-building research behind your Duolingo streak",
+   "publisher": "Duolingo",
+   "sourceTier": "DEVELOPER_DOC",
+   "publishedAt": "2022-01-31",
+   "eventDate": null,
+   "status": "NOT_APPLICABLE",
+   "checkedAt": "2026-11-15",
    "verification": "VERIFIED",
    "verifyNote": ""
   }

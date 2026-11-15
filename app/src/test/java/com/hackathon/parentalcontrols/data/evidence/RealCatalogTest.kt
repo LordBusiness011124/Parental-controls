@@ -12,7 +12,7 @@ import java.time.LocalDate
 /** Provenance rules for the real catalog: nothing ships without a source, a quote, and consistent references. */
 class RealCatalogTest {
     private val catalog = CatalogParser.parse(File("src/main/assets/catalog/real_catalog.json").readText())
-    private val now = Instant.parse("2026-11-14T12:00:00Z")
+    private val now = Instant.parse("2026-11-15T12:00:00Z")
 
     @Test fun everyEvidenceItemHasHttpsSourceQuoteAndIsNotDemo() {
         catalog.apps.forEach { app ->
@@ -22,8 +22,8 @@ class RealCatalogTest {
                 assertTrue("${it.id} url", it.sourceUrl.startsWith("https://"))
                 assertTrue("${it.id} quote", !it.quote.isNullOrBlank())
                 assertTrue("${it.id} claim", it.claim.isNotBlank() && it.publisher.isNotBlank())
-                assertFalse("${it.id} must not be checked in the future", it.checkedAt.isAfter(LocalDate.parse("2026-11-14")))
-                it.publishedAt?.let { p -> assertFalse("${it.id} published in the future", p.isAfter(LocalDate.parse("2026-11-14"))) }
+                assertFalse("${it.id} must not be checked in the future", it.checkedAt.isAfter(LocalDate.parse("2026-11-15")))
+                it.publishedAt?.let { p -> assertFalse("${it.id} published in the future", p.isAfter(LocalDate.parse("2026-11-15"))) }
             }
         }
     }
