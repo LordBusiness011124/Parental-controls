@@ -15,7 +15,7 @@ The safety score is an **explainable product heuristic**, not a probability of h
 | Permission inspection and change alerts | Works on emulator against real installed apps. |
 | Gemini explanations | **Verified live on the emulator** through Firebase AI Logic with App Check (debug token) on the free Spark plan: real `gemini-3.5-flash` output passed validation and was used. Also checked against the Gemini API directly, including prompt-injection resistance. Not yet tried from the on-screen toggle/button, a release build (Play Integrity), or a physical device. |
 | Play link sharing | Works on emulator. |
-| Real, researched app reports | **Started.** Six real apps researched on 2026-11-14 from primary sources; only claims whose quote was machine-checked against the source page are included. TikTok, Roblox, Instagram, Discord and Duolingo have all six dimensions covered and get a score (each dimension rests on only 1-4 sources; confidence stays at MEDIUM or below). WhatsApp has 1 verifiable claim (Meta blocks automated fetching) and shows *Insufficient evidence*. Three clearly labeled **fictional** demo apps remain for the offline demo. |
+| Real, researched app reports | **26 real apps** researched from primary sources and independently re-verified (every quote re-fetched; `curation/check_claims.py` also audits numbers in claims). **18 are scored** (all six dimensions covered); 8 show *Insufficient evidence* (WhatsApp, Telegram, Candy Crush, Google Classroom, Among Us, Kahoot!, Subway Surfers, Zoom). 9 Duolingo quotes come from JavaScript-only pages and still need a human spot-check. Three clearly labeled **fictional** demo apps remain for the offline demo. Severity numbers are curator judgments; each dimension rests on a few sources. |
 | Research an app not in the catalog | **Works live on the emulator** (Discord: 11 claims read from discord.com pages, 0 fabricated; a fake package returns nothing). Free tier, 2 AI calls per research. Preliminary findings only: no score. |
 | Evidence freshness check | Age-based check always works. The AI "check with web search" button reaches Gemini but **Google Search grounding hit the free-tier quota**, so the app shows "The free AI quota was reached" and keeps the age-based check; it likely needs a billed plan to run. |
 
@@ -33,8 +33,8 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 Tests:
 
 ```bash
-./gradlew testDebugUnitTest            # 63 JVM tests: scoring, PIN, session, usage accounting, AI validation, URL parsing
-./gradlew connectedDebugAndroidTest    # 12 tests on a device/emulator: Room transactions, dedup, migrations 1→4, alerts
+./gradlew testDebugUnitTest            # 108 JVM tests: scoring, provisional ratings, PIN, session, usage accounting, AI/research validation, URL safety, catalog provenance
+./gradlew connectedDebugAndroidTest    # on-device tests: Room transactions, dedup, migrations, alerts (uninstalls the app afterwards, erasing its data)
 ./gradlew lintDebug
 ```
 
