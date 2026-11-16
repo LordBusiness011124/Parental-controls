@@ -597,5 +597,26 @@ def pokemon_go(ids):
 apps.append(build("pokemon_go", "com.nianticlabs.pokemongo", "pokemongo", "Pokémon GO", "Niantic, Inc.", "https://play.google.com/store/apps/details?id=com.nianticlabs.pokemongo", "Games", None,
                   [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], pokemon_go))
 
+# ---- Among Us: 5 of 6 dimensions covered from official Innersloth Privacy Policy, Terms of Use, and FAQ. ENGAGEMENT is left unassessed because Innersloth's official documentation contains no claims on engagement mechanics or screen-time controls. Unscored.
+def among_us(ids):
+    p = "amongus"
+    return [
+     dim("PRIVACY", 1.5, ids(1, 2), "Does not collect precise geolocation and does not sell or share personal information for targeted advertising; Child Users under the age of digital consent require verified parental consent via Kids Web Services.",
+         "Username, IP address, and gameplay info may be stored for moderation if a player in a lobby is reported.", "Ensure your child enters their real birth date so Kids Web Services parental permissions apply.",
+         [mit(p, 1, "PRIVACY", ids(1, 2), 0.35, ON, "Innersloth does not sell or share personal data for targeted advertising and routes Child User permissions through Kids Web Services.")]),
+     dim("SECURITY", 2.0, ids(3), "Uses encryption in transit (DTLS, TLS 1.2+, HTTPS) and salted SHA-256 hashing for stored personal data.",
+         "Only developer documentation was verified; no independent Android vulnerability advisories were collected.", "Use a unique password on linked game platform accounts.", []),
+     dim("STRANGER_CONTACT", 3.0, ids(4, 5, 6), "Online multiplayer social deduction lobbies where players discuss and vote in chat; Child Users are placed in Quick-Chat Mode (fixed phrases only) and given randomized usernames by default.",
+         "Teens aged 13+ (or Child Users granted Free Chat permission by a parent) can use open text chat in public lobbies.", "Keep Child Users in Quick-Chat Mode with a randomized username, or play in private code-locked lobbies with known friends.",
+         [mit(p, 2, "STRANGER_CONTACT", ids(4, 5), 0.35, ON, "Child Users default to Quick-Chat Mode (fixed phrases only) and randomized usernames unless a parent grants permission otherwise.", [U13]),
+          mit(p, 3, "STRANGER_CONTACT", ids(6), 0.1, ON, "Players can kick or report misbehaving players directly from the in-game chat Kick Menu.")]),
+     dim("CONTENT", 2.5, ids(7), "Cartoon social deduction game where Impostors sabotage and kill Crewmates; Terms of Use prohibit defamatory, abusive, hateful, or adult user content in lobbies.",
+         "Open Free Chat lobbies can still expose older players to unmoderated user text before a player is kicked or reported.", "Keep Quick-Chat Mode enabled if you want to avoid unmoderated lobby text.", []),
+     dim("SPENDING", 2.0, ids(8), "Offers optional in-game cosmetic purchases billed through Google Play and governed by Google Play refund policies.",
+         "Only the Terms of Use in-game purchases clause was verified.", "Require Google Play authentication for all purchases.", []),
+    ]
+apps.append(build("among_us", "com.innersloth.spacemafia", "amongus", "Among Us", "Innersloth LLC", "https://play.google.com/store/apps/details?id=com.innersloth.spacemafia", "Games", None,
+                  [0, 1, 2, 3, 4, 5, 6, 7, 8], among_us))
+
 json.dump({"revision": "real-2026-11-14", "apps": apps}, open(OUT, "w"), indent=1, ensure_ascii=False)
 print("wrote", os.path.relpath(OUT), [(a["identity"]["displayName"], len(a["evidence"]), len(a["dimensions"])) for a in apps])

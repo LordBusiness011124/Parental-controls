@@ -7499,6 +7499,257 @@
    ],
    "reviewThemes": [],
    "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
+  },
+  {
+   "identity": {
+    "packageName": "com.innersloth.spacemafia",
+    "developer": "Innersloth LLC",
+    "displayName": "Among Us",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.innersloth.spacemafia"
+   },
+   "category": "Games",
+   "minimumAge": null,
+   "isDemo": false,
+   "evidence": [
+    {
+     "id": "amongus-0",
+     "packageName": "com.innersloth.spacemafia",
+     "claimType": "MINIMUM_AGE",
+     "claim": "Among Us defines a Child User as someone under the age of digital consent (13 in the US, 13-16 in the EU) and requires verified parental consent via Kids Web Services for child accounts.",
+     "sourceUrl": "https://www.innersloth.com/privacy-policy/",
+     "sourceTitle": "Privacy Policy and Notice at Collection | Innersloth",
+     "publisher": "Innersloth LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "A \" child \" is a person under the age needed to consent to the processing of personal information in their country of residence (for example, 13 years old in the United States and between 13 and 16 years old in the European Union).",
+     "publishedAt": "2023-07-01"
+    },
+    {
+     "id": "amongus-1",
+     "packageName": "com.innersloth.spacemafia",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "Innersloth states it does not collect precise geolocation and does not sell, rent, or share personal information for cross-contextual behavioral or targeted advertising.",
+     "sourceUrl": "https://www.innersloth.com/privacy-policy/",
+     "sourceTitle": "Privacy Policy and Notice at Collection | Innersloth",
+     "publisher": "Innersloth LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "We do not sell, rent, or share your personal information for cross contextual behavioral or targeted advertising, automated decision-making, or profiling purposes.",
+     "publishedAt": "2023-07-01"
+    },
+    {
+     "id": "amongus-2",
+     "packageName": "com.innersloth.spacemafia",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "For Child Users, Innersloth uses Kids Web Services (certified by the kidSAFE Seal Program and ESRB Privacy Certified) to obtain verified parental consent and manage child permissions.",
+     "sourceUrl": "https://www.innersloth.com/privacy-policy/",
+     "sourceTitle": "Privacy Policy and Notice at Collection | Innersloth",
+     "publisher": "Innersloth LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "If you are a Child User, we will send your parent's email to Kids Web Services, so your parent can set your permissions regarding personal information for our Game.",
+     "publishedAt": "2023-07-01"
+    },
+    {
+     "id": "amongus-3",
+     "packageName": "com.innersloth.spacemafia",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Innersloth uses encryption in transit (DTLS, TLS 1.2+, HTTPS) and salted SHA-256 hashing for stored personal information.",
+     "sourceUrl": "https://www.innersloth.com/privacy-policy/",
+     "sourceTitle": "Privacy Policy and Notice at Collection | Innersloth",
+     "publisher": "Innersloth LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "have implemented contractual, technical, administrative, and physical security measures designed to protect your personal information from unauthorized access, disclosure, use, and modification, including industry-standard encryption for the transmitting of personal information (e.g., DTLS, TLS 1.2+, HTTPS) and industry-standard hashing techniques for the retention of personal information (e.g., SHA256+Salt).",
+     "publishedAt": "2023-07-01"
+    },
+    {
+     "id": "amongus-4",
+     "packageName": "com.innersloth.spacemafia",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Child Users are automatically placed in Quick-Chat Mode (using fixed phrases only) and given randomized usernames unless a parent or guardian grants permission otherwise.",
+     "sourceUrl": "https://www.innersloth.com/privacy-policy/",
+     "sourceTitle": "Privacy Policy and Notice at Collection | Innersloth",
+     "publisher": "Innersloth LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "their gameplay experience will automatically be set to \"Quick-Chat Mode,\" unless the parent or legal guardian of the child permits otherwise. Child Users in Quick-Chat Mode are restricted from communicating with or otherwise making their personal information publicly available to other users of our Game.",
+     "publishedAt": "2023-07-01"
+    },
+    {
+     "id": "amongus-5",
+     "packageName": "com.innersloth.spacemafia",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Child Users receive automatically generated randomized usernames unless a parent or legal guardian grants permission to create a custom username.",
+     "sourceUrl": "https://www.innersloth.com/privacy-policy/",
+     "sourceTitle": "Privacy Policy and Notice at Collection | Innersloth",
+     "publisher": "Innersloth LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "We will automatically generate randomized usernames for registered Child Users, unless the parent or legal guardian grants the Child User permission to create a custom username.",
+     "publishedAt": "2023-07-01"
+    },
+    {
+     "id": "amongus-6",
+     "packageName": "com.innersloth.spacemafia",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Players can report misbehaving players from the in-game chat kick menu, and reported lobby usernames, IP addresses, and gameplay info are stored for moderation.",
+     "sourceUrl": "https://www.innersloth.com/faq/",
+     "sourceTitle": "FAQ | Innersloth",
+     "publisher": "Innersloth LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "To report a player that is misbehaving or acting inappropriately, open up chat, click the Kick Menu , select the player you want to report, and click the Report button."
+    },
+    {
+     "id": "amongus-7",
+     "packageName": "com.innersloth.spacemafia",
+     "claimType": "CONTENT_POLICY",
+     "claim": "Among Us is a multiplayer social deduction game where Impostors sabotage and kill Crewmates; Terms of Use prohibit defamatory, abusive, hateful, threatening, or adult content.",
+     "sourceUrl": "https://www.innersloth.com/terms-of-use/",
+     "sourceTitle": "Terms of Use for the Games | Innersloth",
+     "publisher": "Innersloth LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "use the Games to submit or link to any content which is defamatory, abusive, hateful, threatening, spam or spam-like, likely to offend, contains adult or objectionable content, contains personal information of others",
+     "publishedAt": "2021-05-26"
+    },
+    {
+     "id": "amongus-8",
+     "packageName": "com.innersloth.spacemafia",
+     "claimType": "MONETIZATION",
+     "claim": "Among Us offers optional in-game purchases governed by the Google Play Store or other app store terms, with all refund requests handled by the respective app store.",
+     "sourceUrl": "https://www.innersloth.com/terms-of-use/",
+     "sourceTitle": "Terms of Use for the Games | Innersloth",
+     "publisher": "Innersloth LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "If you make any in-Game purchases, then you agree the terms and conditions and/or EULA of the app store (e.g., Google Play Store, iOS App Store, or Steam Store) on which you installed the Game govern, and you will direct all communications relating to such in-Game purchases to that app store, including any requests for refunds.",
+     "publishedAt": "2021-05-26"
+    }
+   ],
+   "dimensions": [
+    {
+     "dimension": "PRIVACY",
+     "baseSeverity": 1.5,
+     "traits": [],
+     "evidenceIds": [
+      "amongus-1",
+      "amongus-2"
+     ],
+     "concern": "Does not collect precise geolocation and does not sell or share personal information for targeted advertising; Child Users under the age of digital consent require verified parental consent via Kids Web Services.",
+     "remainingRisk": "Username, IP address, and gameplay info may be stored for moderation if a player in a lobby is reported.",
+     "parentAction": "Ensure your child enters their real birth date so Kids Web Services parental permissions apply.",
+     "mitigations": [
+      {
+       "id": "amongus-m1",
+       "dimension": "PRIVACY",
+       "evidenceIds": [
+        "amongus-1",
+        "amongus-2"
+       ],
+       "effectiveness": 0.35,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Innersloth does not sell or share personal data for targeted advertising and routes Child User permissions through Kids Web Services."
+      }
+     ]
+    },
+    {
+     "dimension": "SECURITY",
+     "baseSeverity": 2.0,
+     "traits": [],
+     "evidenceIds": [
+      "amongus-3"
+     ],
+     "concern": "Uses encryption in transit (DTLS, TLS 1.2+, HTTPS) and salted SHA-256 hashing for stored personal data.",
+     "remainingRisk": "Only developer documentation was verified; no independent Android vulnerability advisories were collected.",
+     "parentAction": "Use a unique password on linked game platform accounts.",
+     "mitigations": []
+    },
+    {
+     "dimension": "STRANGER_CONTACT",
+     "baseSeverity": 3.0,
+     "traits": [],
+     "evidenceIds": [
+      "amongus-4",
+      "amongus-5",
+      "amongus-6"
+     ],
+     "concern": "Online multiplayer social deduction lobbies where players discuss and vote in chat; Child Users are placed in Quick-Chat Mode (fixed phrases only) and given randomized usernames by default.",
+     "remainingRisk": "Teens aged 13+ (or Child Users granted Free Chat permission by a parent) can use open text chat in public lobbies.",
+     "parentAction": "Keep Child Users in Quick-Chat Mode with a randomized username, or play in private code-locked lobbies with known friends.",
+     "mitigations": [
+      {
+       "id": "amongus-m2",
+       "dimension": "STRANGER_CONTACT",
+       "evidenceIds": [
+        "amongus-4",
+        "amongus-5"
+       ],
+       "effectiveness": 0.35,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Child Users default to Quick-Chat Mode (fixed phrases only) and randomized usernames unless a parent grants permission otherwise.",
+       "ageBands": [
+        "UNDER_13"
+       ]
+      },
+      {
+       "id": "amongus-m3",
+       "dimension": "STRANGER_CONTACT",
+       "evidenceIds": [
+        "amongus-6"
+       ],
+       "effectiveness": 0.1,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Players can kick or report misbehaving players directly from the in-game chat Kick Menu."
+      }
+     ]
+    },
+    {
+     "dimension": "CONTENT",
+     "baseSeverity": 2.5,
+     "traits": [],
+     "evidenceIds": [
+      "amongus-7"
+     ],
+     "concern": "Cartoon social deduction game where Impostors sabotage and kill Crewmates; Terms of Use prohibit defamatory, abusive, hateful, or adult user content in lobbies.",
+     "remainingRisk": "Open Free Chat lobbies can still expose older players to unmoderated user text before a player is kicked or reported.",
+     "parentAction": "Keep Quick-Chat Mode enabled if you want to avoid unmoderated lobby text.",
+     "mitigations": []
+    },
+    {
+     "dimension": "SPENDING",
+     "baseSeverity": 2.0,
+     "traits": [],
+     "evidenceIds": [
+      "amongus-8"
+     ],
+     "concern": "Offers optional in-game cosmetic purchases billed through Google Play and governed by Google Play refund policies.",
+     "remainingRisk": "Only the Terms of Use in-game purchases clause was verified.",
+     "parentAction": "Require Google Play authentication for all purchases.",
+     "mitigations": []
+    }
+   ],
+   "reviewThemes": [],
+   "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
   }
  ]
 }
