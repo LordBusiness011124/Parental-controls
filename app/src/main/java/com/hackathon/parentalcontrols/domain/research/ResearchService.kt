@@ -65,13 +65,16 @@ class ResearchService(
             val fetched = coroutineScope {
                 urls.map { u -> async(Dispatchers.IO) { u to sem.withPermit { fetcher.fetch(u) } } }.map { it.await() }
             }
+            val reachable = fetched.mapNotNull { (_, r) -> (r as? FetchResult.Page)?.finalUrl }.distinct().take(6)
             val pages = mutableListOf<FetchResult.Page>()
             for ((u, r) in fetched) when (r) {
                 is FetchResult.Page -> if (r.text.length >= MIN_PAGE_CHARS && pages.none { it.finalUrl == r.finalUrl }) pages += r else skipped += "$u: too little readable text"
                 is FetchResult.Failed -> skipped += "$u: ${r.reason}"
             }
-            if (pages.isEmpty()) return ResearchOutcome(AutoResearch(packageName, cand.appName, cand.developer, emptyList(), skipped, clock(), provider.modelVersion),
-                "None of the suggested pages could be read, so nothing could be verified.")
+            if (pages.isEmpty()) return ResearchOutcome(
+                AutoResearch(packageName, cand.appName, cand.developer, emptyList(), skipped, clock(), provider.modelVersion, suggestedUrls = reachable),
+                if (reachable.isNotEmpty()) "These pages load their text with JavaScript or are too short for this app to read, so nothing could be verified. You can open them yourself below."
+                else "None of the suggested pages could be read, so nothing could be verified.")
             val chosen = pages.take(MAX_PAGES)
 
             // ---- Stage 2: extraction from fetched text
@@ -110,8 +113,13 @@ class ResearchService(
             if (evidence.size >= MIN_EVIDENCE_FOR_RATING) {
                 assessor.propose(packageName, evidence).fold({ dims = it }, { ratingNote = it.message })
             } else if (evidence.isNotEmpty()) ratingNote = "Too little verified evidence to propose a rating."
-            val research = AutoResearch(packageName, cand.appName.take(60), cand.developer.take(60), evidence, skipped, clock(), provider.modelVersion, dims, ratingNote)
-            return ResearchOutcome(research, if (evidence.isEmpty()) "Pages were read, but no claim could be verified word-for-word." else null)
+            val research = AutoResearch(packageName, cand.appName.take(60), cand.developer.take(60), evidence, skipped, clock(), provider.modelVersion, dims, ratingNote,
+                chosen.map { "${it.finalUrl.take(120)} (${it.text.length} characters read)" }, reachable)
+            return ResearchOutcome(research, when {
+                evidence.isNotEmpty() -> null
+                ex.items.isEmpty() -> "The AI found nothing relevant to a child-safety report in the pages it read."
+                else -> "Pages were read, but no claim could be verified word-for-word."
+            })
         } catch (e: TimeoutCancellationException) {
             return ResearchOutcome(null, "The AI service timed out.")
         } catch (e: CancellationException) {
@@ -166,8 +174,8 @@ class ResearchService(
         const val MAX_URLS = 8
         const val MAX_PAGES = 5
         const val MAX_ITEMS = 14
-        const val MAX_CHARS_PER_PAGE = 14_000
-        const val MIN_PAGE_CHARS = 400
+        const val MAX_CHARS_PER_PAGE = 16_000
+        const val MIN_PAGE_CHARS = 2500
 
         private val REGULATOR_HOSTS = listOf("ftc.gov", "europa.eu", "dataprotection.ie", "ico.org.uk", "cnil.fr", "nist.gov", "cisa.gov", "justice.gov", "edpb.europa.eu", "autoriteitpersoonsgegevens.nl")
 
@@ -214,7 +222,7 @@ object ResearchPrompts {
         append("Android package id: $packageName\n")
         sources.forEach { (id, p) ->
             append("\n<<<SOURCE $id url=${p.finalUrl}>>>\n")
-            append(p.text.take(ResearchService.MAX_CHARS_PER_PAGE))
+            append(PageText.relevantExcerpt(p.text, ResearchService.MAX_CHARS_PER_PAGE))
             append("\n<<<END $id>>>\n")
         }
     }

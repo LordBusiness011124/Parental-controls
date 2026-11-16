@@ -51,7 +51,7 @@ fun PreliminaryResearchCard(packageName: String, container: AppContainer, onOpen
             } else {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Switch(checked = enabled, onCheckedChange = { v -> scope.launch { container.aiSettings.setEnabled(v) } })
-                    Text("Use AI. Sends only the app's package ID, and later text from public pages, to Google. Uses 2 of today's free AI calls.", Modifier.padding(start = 12.dp), style = MaterialTheme.typography.bodySmall)
+                    Text("Use AI. Sends only the app's package ID, and later text from public pages, to Google. Uses 3 of today's free AI calls (30 per day).", Modifier.padding(start = 12.dp), style = MaterialTheme.typography.bodySmall)
                 }
                 if (enabled) OutlinedButton(enabled = !busy, onClick = {
                     busy = true; message = null
@@ -85,6 +85,11 @@ fun PreliminaryResearchCard(packageName: String, container: AppContainer, onOpen
                     e.quote?.let { Text("Source text: “$it”", style = MaterialTheme.typography.bodySmall) }
                     TextButton(onClick = { uri.openUri(e.sourceUrl) }) { Text("${e.publisher} (source type not reviewed)") }
                 }
+                if (r.suggestedUrls.isNotEmpty() && r.evidence.isEmpty()) {
+                    Text("Pages the AI suggested, to read yourself:", style = MaterialTheme.typography.bodySmall)
+                    r.suggestedUrls.filter { it.startsWith("https://") }.take(5).forEach { u -> TextButton(onClick = { uri.openUri(u) }) { Text(u.removePrefix("https://").take(60)) } }
+                }
+                if (r.pagesRead.isNotEmpty()) Text("Pages read: ${r.pagesRead.joinToString("; ")}", style = MaterialTheme.typography.bodySmall)
                 if (r.skipped.isNotEmpty()) Text("Not used: ${r.skipped.size} suggestion(s) could not be read or verified.", style = MaterialTheme.typography.bodySmall)
                 Text("These are leads for you to read, not an assessment. Pages can be wrong or outdated, and a missing finding is not evidence of safety.", style = MaterialTheme.typography.bodySmall)
             }

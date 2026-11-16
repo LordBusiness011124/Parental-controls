@@ -30,6 +30,10 @@ data class AutoResearch(
     /** Provisional severity inputs proposed by the AI and validated by [ProvisionalValidator]; empty if none. */
     val dimensions: List<com.hackathon.parentalcontrols.domain.evidence.DimensionInput> = emptyList(),
     val ratingNote: String? = null,
+    /** Pages the app actually fetched and showed the AI (url and size), so a parent can see what a result is based on. */
+    val pagesRead: List<String> = emptyList(),
+    /** Official-looking pages the AI proposed that the app could reach, for a person to read directly (e.g. JavaScript-only pages). */
+    val suggestedUrls: List<String> = emptyList(),
 )
 
 data class ResearchOutcome(val research: AutoResearch?, val message: String?)

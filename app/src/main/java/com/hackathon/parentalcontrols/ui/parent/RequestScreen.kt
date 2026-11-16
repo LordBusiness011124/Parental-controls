@@ -57,6 +57,7 @@ fun RequestScreen(
 
     if (request == null) { Text("Loading…", Modifier.padding(24.dp)); return }
     val app = catalog?.find(request.packageName)
+    val researched by container.autoResearchRepository.observe(request.packageName).collectAsState(null)
     val assessment = remember(app, profile.ageBand) { app?.let { container.scoreEngine.baseline(it, profile.ageBand, Instant.now()) } }
     val history = all.filter { it.packageName == request.packageName && it.id != request.id }
     val limit = minutes.toIntOrNull()
@@ -67,7 +68,7 @@ fun RequestScreen(
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         TextButton(onClick = onDone) { Text("‹ Back") }
-        Text(app?.identity?.displayName ?: request.packageName, style = MaterialTheme.typography.headlineSmall)
+        Text(app?.identity?.displayName ?: researched?.appNameGuess?.takeIf { it.isNotBlank() }?.let { "$it (not reviewed)" } ?: request.packageName, style = MaterialTheme.typography.headlineSmall)
         Text("Requested by ${profile.nickname} (${profile.ageBand.label})")
         Text(if (request.reason.isBlank()) "No reason given." else "Reason: “${request.reason}”")
 
@@ -75,6 +76,7 @@ fun RequestScreen(
             Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("Safety report", style = MaterialTheme.typography.titleMedium)
                 when {
+                    app == null && researched?.dimensions?.isNotEmpty() == true -> Text("No person has reviewed this app. A provisional, AI-assisted rating is available below. Treat it as a lead, not a verdict, and look the app up yourself before deciding.")
                     app == null -> Text("This app has not been reviewed. There is no score. Look it up yourself before deciding; a missing report does not mean the app is safe.")
                     assessment?.score != null -> Text("Score ${assessment.score}/100 — ${assessment.label}. Confidence ${assessment.confidence.level.label}.")
                     else -> Text("Insufficient evidence — no score.")

@@ -19,11 +19,15 @@ interface AutoResearchDao {
     @Query("SELECT * FROM auto_research WHERE packageName = :pkg")
     fun observe(pkg: String): Flow<AutoResearchEntity?>
 
+    @Query("SELECT * FROM auto_research")
+    fun observeAll(): Flow<List<AutoResearchEntity>>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun upsert(e: AutoResearchEntity)
 }
 
 class AutoResearchRepository(private val dao: AutoResearchDao) {
     private val json = Json { ignoreUnknownKeys = true }
     fun observe(pkg: String): Flow<AutoResearch?> = dao.observe(pkg).map { e -> e?.let { runCatching { json.decodeFromString(AutoResearch.serializer(), it.json) }.getOrNull() } }
+    fun observeAll(): Flow<List<AutoResearch>> = dao.observeAll().map { l -> l.mapNotNull { e -> runCatching { json.decodeFromString(AutoResearch.serializer(), e.json) }.getOrNull() } }
     suspend fun save(r: AutoResearch) = dao.upsert(AutoResearchEntity(r.packageName, json.encodeToString(AutoResearch.serializer(), r), r.researchedAtMillis))
 }

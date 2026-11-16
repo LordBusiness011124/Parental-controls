@@ -62,6 +62,8 @@ fun ChildHomeScreen(
     val uri = LocalUriHandler.current
     val requests = container.requestRepository
     val myRequests by requests.observeRequests(profile.id).collectAsState(emptyList())
+    val researched by container.autoResearchRepository.observeAll().collectAsState(emptyList())
+    fun nameOf(pkg: String) = catalog?.find(pkg)?.identity?.displayName ?: researched.firstOrNull { it.packageName == pkg }?.appNameGuess?.takeIf { it.isNotBlank() } ?: pkg
     val policies by requests.observePolicies(profile.id).collectAsState(emptyList())
     val usage by container.usageDao.observeDay(container.todayKey()).collectAsState(emptyList())
 
@@ -124,16 +126,16 @@ fun ChildHomeScreen(
             limited.forEach { p ->
                 val used = usage.firstOrNull { it.packageName == p.packageName }?.durationMillis ?: 0L
                 val left = (EnforcementRules.remainingMillis(p, used) ?: 0L) / 60_000
-                Text("${catalog?.find(p.packageName)?.identity?.displayName ?: p.packageName}: ${if (left == 0L && used >= p.dailyLimitMinutes!! * 60_000L) "no time left today" else "$left min left"} of ${p.dailyLimitMinutes}")
+                Text("${nameOf(p.packageName)}: ${if (left == 0L && used >= p.dailyLimitMinutes!! * 60_000L) "no time left today" else "$left min left"} of ${p.dailyLimitMinutes}")
             }
         }
         policies.filter { it.decision == com.hackathon.parentalcontrols.domain.policies.PolicyDecision.DENIED }.forEach {
-            Text("${catalog?.find(it.packageName)?.identity?.displayName ?: it.packageName}: not allowed")
+            Text("${nameOf(it.packageName)}: not allowed")
         }
         Text("My requests", style = MaterialTheme.typography.titleMedium)
         if (myRequests.isEmpty()) Text("You have not asked for any apps yet.")
         myRequests.forEach { r ->
-            val name = catalog?.find(r.packageName)?.identity?.displayName ?: r.packageName
+            val name = nameOf(r.packageName)
             Card(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(14.dp)) {
                     Text(name, style = MaterialTheme.typography.titleSmall)

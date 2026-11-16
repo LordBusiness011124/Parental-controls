@@ -104,7 +104,7 @@ class ProvisionalPipelineTest {
     private val q1 = "We never sell the personal information of our members to advertisers or data brokers."
     private val q2 = "Teens can only be messaged by people they follow and are already connected with on the app."
     private val q3 = "Sensitive content is hidden from teen accounts by default and cannot be switched off easily."
-    private val page = "Safety. " + "x ".repeat(250) + "$q1 $q2 $q3 " + "y ".repeat(100)
+    private val page = "Safety. " + "x ".repeat(1500) + "$q1 $q2 $q3 " + "y ".repeat(100)
     private fun item(src: String, dim: String, claim: String, quote: String) = """{"sourceId":"$src","dimension":"$dim","claimType":"SAFETY_FEATURE","claim":"$claim","quote":"$quote"}"""
     private val discover = """{"appName":"Chatty","developer":"Dev","urls":[{"url":"https://dev.example/safety","why":"w"}]}"""
     private val extract = """{"items":[${item("S1", "PRIVACY", "No selling.", q1)},${item("S1", "STRANGER_CONTACT", "Messages limited.", q2)},${item("S1", "CONTENT", "Hidden by default.", q3)}]}"""

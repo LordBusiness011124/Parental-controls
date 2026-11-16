@@ -75,6 +75,7 @@ fun ChildAppPage(profile: ChildProfile, pkg: String, catalog: Catalog?, containe
         if (hasRating) Button(onClick = onOpenReport, modifier = Modifier.fillMaxWidth()) { Text("See safety rating and details") }
         else if (curated == null) {
             if (saved != null) Text(saved!!.ratingNote ?: "We read some pages but did not find enough for a rating.", style = MaterialTheme.typography.bodySmall)
+            saved?.suggestedUrls?.filter { it.startsWith("https://") }?.takeIf { saved?.evidence.isNullOrEmpty() }?.take(3)?.forEach { u -> TextButton(onClick = { uri.openUri(u) }) { Text("Read: ${u.removePrefix("https://").take(50)}") } }
             if (container.aiProvider.isConfigured && aiOn) {
                 OutlinedButton(enabled = !researching, modifier = Modifier.fillMaxWidth(), onClick = {
                     researching = true; message = null

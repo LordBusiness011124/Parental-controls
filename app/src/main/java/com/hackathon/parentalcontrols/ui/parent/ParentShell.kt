@@ -89,7 +89,10 @@ private fun ParentDashboard(
     val alerts = alertsState.orEmpty()
     var checkMsg by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
-    fun nameOf(pkg: String) = catalog?.find(pkg)?.identity?.displayName ?: "$pkg (not reviewed)"
+    val researched by container.autoResearchRepository.observeAll().collectAsState(emptyList())
+    fun nameOf(pkg: String) = catalog?.find(pkg)?.identity?.displayName
+        ?: researched.firstOrNull { it.packageName == pkg }?.appNameGuess?.takeIf { it.isNotBlank() }?.let { "$it (not reviewed)" }
+        ?: "$pkg (not reviewed)"
 
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
@@ -104,7 +107,9 @@ private fun ParentDashboard(
         Text("Alerts (${alerts.count { it.acknowledgedAt == null }} new)", style = MaterialTheme.typography.titleMedium)
         Text("Local alerts show on this shared device. Periodic checks are delayed by Android and are not instant breach notices. Nothing here changes a decision automatically.", style = MaterialTheme.typography.bodySmall)
         if (alertsState == null) Text("Loading…") else if (alerts.isEmpty()) Text("No alerts.")
-        alerts.forEach { a ->
+        var showAllAlerts by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+        if (alerts.count { it.acknowledgedAt == null } > 1) OutlinedButton(onClick = { scope.launch { alerts.filter { it.acknowledgedAt == null }.forEach { container.alertRepository.acknowledge(it.id) } } }) { Text("Acknowledge all (${alerts.count { it.acknowledgedAt == null }})") }
+        (if (showAllAlerts) alerts else alerts.take(3)).forEach { a ->
             Card(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text("${a.type.label} · ${a.statusLabel}${if (a.isDemo) " · DEMO" else ""}", style = MaterialTheme.typography.titleSmall)
@@ -117,6 +122,7 @@ private fun ParentDashboard(
                 }
             }
         }
+        if (alerts.size > 3) OutlinedButton(onClick = { showAllAlerts = !showAllAlerts }) { Text(if (showAllAlerts) "Show fewer alerts" else "Show all ${alerts.size} alerts") }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = { scope.launch { checkMsg = "Found ${container.checkForAlerts()} new item(s)." } }) { Text("Check now") }
             OutlinedButton(onClick = { scope.launch { checkMsg = if (container.simulateDemoAdvisory()) "Demo advisory added." else "Demo advisory already added." } }) { Text("Simulate advisory (DEMO)") }
