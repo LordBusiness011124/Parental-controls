@@ -27,6 +27,9 @@ data class AutoResearch(
     val skipped: List<String>,
     val researchedAtMillis: Long,
     val modelVersion: String,
+    /** Provisional severity inputs proposed by the AI and validated by [ProvisionalValidator]; empty if none. */
+    val dimensions: List<com.hackathon.parentalcontrols.domain.evidence.DimensionInput> = emptyList(),
+    val ratingNote: String? = null,
 )
 
 data class ResearchOutcome(val research: AutoResearch?, val message: String?)
@@ -35,3 +38,12 @@ data class ResearchOutcome(val research: AutoResearch?, val message: String?)
 data class ResolvePackagePayload(val packageName: String = "", val appName: String = "")
 
 data class ResolvePackageOutcome(val packageName: String?, val appName: String?, val message: String?)
+
+/** Turns saved research into a catalog-shaped app so the normal report and ScoreEngine can render it. */
+fun AutoResearch.toCatalogApp(): com.hackathon.parentalcontrols.domain.evidence.CatalogApp =
+    com.hackathon.parentalcontrols.domain.evidence.CatalogApp(
+        identity = com.hackathon.parentalcontrols.domain.evidence.AppIdentity(packageName, developerGuess.ifBlank { "unknown developer" },
+            appNameGuess.ifBlank { packageName }, "https://play.google.com/store/apps/details?id=$packageName"),
+        category = "Not yet reviewed", minimumAge = null, isDemo = false, evidence = evidence, dimensions = dimensions, provisional = true,
+        assessmentNote = "PROVISIONAL, NOT REVIEWED. This app is not in the reviewed list. The AI guessed its identity from the package ID, read public pages, and kept only quotes found word-for-word; it then proposed severity inputs. A person has not checked any of it.",
+    )

@@ -131,6 +131,8 @@ data class CatalogApp(
     val reviewThemes: List<ReviewTheme> = emptyList(),
     /** Provenance of severity numbers, shown on the report. */
     val assessmentNote: String? = null,
+    /** True when an AI chose the severity inputs from verified quotes. The score is labeled provisional and confidence is capped. */
+    val provisional: Boolean = false,
 )
 
 @Serializable

@@ -85,7 +85,7 @@ fun RequestScreen(
             }
         }
 
-        if (app == null) PreliminaryResearchCard(request.packageName, container)
+        if (app == null) PreliminaryResearchCard(request.packageName, container, onOpenReport = { onOpenReport(request.packageName) })
 
         if (request.status != RequestStatus.PENDING) {
             Text("Decided: ${request.status.label}${request.decisionNote?.let { " — $it" } ?: ""}")

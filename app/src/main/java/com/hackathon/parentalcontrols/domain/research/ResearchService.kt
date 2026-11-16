@@ -47,6 +47,7 @@ class ResearchService(
     private val stepTimeoutMillis: Long = 60_000,
 ) {
     private val json = Json { ignoreUnknownKeys = false; isLenient = false }
+    private val assessor = ProvisionalAssessor(provider, guard, stepTimeoutMillis)
 
     suspend fun research(packageName: String): ResearchOutcome {
         if (!provider.isConfigured) return ResearchOutcome(null, "AI is not configured in this build.")
@@ -104,7 +105,12 @@ class ResearchService(
                     )
                 }
             }
-            val research = AutoResearch(packageName, cand.appName.take(60), cand.developer.take(60), evidence, skipped, clock(), provider.modelVersion)
+            var dims: List<com.hackathon.parentalcontrols.domain.evidence.DimensionInput> = emptyList()
+            var ratingNote: String? = null
+            if (evidence.size >= MIN_EVIDENCE_FOR_RATING) {
+                assessor.propose(packageName, evidence).fold({ dims = it }, { ratingNote = it.message })
+            } else if (evidence.isNotEmpty()) ratingNote = "Too little verified evidence to propose a rating."
+            val research = AutoResearch(packageName, cand.appName.take(60), cand.developer.take(60), evidence, skipped, clock(), provider.modelVersion, dims, ratingNote)
             return ResearchOutcome(research, if (evidence.isEmpty()) "Pages were read, but no claim could be verified word-for-word." else null)
         } catch (e: TimeoutCancellationException) {
             return ResearchOutcome(null, "The AI service timed out.")
@@ -156,6 +162,7 @@ class ResearchService(
     } catch (e: Exception) { null }
 
     companion object {
+        const val MIN_EVIDENCE_FOR_RATING = 3
         const val MAX_URLS = 8
         const val MAX_PAGES = 5
         const val MAX_ITEMS = 14

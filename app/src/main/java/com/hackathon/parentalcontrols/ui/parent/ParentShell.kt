@@ -38,6 +38,7 @@ import com.hackathon.parentalcontrols.domain.evidence.Catalog
 import com.hackathon.parentalcontrols.domain.policies.PolicyDecision
 import com.hackathon.parentalcontrols.domain.profile.ChildProfile
 import com.hackathon.parentalcontrols.domain.requests.PackageInput
+import com.hackathon.parentalcontrols.domain.research.toCatalogApp
 import com.hackathon.parentalcontrols.ui.reports.ReportScreen
 import kotlinx.coroutines.launch
 
@@ -55,13 +56,15 @@ fun ParentShell(profile: ChildProfile, container: AppContainer, onSwitchToChild:
                 }, onOpenInstalled = { nav.navigate("parent/installed") }, onSwitchToChild = onSwitchToChild)
         }
         composable("parent/report/{pkg}", arguments = listOf(navArgument("pkg") { type = NavType.StringType })) { e ->
-            val app = catalog?.find(e.arguments?.getString("pkg").orEmpty())
+            val pkg = e.arguments?.getString("pkg").orEmpty()
+            val saved by container.autoResearchRepository.observe(pkg).collectAsState(null)
+            val app = catalog?.find(pkg) ?: saved?.takeIf { it.dimensions.isNotEmpty() }?.toCatalogApp()
             if (app == null) Text("Loading…", Modifier.padding(24.dp))
             else ReportScreen(app, profile.ageBand, container, onBack = { nav.popBackStack() })
         }
         composable("parent/lookup/{pkg}", arguments = listOf(navArgument("pkg") { type = NavType.StringType })) { e ->
             val pkg = e.arguments?.getString("pkg").orEmpty()
-            UnreviewedLookupScreen(pkg, profile, container, onBack = { nav.popBackStack() })
+            UnreviewedLookupScreen(pkg, profile, container, onOpenReport = { nav.navigate("parent/report/$pkg") }, onBack = { nav.popBackStack() })
         }
         composable("parent/installed") { InstalledAppsScreen(profile, container, onBack = { nav.popBackStack() }) }
         composable("parent/request/{id}", arguments = listOf(navArgument("id") { type = NavType.LongType })) { e ->
@@ -203,7 +206,7 @@ private fun ParentDashboard(
 }
 
 @Composable
-private fun UnreviewedLookupScreen(pkg: String, profile: ChildProfile, container: AppContainer, onBack: () -> Unit) {
+private fun UnreviewedLookupScreen(pkg: String, profile: ChildProfile, container: AppContainer, onOpenReport: () -> Unit, onBack: () -> Unit) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
@@ -217,6 +220,6 @@ private fun UnreviewedLookupScreen(pkg: String, profile: ChildProfile, container
                 Text("This app is not in the reviewed list, so there is no score. A missing report does not mean the app is safe.")
             }
         }
-        PreliminaryResearchCard(pkg, container)
+        PreliminaryResearchCard(pkg, container, onOpenReport)
     }
 }

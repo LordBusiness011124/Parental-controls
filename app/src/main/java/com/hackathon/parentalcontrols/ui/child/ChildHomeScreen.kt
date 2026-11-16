@@ -55,6 +55,9 @@ fun ChildHomeScreen(
     var query by remember { mutableStateOf("") }
     var pasted by remember { mutableStateOf("") }
     var pasteError by remember { mutableStateOf<String?>(null) }
+    var resolving by remember { mutableStateOf(false) }
+    val resolveScope = rememberCoroutineScope()
+    val aiEnabled by container.aiSettings.enabled.collectAsState(false)
     val context = LocalContext.current
     val uri = LocalUriHandler.current
     val requests = container.requestRepository
@@ -89,6 +92,16 @@ fun ChildHomeScreen(
                 TextButton(onClick = {
                     uri.openUri("https://play.google.com/store/search?q=${Uri.encode(query.trim())}&c=apps")
                 }) { Text("Search Play Store for “${query.trim()}”") }
+                if (container.aiProvider.isConfigured && aiEnabled) {
+                    TextButton(enabled = !resolving, onClick = {
+                        resolving = true; pasteError = null
+                        resolveScope.launch {
+                            val out = container.researchService.resolvePackage(query)
+                            resolving = false
+                            if (out.packageName != null) onOpenApp(out.packageName) else pasteError = out.message
+                        }
+                    }) { Text(if (resolving) "Finding the app…" else "Find “${query.trim()}” with AI") }
+                }
             }
         }
 

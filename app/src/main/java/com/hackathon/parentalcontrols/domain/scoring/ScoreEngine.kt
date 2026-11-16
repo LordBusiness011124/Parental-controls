@@ -60,12 +60,17 @@ class ScoreEngine(private val rubric: Rubric = Rubric.V1) {
             dimensionResults = results,
             score = score,
             label = score?.let(::label),
-            confidence = confidence(results, usedIds.mapNotNull(evidenceById::get), today),
+            confidence = confidence(results, usedIds.mapNotNull(evidenceById::get), today).let { c ->
+                if (!app.provisional) c else c.copy(level = ConfidenceLevel.LOW,
+                    reasons = c.reasons + "Provisional rating: an AI chose the severity inputs from the cited quotes; no person has reviewed them.")
+            },
             evidenceIds = usedIds,
             rubricVersion = rubric.version,
             evidenceHash = hash(app.evidence),
             generatedAt = now,
-            flags = flags(app, age, evidenceById.values, today),
+            flags = (if (app.provisional) listOf(Flag(FlagType.PROVISIONAL_RATING,
+                "Provisional rating. An AI chose the severity inputs from verified quotes; the score engine only did the arithmetic. It has not been reviewed by a person.")) else emptyList()) +
+                flags(app, age, evidenceById.values, today),
         )
     }
 
