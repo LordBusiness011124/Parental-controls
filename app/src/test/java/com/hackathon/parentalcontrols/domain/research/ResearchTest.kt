@@ -140,4 +140,19 @@ class ResearchServiceTest {
         val out = svc(p, fetcher(emptyMap()), AiGuard(budget = { false })).research(pkg)
         assertNull(out.research); assertEquals(0, p.calls); assertTrue(out.message!!.contains("limit"))
     }
+
+    @Test fun resolvePackageValidatesReturnedPackageId() = runTest {
+        val ok = svc(P(listOf({ """{"packageName":"tv.twitch.android.app","appName":"Twitch"}""" })), fetcher(emptyMap())).resolvePackage("Twitch")
+        assertEquals("tv.twitch.android.app", ok.packageName)
+        assertEquals("Twitch", ok.appName)
+        assertNull(ok.message)
+
+        val bad = svc(P(listOf({ """{"packageName":"not a package!","appName":"X"}""" })), fetcher(emptyMap())).resolvePackage("UnknownApp")
+        assertNull(bad.packageName)
+        assertNotNull(bad.message)
+
+        val short = svc(P(listOf()), fetcher(emptyMap())).resolvePackage("a")
+        assertNull(short.packageName)
+        assertNotNull(short.message)
+    }
 }

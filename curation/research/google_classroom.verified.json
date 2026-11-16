@@ -171,7 +171,7 @@
   {
    "dimension": "SPENDING",
    "claimType": "MONETIZATION",
-   "claim": "Google Classroom is provided to schools through Google Workspace for Education Fundamentals, contains no ads, and disables YouTube purchase features (memberships, merch, Super Chat) for under-18 K-12 accounts.",
+   "claim": "To use Classroom with students at a school, the school must sign up for a Google Workspace for Education Fundamentals account, and schools then decide which Google services their teachers and students can use.",
    "quote": "To use Classroom with students at a school, the school must sign up for a Google Workspace for Education Fundamentals account. Then, schools can decide which Google services their teachers and students can use.",
    "sourceUrl": "https://support.google.com/edu/classroom/answer/6025224?hl=en",
    "sourceTitle": "Classroom FAQ - Classroom Help",

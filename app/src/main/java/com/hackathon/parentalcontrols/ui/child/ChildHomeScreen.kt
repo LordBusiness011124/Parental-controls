@@ -28,6 +28,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
@@ -54,7 +55,11 @@ fun ChildHomeScreen(
     var query by remember { mutableStateOf("") }
     var pasted by remember { mutableStateOf("") }
     var pasteError by remember { mutableStateOf<String?>(null) }
+    var resolving by remember { mutableStateOf(false) }
+    val resolveScope = rememberCoroutineScope()
+    val aiEnabled by container.aiSettings.enabled.collectAsState(false)
     val context = LocalContext.current
+    val uri = LocalUriHandler.current
     val requests = container.requestRepository
     val myRequests by requests.observeRequests(profile.id).collectAsState(emptyList())
     val policies by requests.observePolicies(profile.id).collectAsState(emptyList())
@@ -81,7 +86,24 @@ fun ChildHomeScreen(
                 }
             }
         }
-        if (catalog != null && catalog.search(query).isEmpty()) Text("No match in the list. You can paste a Play Store link below.")
+        if (catalog != null && catalog.search(query).isEmpty()) {
+            Text("No match in the list. You can search Google Play and share the app here, or paste a Play Store link below.")
+            if (query.trim().length >= 2) {
+                TextButton(onClick = {
+                    uri.openUri("https://play.google.com/store/search?q=${Uri.encode(query.trim())}&c=apps")
+                }) { Text("Search Play Store for “${query.trim()}”") }
+                if (container.aiProvider.isConfigured && aiEnabled) {
+                    TextButton(enabled = !resolving, onClick = {
+                        resolving = true; pasteError = null
+                        resolveScope.launch {
+                            val out = container.researchService.resolvePackage(query)
+                            resolving = false
+                            if (out.packageName != null) onOpenApp(out.packageName) else pasteError = out.message
+                        }
+                    }) { Text(if (resolving) "Finding the app…" else "Find “${query.trim()}” with AI") }
+                }
+            }
+        }
 
         Text("App not in the list?", style = MaterialTheme.typography.titleMedium)
         OutlinedTextField(

@@ -29,6 +29,9 @@ def ev_obj(pkg, prefix, i, e):
     o = {"id": f"{prefix}-{i}", "packageName": pkg, "claimType": e["claimType"], "claim": e["claim"], "sourceUrl": e["sourceUrl"],
          "sourceTitle": e["sourceTitle"], "publisher": e["publisher"], "sourceTier": e["sourceTier"], "checkedAt": e["checkedAt"],
          "status": e["status"], "isDemo": False, "quote": e["quote"]}
+    # Incident-type claims always carry an incident status; a research file must not leave them NOT_APPLICABLE.
+    if e["claimType"] in ("BREACH", "VULNERABILITY", "REGULATORY_ACTION", "ALLEGATION") and o["status"] == "NOT_APPLICABLE":
+        o["status"] = "UNKNOWN"
     if pub: o["publishedAt"] = pub
     ev = e.get("eventDate")
     if ev and len(ev) == 7: ev = ev + "-01"

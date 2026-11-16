@@ -5,6 +5,10 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
+import androidx.compose.runtime.getValue
+import com.hackathon.parentalcontrols.domain.research.toCatalogApp
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -35,7 +39,14 @@ fun ChildShell(
         }
         composable("child/app/{pkg}", arguments = listOf(navArgument("pkg") { type = NavType.StringType })) { e ->
             val pkg = e.arguments?.getString("pkg").orEmpty()
-            ChildAppPage(profile, pkg, catalog, container.requestRepository, onBack = { nav.popBackStack() })
+            ChildAppPage(profile, pkg, catalog, container, onOpenReport = { nav.navigate("child/report/$pkg") }, onBack = { nav.popBackStack() })
+        }
+        composable("child/report/{pkg}", arguments = listOf(navArgument("pkg") { type = NavType.StringType })) { e ->
+            val pkg = e.arguments?.getString("pkg").orEmpty()
+            val saved by container.autoResearchRepository.observe(pkg).collectAsState(null)
+            val app = catalog?.find(pkg) ?: saved?.takeIf { it.dimensions.isNotEmpty() }?.toCatalogApp()
+            if (app == null) androidx.compose.material3.Text("Loading…", androidx.compose.ui.Modifier.padding(24.dp))
+            else com.hackathon.parentalcontrols.ui.reports.ReportScreen(app, profile.ageBand, container, childView = true, onBack = { nav.popBackStack() })
         }
     }
 }

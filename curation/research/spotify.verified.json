@@ -151,7 +151,7 @@
   {
    "dimension": "CONTENT",
    "claimType": "CONTENT_POLICY",
-   "claim": "Spotify's catalog includes explicit songs, podcasts, and audiobooks, tagged based on information received from rights-holders, as well as music videos tagged as 18+.",
+   "claim": "Spotify tags explicit content with an EXPLICIT or E tag, based on information it receives from rights-holders.",
    "quote": "Spotify includes explicit content because we offer it how the artist intends it to be heard. Look out for EXPLICIT or E tags on any releases. Note: We tag explicit content depending on information we receive from rights-holders.",
    "sourceUrl": "https://support.spotify.com/us/article/explicit-content/",
    "sourceTitle": "Explicit content settings - Spotify",

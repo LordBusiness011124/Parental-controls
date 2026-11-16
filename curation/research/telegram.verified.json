@@ -135,7 +135,7 @@
   {
    "dimension": "STRANGER_CONTACT",
    "claimType": "PRIVACY_PRACTICE",
-   "claim": "Telegram supports group chats of up to 200,000 members, public channels, and optional Live Location or 'Make Myself Visible' in People Nearby.",
+   "claim": "Telegram says that if a user shares Live Location in a chat or turns on 'Make Myself Visible' in People Nearby, it will use their data to display their location to those users it is shared with, even when the app is closed, for as long as the optional features stay activated.",
    "quote": "If you share your Live Location in any chat or turn on ’Make Myself Visible’ in People Nearby , Telegram will use your data to display your location to those users with whom you are sharing it, even when the app is closed – for as long as you keep these optional features activated.",
    "sourceUrl": "https://telegram.org/privacy",
    "sourceTitle": "Telegram Privacy Policy",

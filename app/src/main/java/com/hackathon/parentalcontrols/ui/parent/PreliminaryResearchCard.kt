@@ -32,7 +32,7 @@ import java.util.Date
 
 /** Findings for an app that is not in the curated catalog. No score, no recommendation, clearly unreviewed. */
 @Composable
-fun PreliminaryResearchCard(packageName: String, container: AppContainer) {
+fun PreliminaryResearchCard(packageName: String, container: AppContainer, onOpenReport: (() -> Unit)? = null) {
     val scope = rememberCoroutineScope()
     val uri = LocalUriHandler.current
     val saved by container.autoResearchRepository.observe(packageName).collectAsState(null)
@@ -67,6 +67,8 @@ fun PreliminaryResearchCard(packageName: String, container: AppContainer) {
 
             saved?.let { r ->
                 Text("Researched ${DateFormat.getDateTimeInstance().format(Date(r.researchedAtMillis))} with ${r.modelVersion}. App identity (${r.appNameGuess.ifBlank { "unknown name" }}, ${r.developerGuess.ifBlank { "unknown developer" }}) was guessed by the AI from the package ID and is NOT verified; confirm it is the app you mean.", style = MaterialTheme.typography.bodySmall)
+                if (r.dimensions.isNotEmpty() && onOpenReport != null) OutlinedButton(onClick = onOpenReport) { Text("Open provisional rating and details") }
+                r.ratingNote?.let { if (r.dimensions.isEmpty()) Text(it, style = MaterialTheme.typography.bodySmall) }
                 if (r.evidence.isEmpty()) Text("No claim could be verified. That does not mean the app is safe.")
                 Dimension.entries.forEach { d ->
                     val items = r.evidence.filter { it.dimension == d }
