@@ -2,9 +2,11 @@
  "app": "WhatsApp",
  "package": "com.whatsapp",
  "uncoveredDimensions": [
+  "STRANGER_CONTACT",
+  "SPENDING",
   "ENGAGEMENT"
  ],
- "notes": "Fetch tool returns summarized text, so quotes were reported by the fetcher and may need machine check (curly vs straight apostrophes). Advisory pages list month/year only; eventDate/publishedAt given as YYYY-MM. Terms/privacy show Effective Jan 4, 2021 only. Advisory remediation: page uses 'prior to' version wording; fetcher said no explicit remediation text, so status UNKNOWN for 2025 CVEs (30401 response is inferred from version). DPC fine status ('Pending Appeal') came from a search snippet, not a fetched page. Content moderation coverage is thin (terms enforcement only). EEA terms (possible age 16 differences) not fetched; ToS page said EEA users are under separate terms.",
+ "notes": "WhatsApp help center (faq.whatsapp.com) returns empty/JS-only shells to automated fetchers, so STRANGER_CONTACT, SPENDING and ENGAGEMENT claims could not be verified and are omitted. www.whatsapp.com/legal/terms-of-service, www.whatsapp.com/legal/privacy-policy, www.whatsapp.com/security/advisories/2025/ and the Irish DPC press release verified cleanly. Advisory pages list month/year only; eventDate/publishedAt given as YYYY-MM. Terms/privacy show Effective Jan 4, 2021 only. EEA terms (possible age 16 differences) not fetched; ToS page said EEA users are under separate terms.",
  "evidence": [
   {
    "dimension": "MINIMUM_AGE",
@@ -20,9 +22,9 @@
    "affectedVersions": null,
    "response": null,
    "status": "NOT_APPLICABLE",
-   "checkedAt": "2026-11-14",
-   "verification": "UNREACHABLE",
-   "verifyNote": "RuntimeError: HTTP 400"
+   "checkedAt": "2026-11-15",
+   "verification": "VERIFIED",
+   "verifyNote": ""
   },
   {
    "dimension": "MINIMUM_AGE",
@@ -38,9 +40,9 @@
    "affectedVersions": null,
    "response": null,
    "status": "NOT_APPLICABLE",
-   "checkedAt": "2026-11-14",
-   "verification": "UNREACHABLE",
-   "verifyNote": "RuntimeError: HTTP 400"
+   "checkedAt": "2026-11-15",
+   "verification": "VERIFIED",
+   "verifyNote": ""
   },
   {
    "dimension": "PRIVACY",
@@ -56,9 +58,9 @@
    "affectedVersions": null,
    "response": null,
    "status": "NOT_APPLICABLE",
-   "checkedAt": "2026-11-14",
-   "verification": "UNREACHABLE",
-   "verifyNote": "RuntimeError: HTTP 400"
+   "checkedAt": "2026-11-15",
+   "verification": "VERIFIED",
+   "verifyNote": ""
   },
   {
    "dimension": "PRIVACY",
@@ -74,9 +76,9 @@
    "affectedVersions": null,
    "response": null,
    "status": "NOT_APPLICABLE",
-   "checkedAt": "2026-11-14",
-   "verification": "UNREACHABLE",
-   "verifyNote": "RuntimeError: HTTP 400"
+   "checkedAt": "2026-11-15",
+   "verification": "VERIFIED",
+   "verifyNote": ""
   },
   {
    "dimension": "PRIVACY",
@@ -92,9 +94,9 @@
    "affectedVersions": null,
    "response": null,
    "status": "NOT_APPLICABLE",
-   "checkedAt": "2026-11-14",
-   "verification": "UNREACHABLE",
-   "verifyNote": "RuntimeError: HTTP 400"
+   "checkedAt": "2026-11-15",
+   "verification": "VERIFIED",
+   "verifyNote": ""
   },
   {
    "dimension": "SECURITY",
@@ -110,9 +112,9 @@
    "affectedVersions": "WhatsApp for iOS prior to v2.25.21.73; WhatsApp Business for iOS v2.25.21.78; WhatsApp for Mac v2.25.21.78",
    "response": "Advisory lists fixed-version thresholds (explicit remediation statement not independently verified)",
    "status": "UNKNOWN",
-   "checkedAt": "2026-11-14",
-   "verification": "UNREACHABLE",
-   "verifyNote": "RuntimeError: HTTP 400"
+   "checkedAt": "2026-11-15",
+   "verification": "VERIFIED",
+   "verifyNote": ""
   },
   {
    "dimension": "SECURITY",
@@ -128,9 +130,9 @@
    "affectedVersions": "WhatsApp for iOS prior to v2.25.23.73; WhatsApp Business for iOS v2.25.23.82; WhatsApp for Mac v2.25.23.83",
    "response": "Advisory lists fixed-version thresholds (explicit remediation statement not independently verified)",
    "status": "UNKNOWN",
-   "checkedAt": "2026-11-14",
-   "verification": "UNREACHABLE",
-   "verifyNote": "RuntimeError: HTTP 400"
+   "checkedAt": "2026-11-15",
+   "verification": "VERIFIED",
+   "verifyNote": ""
   },
   {
    "dimension": "SECURITY",
@@ -146,15 +148,15 @@
    "affectedVersions": "WhatsApp for Windows prior to version 2.2450.6",
    "response": "Update to version 2.2450.6 or later",
    "status": "UNKNOWN",
-   "checkedAt": "2026-11-14",
-   "verification": "UNREACHABLE",
-   "verifyNote": "RuntimeError: HTTP 400"
+   "checkedAt": "2026-11-15",
+   "verification": "VERIFIED",
+   "verifyNote": ""
   },
   {
-   "dimension": "SECURITY",
+   "dimension": "PRIVACY",
    "claimType": "REGULATORY_ACTION",
-   "claim": "The Irish Data Protection Commission imposed a EUR 225 million fine on WhatsApp following a binding EDPB decision.",
-   "quote": "following this reassessment the DPC has imposed a fine of \u20ac225 million on WhatsApp",
+   "claim": "The Irish Data Protection Commission imposed a EUR 225 million fine on WhatsApp following a binding EDPB decision concerning GDPR transparency obligations.",
+   "quote": "following this reassessment the DPC has imposed a fine of €225 million on WhatsApp",
    "sourceUrl": "https://www.dataprotection.ie/en/news-media/press-releases/data-protection-commission-announces-decision-whatsapp-inquiry",
    "sourceTitle": "Data Protection Commission announces decision in WhatsApp inquiry",
    "publisher": "Irish Data Protection Commission",
@@ -164,117 +166,9 @@
    "affectedVersions": null,
    "response": null,
    "status": "UNKNOWN",
-   "checkedAt": "2026-11-14",
+   "checkedAt": "2026-11-15",
    "verification": "VERIFIED",
    "verifyNote": ""
-  },
-  {
-   "dimension": "STRANGER_CONTACT",
-   "claimType": "SAFETY_FEATURE",
-   "claim": "Under the 'Everyone' group privacy option, people outside the address book can add the user to groups without approval.",
-   "quote": "Everyone, including people outside of your phone's address book contacts, can add you to groups without your approval.",
-   "sourceUrl": "https://faq.whatsapp.com/3427481087292150/?locale=en_US",
-   "sourceTitle": "How to change group privacy settings",
-   "publisher": "WhatsApp Help Center",
-   "sourceTier": "DEVELOPER_DOC",
-   "publishedAt": "undated",
-   "eventDate": null,
-   "affectedVersions": null,
-   "response": null,
-   "status": "NOT_APPLICABLE",
-   "checkedAt": "2026-11-14",
-   "verification": "UNREACHABLE",
-   "verifyNote": "RuntimeError: HTTP 400"
-  },
-  {
-   "dimension": "STRANGER_CONTACT",
-   "claimType": "SAFETY_FEATURE",
-   "claim": "Group privacy settings apply only to direct adds; a shared invite link can be joined by choice regardless of settings.",
-   "quote": "If someone does share a group invite link with you, you can choose to join regardless of your privacy settings.",
-   "sourceUrl": "https://faq.whatsapp.com/3427481087292150/?locale=en_US",
-   "sourceTitle": "How to change group privacy settings",
-   "publisher": "WhatsApp Help Center",
-   "sourceTier": "DEVELOPER_DOC",
-   "publishedAt": "undated",
-   "eventDate": null,
-   "affectedVersions": null,
-   "response": null,
-   "status": "NOT_APPLICABLE",
-   "checkedAt": "2026-11-14",
-   "verification": "UNREACHABLE",
-   "verifyNote": "RuntimeError: HTTP 400"
-  },
-  {
-   "dimension": "STRANGER_CONTACT",
-   "claimType": "SAFETY_FEATURE",
-   "claim": "Help Center says users can block contacts or report messages or contacts.",
-   "quote": "You can control who you interact with by blocking specific contacts or reporting messages or contacts on WhatsApp.",
-   "sourceUrl": "https://faq.whatsapp.com/1313491802751163",
-   "sourceTitle": "How to stay safe on WhatsApp",
-   "publisher": "WhatsApp Help Center",
-   "sourceTier": "DEVELOPER_DOC",
-   "publishedAt": "undated",
-   "eventDate": null,
-   "affectedVersions": null,
-   "response": null,
-   "status": "NOT_APPLICABLE",
-   "checkedAt": "2026-11-14",
-   "verification": "UNREACHABLE",
-   "verifyNote": "RuntimeError: HTTP 400"
-  },
-  {
-   "dimension": "STRANGER_CONTACT",
-   "claimType": "SAFETY_FEATURE",
-   "claim": "Parent-managed accounts default to saved contacts only for messages/calls and parent-only group adds.",
-   "quote": "By default, only saved contacts can message and call parent-managed accounts and only parents can add them to groups.",
-   "sourceUrl": "https://faq.whatsapp.com/899820539143195/?helpref=faq_content&cms_platform=web",
-   "sourceTitle": "About parent-managed accounts",
-   "publisher": "WhatsApp Help Center",
-   "sourceTier": "DEVELOPER_DOC",
-   "publishedAt": "undated",
-   "eventDate": null,
-   "affectedVersions": null,
-   "response": null,
-   "status": "NOT_APPLICABLE",
-   "checkedAt": "2026-11-14",
-   "verification": "UNREACHABLE",
-   "verifyNote": "RuntimeError: HTTP 400"
-  },
-  {
-   "dimension": "STRANGER_CONTACT",
-   "claimType": "SAFETY_FEATURE",
-   "claim": "Unknown-contact messages and group invites to parent-managed accounts go to a requests folder for parent approval.",
-   "quote": "Messages and group invites from unknown contacts are sent to a requests folder for parent approval.",
-   "sourceUrl": "https://faq.whatsapp.com/899820539143195/?helpref=faq_content&cms_platform=web",
-   "sourceTitle": "About parent-managed accounts",
-   "publisher": "WhatsApp Help Center",
-   "sourceTier": "DEVELOPER_DOC",
-   "publishedAt": "undated",
-   "eventDate": null,
-   "affectedVersions": null,
-   "response": null,
-   "status": "NOT_APPLICABLE",
-   "checkedAt": "2026-11-14",
-   "verification": "UNREACHABLE",
-   "verifyNote": "RuntimeError: HTTP 400"
-  },
-  {
-   "dimension": "SPENDING",
-   "claimType": "MONETIZATION",
-   "claim": "WhatsApp states ads appear in Status and Channels, separate from personal chats and calls.",
-   "quote": "Ads will appear in Status and Channels, separate from your personal chats and calls.",
-   "sourceUrl": "https://faq.whatsapp.com/337473702666585",
-   "sourceTitle": "About ads in WhatsApp Status and Channels",
-   "publisher": "WhatsApp Help Center",
-   "sourceTier": "DEVELOPER_DOC",
-   "publishedAt": "undated",
-   "eventDate": null,
-   "affectedVersions": null,
-   "response": null,
-   "status": "NOT_APPLICABLE",
-   "checkedAt": "2026-11-14",
-   "verification": "UNREACHABLE",
-   "verifyNote": "RuntimeError: HTTP 400"
   },
   {
    "dimension": "CONTENT",
@@ -290,9 +184,9 @@
    "affectedVersions": null,
    "response": null,
    "status": "NOT_APPLICABLE",
-   "checkedAt": "2026-11-14",
-   "verification": "UNREACHABLE",
-   "verifyNote": "RuntimeError: HTTP 400"
+   "checkedAt": "2026-11-15",
+   "verification": "VERIFIED",
+   "verifyNote": ""
   }
  ]
 }

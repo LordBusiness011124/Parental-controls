@@ -35,7 +35,11 @@ class HttpPageFetcher(private val resolver: UrlSafety.Resolver = UrlSafety.syste
                 if (code != 200) return@withContext FetchResult.Failed("HTTP $code")
                 val type = conn.contentType?.lowercase().orEmpty()
                 if (!(type.startsWith("text/html") || type.startsWith("text/plain") || type.startsWith("application/xhtml"))) return@withContext FetchResult.Failed("Unsupported content type")
-                val bytes = conn.inputStream.use { it.readNBytesCapped(MAX_BYTES) }
+                val bytes = conn.inputStream.use { it.readNBytesCapped(MAX_BYTES) }.let { raw ->
+                    if (raw.size >= 2 && raw[0] == 0x1f.toByte() && raw[1] == 0x8b.toByte()) {
+                        java.util.zip.GZIPInputStream(raw.inputStream()).use { it.readNBytesCapped(MAX_BYTES) }
+                    } else raw
+                }
                 val html = String(bytes, Charsets.UTF_8)
                 val text = if (type.startsWith("text/plain")) html else PageText.htmlToText(html)
                 return@withContext FetchResult.Page(current, if (type.startsWith("text/plain")) null else PageText.title(html), text)

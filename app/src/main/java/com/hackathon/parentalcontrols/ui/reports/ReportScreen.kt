@@ -39,7 +39,7 @@ import java.time.format.DateTimeFormatter
 private val timeFmt = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm z").withZone(ZoneId.systemDefault())
 
 @Composable
-fun ReportScreen(app: CatalogApp, age: AgeBand, container: com.hackathon.parentalcontrols.AppContainer, onBack: () -> Unit) {
+fun ReportScreen(app: CatalogApp, age: AgeBand, container: com.hackathon.parentalcontrols.AppContainer, childView: Boolean = false, onBack: () -> Unit) {
     val engine = container.scoreEngine
     val now = remember { Instant.now() }
     val baseline = remember(app, age) { engine.baseline(app, age, now) }
@@ -90,16 +90,20 @@ fun ReportScreen(app: CatalogApp, age: AgeBand, container: com.hackathon.parenta
             }
         }
 
-        ExplanationSection(app, baseline, container)
+        if (!childView) {
+            ExplanationSection(app, baseline, container)
 
-        FreshnessSection(app, container)
+            FreshnessSection(app, container)
+        }
 
         Section("Recommended actions")
         baseline.dimensionResults.mapNotNull { r -> app.dimensions.firstOrNull { it.dimension == r.dimension }?.parentAction }.forEach { Text("• $it") }
 
-        Section("What if the recommended settings were applied?")
-        Row2(showScenario) { showScenario = it }
-        if (showScenario) ScenarioCard(baseline, scenario)
+        if (!childView) {
+            Section("What if the recommended settings were applied?")
+            Row2(showScenario) { showScenario = it }
+            if (showScenario) ScenarioCard(baseline, scenario)
+        }
 
         Section("How this was calculated")
         Text("Rubric ${baseline.rubricVersion} · evidence snapshot ${baseline.evidenceHash.take(12)} · calculated ${timeFmt.format(baseline.generatedAt)}")

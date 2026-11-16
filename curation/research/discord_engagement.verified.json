@@ -2,7 +2,7 @@
  "app": "Discord",
  "package": "com.discord",
  "uncoveredDimensions": [],
- "notes": "support.discord.com returned HTTP 403 to automated fetch, so Family Center downtime/notification help pages were not verified and are omitted. Quotes come from WebFetch extraction output, not raw HTML; machine-check may fail if the extractor altered text.",
+ "notes": "support.discord.com returned HTTP 403 to automated fetch, so Family Center downtime/notification help pages were not verified and are omitted. Additional Family Center and Nitro claims verified from discord.com.",
  "evidence": [
   {
    "dimension": "ENGAGEMENT",
@@ -16,7 +16,7 @@
    "publishedAt": "2025-12-18",
    "eventDate": null,
    "status": "NOT_APPLICABLE",
-   "checkedAt": "2026-11-14",
+   "checkedAt": "2026-11-15",
    "verification": "VERIFIED",
    "verifyNote": ""
   },
@@ -32,7 +32,7 @@
    "publishedAt": "2025-12-18",
    "eventDate": null,
    "status": "NOT_APPLICABLE",
-   "checkedAt": "2026-11-14",
+   "checkedAt": "2026-11-15",
    "verification": "VERIFIED",
    "verifyNote": ""
   },
@@ -48,7 +48,39 @@
    "publishedAt": "2025-11-05",
    "eventDate": null,
    "status": "NOT_APPLICABLE",
-   "checkedAt": "2026-11-14",
+   "checkedAt": "2026-11-15",
+   "verification": "VERIFIED",
+   "verifyNote": ""
+  },
+  {
+   "dimension": "SPENDING",
+   "claimType": "SAFETY_FEATURE",
+   "claim": "Family Center shows guardians all purchases made by a linked teen in the last week, including Shop and Nitro subscriptions.",
+   "quote": "Total Purchases : All purchases made in the last week, including Shop and Nitro subscriptions",
+   "sourceUrl": "https://discord.com/safety/family-center-is-getting-an-update",
+   "sourceTitle": "Discord Family Center Update: New Safety Tools for Teens & Guardians",
+   "publisher": "Discord",
+   "sourceTier": "DEVELOPER_DOC",
+   "publishedAt": "2025-11-05",
+   "eventDate": null,
+   "status": "NOT_APPLICABLE",
+   "checkedAt": "2026-11-15",
+   "verification": "VERIFIED",
+   "verifyNote": ""
+  },
+  {
+   "dimension": "SPENDING",
+   "claimType": "MONETIZATION",
+   "claim": "Discord offers a paid Nitro membership that unlocks perks and features across Discord.",
+   "quote": "Nitro is a membership that unlocks features and perks across Discord and beyond, giving you more ways to have fun, express yourself, and get more from the games you play.",
+   "sourceUrl": "https://discord.com/nitro",
+   "sourceTitle": "Nitro Benefits and Features | Discord",
+   "publisher": "Discord Inc.",
+   "sourceTier": "DEVELOPER_DOC",
+   "publishedAt": "undated",
+   "eventDate": null,
+   "status": "NOT_APPLICABLE",
+   "checkedAt": "2026-11-15",
    "verification": "VERIFIED",
    "verifyNote": ""
   }

@@ -2,7 +2,7 @@
  "app": "Instagram",
  "package": "com.instagram.android",
  "uncoveredDimensions": [],
- "notes": "Incident items are from SecurityWeek relaying Meta's Maine AG filing; the Maine AG page and CA AG PDF could not be read as text, and helpnetsecurity refused plain fetch. Status UNKNOWN: page says tool disabled pending fix, no final resolution stated.",
+ "notes": "Incident items are from SecurityWeek relaying Meta's Maine AG filing; the Maine AG page and CA AG PDF could not be read as text, and helpnetsecurity refused plain fetch. Status UNKNOWN: page says tool disabled pending fix, no final resolution stated. Account security item is from about.instagram.com.",
  "evidence": [
   {
    "dimension": "SECURITY",
@@ -11,7 +11,7 @@
    "publisher": "SecurityWeek",
    "sourceTier": "NEWS_REPORT",
    "publishedAt": "2026-06-08",
-   "checkedAt": "2026-11-14",
+   "checkedAt": "2026-11-15",
    "claimType": "VULNERABILITY",
    "claim": "Meta's disclosure to the Maine Attorney General said a bug in a code path used by its High Touch Support account-recovery tool failed to verify the requester's email, so password reset links went to unassociated emails and accounts without 2FA could be taken over.",
    "quote": "the system incorrectly sent a password reset link to that unassociated email rather than rejecting the request. This allowed unauthorized third parties to receive a password reset link for accounts they did not own.",
@@ -28,10 +28,10 @@
    "publisher": "SecurityWeek",
    "sourceTier": "NEWS_REPORT",
    "publishedAt": "2026-06-08",
-   "checkedAt": "2026-11-14",
+   "checkedAt": "2026-11-15",
    "claimType": "BREACH",
    "claim": "Meta told the Maine Attorney General's Office that 20,225 individuals were potentially affected by the account takeovers, a number it said could be smaller.",
-   "quote": "telling the Maine Attorney General\u2019s Office that the total number of potentially affected individuals is 20,225.",
+   "quote": "telling the Maine Attorney General’s Office that the total number of potentially affected individuals is 20,225.",
    "eventDate": "2026-05-31",
    "response": "Meta said it intends to notify potentially impacted users, recommend they review account security settings and enable 2FA; the abused tool stays disabled until the vulnerability is fixed.",
    "status": "UNKNOWN",
@@ -41,15 +41,16 @@
   {
    "dimension": "SECURITY",
    "claimType": "SAFETY_FEATURE",
-   "claim": "Instagram recommends enabling two-factor authentication and offers a Security Check-Up for reviewing and increasing account security.",
-   "quote": "There are some easy things you can do to help keep your account safe, like making sure you have a strong password and enabling two-factor authentication.",
+   "claim": "Instagram offers a Security Check-Up for reviewing and increasing account security.",
+   "quote": "You can also review and increase security for your account at any time by completing Instagram’s Security Check-Up .",
    "sourceUrl": "https://about.instagram.com/blog/announcements/continuing-to-keep-instagram-safe-and-secure",
    "sourceTitle": "Continuing to keep Instagram safe and secure",
    "publisher": "Instagram (Meta)",
    "sourceTier": "OFFICIAL_ADVISORY",
    "publishedAt": "2022-12-15",
-   "checkedAt": "2026-11-14",
-   "verification": "QUOTE_NOT_FOUND",
+   "status": "NOT_APPLICABLE",
+   "checkedAt": "2026-11-15",
+   "verification": "VERIFIED",
    "verifyNote": ""
   }
  ]

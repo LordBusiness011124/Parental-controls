@@ -12,7 +12,7 @@ import java.time.LocalDate
 /** Provenance rules for the real catalog: nothing ships without a source, a quote, and consistent references. */
 class RealCatalogTest {
     private val catalog = CatalogParser.parse(File("src/main/assets/catalog/real_catalog.json").readText())
-    private val now = Instant.parse("2026-11-14T12:00:00Z")
+    private val now = Instant.parse("2026-11-15T12:00:00Z")
 
     @Test fun everyEvidenceItemHasHttpsSourceQuoteAndIsNotDemo() {
         catalog.apps.forEach { app ->
@@ -22,8 +22,8 @@ class RealCatalogTest {
                 assertTrue("${it.id} url", it.sourceUrl.startsWith("https://"))
                 assertTrue("${it.id} quote", !it.quote.isNullOrBlank())
                 assertTrue("${it.id} claim", it.claim.isNotBlank() && it.publisher.isNotBlank())
-                assertFalse("${it.id} must not be checked in the future", it.checkedAt.isAfter(LocalDate.parse("2026-11-14")))
-                it.publishedAt?.let { p -> assertFalse("${it.id} published in the future", p.isAfter(LocalDate.parse("2026-11-14"))) }
+                assertFalse("${it.id} must not be checked in the future", it.checkedAt.isAfter(LocalDate.parse("2026-11-15")))
+                it.publishedAt?.let { p -> assertFalse("${it.id} published in the future", p.isAfter(LocalDate.parse("2026-11-15"))) }
             }
         }
     }
@@ -43,12 +43,22 @@ class RealCatalogTest {
         catalog.apps.flatMap { it.evidence }.filter { it.status == EvidenceStatus.RESOLVED }.forEach { assertFalse("${it.id} needs a response", it.response.isNullOrBlank() && it.claim.isBlank()) }
     }
 
+    @Test fun incidentClaimsAlwaysCarryAnIncidentStatus() {
+        val incidents = setOf(com.hackathon.parentalcontrols.domain.evidence.ClaimType.BREACH, com.hackathon.parentalcontrols.domain.evidence.ClaimType.VULNERABILITY,
+            com.hackathon.parentalcontrols.domain.evidence.ClaimType.REGULATORY_ACTION, com.hackathon.parentalcontrols.domain.evidence.ClaimType.ALLEGATION)
+        catalog.apps.flatMap { it.evidence }.forEach {
+            if (it.claimType in incidents) assertNotEquals("${it.id} incident without status", EvidenceStatus.NOT_APPLICABLE, it.status)
+            else assertEquals("${it.id} non-incident must be NOT_APPLICABLE", EvidenceStatus.NOT_APPLICABLE, it.status)
+            if (it.status == EvidenceStatus.RESOLVED) assertFalse("${it.id} RESOLVED needs a stated response", it.response.isNullOrBlank())
+        }
+    }
+
     @Test fun onlyFullyEvidencedAppsAreScored() {
         val e = ScoreEngine()
         val scored = catalog.apps.filter { e.baseline(it, AgeBand.AGE_13_15, now).score != null }.map { it.identity.displayName }.toSet()
-        assertEquals(setOf("TikTok", "Roblox", "Instagram", "Discord", "Duolingo"), scored)
+        assertEquals(setOf("TikTok", "Roblox", "Instagram", "Discord", "Duolingo", "YouTube", "YouTube Kids", "Snapchat", "Spotify", "Netflix", "Clash Royale", "Minecraft", "Pinterest", "Signal", "Reddit", "X", "Pokémon GO", "BeReal"), scored)
         // Missing dimensions never produce a number.
-        listOf("WhatsApp").forEach { n ->
+        listOf("WhatsApp", "Telegram", "Candy Crush Saga", "Google Classroom", "Among Us", "Kahoot!", "Subway Surfers", "Zoom").forEach { n ->
             assertNull(n, e.baseline(catalog.apps.first { it.identity.displayName == n }, AgeBand.AGE_13_15, now).score)
         }
     }

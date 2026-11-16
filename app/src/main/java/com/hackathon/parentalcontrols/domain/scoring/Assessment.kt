@@ -25,7 +25,7 @@ enum class ConfidenceLevel(val label: String) { LOW("Low"), MEDIUM("Medium"), HI
 
 data class Confidence(val level: ConfidenceLevel, val value: Double, val reasons: List<String>)
 
-enum class FlagType { UNRESOLVED_INCIDENT, DISPUTED_EVIDENCE, STALE_EVIDENCE, BELOW_MINIMUM_AGE, PARTLY_BELOW_MINIMUM_AGE }
+enum class FlagType { UNRESOLVED_INCIDENT, DISPUTED_EVIDENCE, STALE_EVIDENCE, BELOW_MINIMUM_AGE, PARTLY_BELOW_MINIMUM_AGE, PROVISIONAL_RATING }
 
 /** Shown prominently regardless of total score. */
 data class Flag(val type: FlagType, val message: String, val evidenceId: String? = null)
