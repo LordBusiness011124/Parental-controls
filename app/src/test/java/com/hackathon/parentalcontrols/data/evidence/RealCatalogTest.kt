@@ -43,6 +43,16 @@ class RealCatalogTest {
         catalog.apps.flatMap { it.evidence }.filter { it.status == EvidenceStatus.RESOLVED }.forEach { assertFalse("${it.id} needs a response", it.response.isNullOrBlank() && it.claim.isBlank()) }
     }
 
+    @Test fun incidentClaimsAlwaysCarryAnIncidentStatus() {
+        val incidents = setOf(com.hackathon.parentalcontrols.domain.evidence.ClaimType.BREACH, com.hackathon.parentalcontrols.domain.evidence.ClaimType.VULNERABILITY,
+            com.hackathon.parentalcontrols.domain.evidence.ClaimType.REGULATORY_ACTION, com.hackathon.parentalcontrols.domain.evidence.ClaimType.ALLEGATION)
+        catalog.apps.flatMap { it.evidence }.forEach {
+            if (it.claimType in incidents) assertNotEquals("${it.id} incident without status", EvidenceStatus.NOT_APPLICABLE, it.status)
+            else assertEquals("${it.id} non-incident must be NOT_APPLICABLE", EvidenceStatus.NOT_APPLICABLE, it.status)
+            if (it.status == EvidenceStatus.RESOLVED) assertFalse("${it.id} RESOLVED needs a stated response", it.response.isNullOrBlank())
+        }
+    }
+
     @Test fun onlyFullyEvidencedAppsAreScored() {
         val e = ScoreEngine()
         val scored = catalog.apps.filter { e.baseline(it, AgeBand.AGE_13_15, now).score != null }.map { it.identity.displayName }.toSet()

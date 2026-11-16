@@ -133,7 +133,7 @@
   {
    "dimension": "CONTENT",
    "claimType": "SAFETY_FEATURE",
-   "claim": "Automated classifiers scan every image at upload, and flagged content and user reports go to 24/7 human moderators with a prioritized queue for young users.",
+   "claim": "Automated classifiers scan every image at upload, and flagged content and user reports go to trained human moderators who work around the clock with a prioritized queue for young users.",
    "quote": "Every image is checked while it is published. Automated classifiers scan all content at upload and flag anything likely to break our rules. People review the decisions. Flagged content and user reports go to trained human moderators who work around the clock. Reports involving young users are especially prioritised in a separate queue.",
    "sourceUrl": "https://bereal.com/child-safety",
    "sourceTitle": "Child Safety on BeReal",
