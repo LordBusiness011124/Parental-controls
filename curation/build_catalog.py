@@ -571,5 +571,31 @@ def x_app(ids):
 apps.append(build("x", "com.twitter.android", "x", "X", "X Corp.", "https://play.google.com/store/apps/details?id=com.twitter.android", "Social", 13,
                   [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], x_app))
 
+# ---- Pokémon GO: all six dimensions covered from official Scopely Explore (formerly Niantic) Parent Guide, Privacy Policy, and Player Guidelines. Welcomes all ages (under-13 requires Kids @ Scopely Explore or Pokémon Trainer Club child account).
+def pokemon_go(ids):
+    p = "pokemongo"
+    return [
+     dim("PRIVACY", 3.0, ids(1, 2), "Real-world AR gameplay requires device GPS location (and optional background location tracking); for under-13 child accounts, parental consent is required before collecting location, sponsored content is disabled by default, and user data is not sold.",
+         "Teens aged 13+ on standard accounts share GPS location during gameplay and may see sponsored locations unless opted out.", "Use a Kids @ Scopely Explore child account for under-13s and disable background location tracking if not needed.",
+         [mit(p, 1, "PRIVACY", ids(2), 0.3, ON, "For child accounts under 13, sponsored content is disabled by default and children's information is not shared with third-party sponsors.", [U13])],
+         traits=["LOCATION_SHARING"]),
+     dim("SECURITY", 2.0, ids(0, 3), "Kids @ Scopely Explore is ESRB Privacy Certified and kidSAFE Seal certified to verify parental consent and manage child account permissions.",
+         "Only developer documentation was verified; no independent Android client vulnerability advisories were collected.", "Register under-13 players through the Kids @ Scopely Explore Parent Portal and protect linked Google or Trainer Club accounts.",
+         [mit(p, 2, "SECURITY", ids(3), 0.2, ON, "Kids @ Scopely Explore verifies parental consent and restricts child login methods for players under 13.", [U13])]),
+     dim("STRANGER_CONTACT", 3.0, ids(4, 5), "Players can team up at real-world Pokémon Gyms and raids, where nicknames are visible, and older users can chat on Campfire; in-game chat and Campfire are disabled for under-13 child accounts.",
+         "Real-world PokéStops and Gyms are physical public locations where players can encounter other players in person.", "Choose a nickname that does not include your child's real name, supervise real-world raid meetups, and review friend permissions in the Parent Portal.",
+         [mit(p, 3, "STRANGER_CONTACT", ids(4), 0.35, ON, "In-game chat, online forums, and Campfire are unavailable for under-13 child accounts, and parents receive a digest email of new friendships.", [U13])]),
+     dim("CONTENT", 2.0, ids(6), "Rated ESRB Everyone (mild fantasy violence) and PEGI 7; Player Guidelines prohibit harassment, bullying, stalking, and sharing others' personal information.",
+         "User-submitted PokéStop photos and player nicknames appear on the map.", "Review the Scopely Explore Player Guidelines together.",
+         [mit(p, 4, "CONTENT", ids(6), 0.2, ON, "Player Guidelines prohibit harassment, stalking, and non-consensual sharing of personal details or photos.")]),
+     dim("SPENDING", 3.0, ids(7), "Free-to-play game offering optional real-money in-app purchases from $0.99 to $99.99 for virtual currency (PokéCoins), item bundles, and event tickets.",
+         "High-tier bundles ($99.99) and event tickets can add up quickly without device purchase approvals.", "Enable Google Play purchase approvals so every in-app transaction requires parental permission.", []),
+     dim("ENGAGEMENT", 2.5, ids(8, 9), "Encourages outdoor movement and exploration to visit PokéStops and Gyms; automatically disables gameplay when driving speeds are detected.",
+         "The app relies on Android or iOS device-level screen-time limits rather than an in-app daily timer.", "Set daily game time limits in Google Family Link and agree on safe physical boundaries and hours for outdoor play.",
+         [mit(p, 5, "ENGAGEMENT", ids(8), 0.15, ON, "The app detects movement at driving speeds and automatically disables gameplay.")]),
+    ]
+apps.append(build("pokemon_go", "com.nianticlabs.pokemongo", "pokemongo", "Pokémon GO", "Niantic, Inc.", "https://play.google.com/store/apps/details?id=com.nianticlabs.pokemongo", "Games", None,
+                  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], pokemon_go))
+
 json.dump({"revision": "real-2026-11-14", "apps": apps}, open(OUT, "w"), indent=1, ensure_ascii=False)
 print("wrote", os.path.relpath(OUT), [(a["identity"]["displayName"], len(a["evidence"]), len(a["dimensions"])) for a in apps])

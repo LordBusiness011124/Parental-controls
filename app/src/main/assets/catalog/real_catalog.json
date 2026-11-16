@@ -7199,6 +7199,306 @@
    ],
    "reviewThemes": [],
    "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
+  },
+  {
+   "identity": {
+    "packageName": "com.nianticlabs.pokemongo",
+    "developer": "Niantic, Inc.",
+    "displayName": "Pokémon GO",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.nianticlabs.pokemongo"
+   },
+   "category": "Games",
+   "minimumAge": null,
+   "isDemo": false,
+   "evidence": [
+    {
+     "id": "pokemongo-0",
+     "packageName": "com.nianticlabs.pokemongo",
+     "claimType": "MINIMUM_AGE",
+     "claim": "Pokémon GO welcomes all ages, but children under 13 in most regions must use a Kids @ Scopely Explore or Pokémon Trainer Club child account with verified parental consent.",
+     "sourceUrl": "https://nianticlabs.com/parents/niantic-kids",
+     "sourceTitle": "Kids @ Scopely Explore - Scopely Explore",
+     "publisher": "Scopely Explore (formerly Niantic)",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Children under 13* must use a Kids @ Scopely Explore account. If we identify children using an adult account, we will disable the account upon being made aware of it."
+    },
+    {
+     "id": "pokemongo-1",
+     "packageName": "com.nianticlabs.pokemongo",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "Pokémon GO collects real-world device location information during gameplay (and in the background if background location tracking is turned on).",
+     "sourceUrl": "https://nianticlabs.com/privacy",
+     "sourceTitle": "Scopely Explore Privacy Policy - Scopely Explore",
+     "publisher": "Scopely Explore (formerly Niantic)",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Our Services include location based games whose core feature is to provide an experience tied to your real world location, so we need to know where you are to operate these apps and games for you",
+     "publishedAt": "2026-08-20"
+    },
+    {
+     "id": "pokemongo-2",
+     "packageName": "com.nianticlabs.pokemongo",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "For children under 13, Scopely Explore requires parental consent before collecting device location data, disables sponsored content by default, and never sells user information.",
+     "sourceUrl": "https://nianticlabs.com/parents/your-childs-privacy",
+     "sourceTitle": "Your Child's Privacy - Scopely Explore",
+     "publisher": "Scopely Explore (formerly Niantic)",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Sponsored content is always disabled by default for child accounts, but can be enabled by you from the Parent Portal if you so choose. We do not share children's information with third-party sponsors."
+    },
+    {
+     "id": "pokemongo-3",
+     "packageName": "com.nianticlabs.pokemongo",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Kids @ Scopely Explore is ESRB Privacy Certified and certified by the kidSAFE Seal Program to verify parental identity and protect children's account information.",
+     "sourceUrl": "https://nianticlabs.com/parents/niantic-kids",
+     "sourceTitle": "Kids @ Scopely Explore - Scopely Explore",
+     "publisher": "Scopely Explore (formerly Niantic)",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Kids @ Scopely Explore is a login method for Scopely Explore products designed to obtain parental consent and keep children's personal information secure when they access our games. This product is ESRB Privacy Certified and certified by the kidSAFE Seal Program."
+    },
+    {
+     "id": "pokemongo-4",
+     "packageName": "com.nianticlabs.pokemongo",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "In-game chat, online forums, and the Campfire chat service are unavailable for child accounts under the age of digital consent, and parents receive a daily digest email when a child makes new friends.",
+     "sourceUrl": "https://nianticlabs.com/parents/your-childs-privacy",
+     "sourceTitle": "Your Child's Privacy - Scopely Explore",
+     "publisher": "Scopely Explore (formerly Niantic)",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Some of our games support in-game chat or have online forums, but these features are unavailable for child accounts. In other words, your child and their friends are not currently able to communicate with each other within Scopely Explore games or on our online forums."
+    },
+    {
+     "id": "pokemongo-5",
+     "packageName": "com.nianticlabs.pokemongo",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Players may encounter other users in the real world at in-game locations such as Pokémon Gyms, and teen/adult users on Campfire can unfriend, block, mute, or report other players.",
+     "sourceUrl": "https://nianticlabs.com/parents/safety-tips",
+     "sourceTitle": "Safety Tips, Tools, and Resources - Scopely Explore",
+     "publisher": "Scopely Explore (formerly Niantic)",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "It's also possible for your child or teen to meet other users in the real world while they are visiting these in-game locations. As with many multiplayer games, certain gameplay elements will involve players teaming up with other players, for example while battling tougher Pokémon"
+    },
+    {
+     "id": "pokemongo-6",
+     "packageName": "com.nianticlabs.pokemongo",
+     "claimType": "CONTENT_POLICY",
+     "claim": "Pokémon GO is rated ESRB Everyone (mild fantasy violence) and PEGI 7, and Player Guidelines prohibit defamation, harassment, bullying, stalking, and sharing others' personal details.",
+     "sourceUrl": "https://nianticlabs.com/guidelines",
+     "sourceTitle": "Scopely Explore Player Guidelines - Scopely Explore",
+     "publisher": "Scopely Explore (formerly Niantic)",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Never defame, abuse, harass, bully, harm, stalk, or threaten another player. Be mindful of sharing personal details or identities of other players without their consent, even if you know them personally."
+    },
+    {
+     "id": "pokemongo-7",
+     "packageName": "com.nianticlabs.pokemongo",
+     "claimType": "MONETIZATION",
+     "claim": "Pokémon GO is free to download and offers optional real-money in-app purchases ranging from $0.99 to $99.99 for virtual currency, items, enhancements, and event tickets.",
+     "sourceUrl": "https://nianticlabs.com/parents/making-purchases",
+     "sourceTitle": "Making Purchases - Scopely Explore",
+     "publisher": "Scopely Explore (formerly Niantic)",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Scopely Explore games are free to download and play, but offer optional in-app purchases using real money. These purchases can replenish items, unlock enhancements, or grant entry to special in-game events. Purchase amounts vary from $0.99 to $99.99."
+    },
+    {
+     "id": "pokemongo-8",
+     "packageName": "com.nianticlabs.pokemongo",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Pokémon GO encourages outdoor exploration and automatically disables gameplay when it detects movement at driving speeds.",
+     "sourceUrl": "https://nianticlabs.com/parents/safety-tips",
+     "sourceTitle": "Safety Tips, Tools, and Resources - Scopely Explore",
+     "publisher": "Scopely Explore (formerly Niantic)",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "For parents and legal guardians with teens learning to drive: we have features designed to prevent playing our games while driving. Our apps detect when a player is moving at speeds that suggest driving and automatically disable gameplay to prevent interruptions and distractions while operating a vehicle."
+    },
+    {
+     "id": "pokemongo-9",
+     "packageName": "com.nianticlabs.pokemongo",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Scopely Explore advises parents to establish physical boundaries for where children may play and use Android or iOS device-level screen-time restrictions.",
+     "sourceUrl": "https://nianticlabs.com/parents/helping-your-child-stay-safe",
+     "sourceTitle": "Helping Your Child Stay Safe on Scopely Explore Games and Apps - Scopely Explore",
+     "publisher": "Scopely Explore (formerly Niantic)",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Establish rules, such as where it is safe for your child to play, and limits on screen time, through open and ongoing conversation. Discuss with your child the physical limits of where it is safe to play, when they are with or without you."
+    }
+   ],
+   "dimensions": [
+    {
+     "dimension": "PRIVACY",
+     "baseSeverity": 3.0,
+     "traits": [
+      "LOCATION_SHARING"
+     ],
+     "evidenceIds": [
+      "pokemongo-1",
+      "pokemongo-2"
+     ],
+     "concern": "Real-world AR gameplay requires device GPS location (and optional background location tracking); for under-13 child accounts, parental consent is required before collecting location, sponsored content is disabled by default, and user data is not sold.",
+     "remainingRisk": "Teens aged 13+ on standard accounts share GPS location during gameplay and may see sponsored locations unless opted out.",
+     "parentAction": "Use a Kids @ Scopely Explore child account for under-13s and disable background location tracking if not needed.",
+     "mitigations": [
+      {
+       "id": "pokemongo-m1",
+       "dimension": "PRIVACY",
+       "evidenceIds": [
+        "pokemongo-2"
+       ],
+       "effectiveness": 0.3,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "For child accounts under 13, sponsored content is disabled by default and children's information is not shared with third-party sponsors.",
+       "ageBands": [
+        "UNDER_13"
+       ]
+      }
+     ]
+    },
+    {
+     "dimension": "SECURITY",
+     "baseSeverity": 2.0,
+     "traits": [],
+     "evidenceIds": [
+      "pokemongo-0",
+      "pokemongo-3"
+     ],
+     "concern": "Kids @ Scopely Explore is ESRB Privacy Certified and kidSAFE Seal certified to verify parental consent and manage child account permissions.",
+     "remainingRisk": "Only developer documentation was verified; no independent Android client vulnerability advisories were collected.",
+     "parentAction": "Register under-13 players through the Kids @ Scopely Explore Parent Portal and protect linked Google or Trainer Club accounts.",
+     "mitigations": [
+      {
+       "id": "pokemongo-m2",
+       "dimension": "SECURITY",
+       "evidenceIds": [
+        "pokemongo-3"
+       ],
+       "effectiveness": 0.2,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Kids @ Scopely Explore verifies parental consent and restricts child login methods for players under 13.",
+       "ageBands": [
+        "UNDER_13"
+       ]
+      }
+     ]
+    },
+    {
+     "dimension": "STRANGER_CONTACT",
+     "baseSeverity": 3.0,
+     "traits": [],
+     "evidenceIds": [
+      "pokemongo-4",
+      "pokemongo-5"
+     ],
+     "concern": "Players can team up at real-world Pokémon Gyms and raids, where nicknames are visible, and older users can chat on Campfire; in-game chat and Campfire are disabled for under-13 child accounts.",
+     "remainingRisk": "Real-world PokéStops and Gyms are physical public locations where players can encounter other players in person.",
+     "parentAction": "Choose a nickname that does not include your child's real name, supervise real-world raid meetups, and review friend permissions in the Parent Portal.",
+     "mitigations": [
+      {
+       "id": "pokemongo-m3",
+       "dimension": "STRANGER_CONTACT",
+       "evidenceIds": [
+        "pokemongo-4"
+       ],
+       "effectiveness": 0.35,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "In-game chat, online forums, and Campfire are unavailable for under-13 child accounts, and parents receive a digest email of new friendships.",
+       "ageBands": [
+        "UNDER_13"
+       ]
+      }
+     ]
+    },
+    {
+     "dimension": "CONTENT",
+     "baseSeverity": 2.0,
+     "traits": [],
+     "evidenceIds": [
+      "pokemongo-6"
+     ],
+     "concern": "Rated ESRB Everyone (mild fantasy violence) and PEGI 7; Player Guidelines prohibit harassment, bullying, stalking, and sharing others' personal information.",
+     "remainingRisk": "User-submitted PokéStop photos and player nicknames appear on the map.",
+     "parentAction": "Review the Scopely Explore Player Guidelines together.",
+     "mitigations": [
+      {
+       "id": "pokemongo-m4",
+       "dimension": "CONTENT",
+       "evidenceIds": [
+        "pokemongo-6"
+       ],
+       "effectiveness": 0.2,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Player Guidelines prohibit harassment, stalking, and non-consensual sharing of personal details or photos."
+      }
+     ]
+    },
+    {
+     "dimension": "SPENDING",
+     "baseSeverity": 3.0,
+     "traits": [],
+     "evidenceIds": [
+      "pokemongo-7"
+     ],
+     "concern": "Free-to-play game offering optional real-money in-app purchases from $0.99 to $99.99 for virtual currency (PokéCoins), item bundles, and event tickets.",
+     "remainingRisk": "High-tier bundles ($99.99) and event tickets can add up quickly without device purchase approvals.",
+     "parentAction": "Enable Google Play purchase approvals so every in-app transaction requires parental permission.",
+     "mitigations": []
+    },
+    {
+     "dimension": "ENGAGEMENT",
+     "baseSeverity": 2.5,
+     "traits": [],
+     "evidenceIds": [
+      "pokemongo-8",
+      "pokemongo-9"
+     ],
+     "concern": "Encourages outdoor movement and exploration to visit PokéStops and Gyms; automatically disables gameplay when driving speeds are detected.",
+     "remainingRisk": "The app relies on Android or iOS device-level screen-time limits rather than an in-app daily timer.",
+     "parentAction": "Set daily game time limits in Google Family Link and agree on safe physical boundaries and hours for outdoor play.",
+     "mitigations": [
+      {
+       "id": "pokemongo-m5",
+       "dimension": "ENGAGEMENT",
+       "evidenceIds": [
+        "pokemongo-8"
+       ],
+       "effectiveness": 0.15,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "The app detects movement at driving speeds and automatically disables gameplay."
+      }
+     ]
+    }
+   ],
+   "reviewThemes": [],
+   "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
   }
  ]
 }
