@@ -7750,6 +7750,285 @@
    ],
    "reviewThemes": [],
    "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
+  },
+  {
+   "identity": {
+    "packageName": "no.mobitroll.kahoot.android",
+    "developer": "Kahoot!",
+    "displayName": "Kahoot!",
+    "storeUrl": "https://play.google.com/store/apps/details?id=no.mobitroll.kahoot.android"
+   },
+   "category": "Education",
+   "minimumAge": null,
+   "isDemo": false,
+   "evidence": [
+    {
+     "id": "kahoot-0",
+     "packageName": "no.mobitroll.kahoot.android",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "Kahoot! does not include third-party or targeted advertising in its services, app, or website, and restricts branded partners from collecting user personal information for advertising.",
+     "sourceUrl": "https://trust.kahoot.com/privacy-policy/",
+     "sourceTitle": "Privacy Notice | Kahoot! Trust Center",
+     "publisher": "Kahoot! ASA",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "The Services, App and Website do not include any third party advertising, including any targeted advertising. We may, however, partner with other businesses to provide users branded offerings in the Services. Kahoot! restricts these partners from collecting or using users' personal information from the Services for their own purposes, including advertising.",
+     "publishedAt": "2026-10-22"
+    },
+    {
+     "id": "kahoot-1",
+     "packageName": "no.mobitroll.kahoot.android",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "When a child creates an account, Kahoot! permanently alters their email address so it can only be used for password reminders and cannot be reconstructed or used to contact the child.",
+     "sourceUrl": "https://trust.kahoot.com/privacy-policy/",
+     "sourceTitle": "Privacy Notice | Kahoot! Trust Center",
+     "publisher": "Kahoot! ASA",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "When a child creates an account, we collect his or her email address only for the purpose of providing password reminders to him or her, but we do not collect any other personal information. We immediately and permanently alter the email address such that it can only be used as a password reminder and cannot be reconstructed into its original form or used to contact the child.",
+     "publishedAt": "2026-10-22"
+    },
+    {
+     "id": "kahoot-2",
+     "packageName": "no.mobitroll.kahoot.android",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Kahoot! restricts internal access to personal information using login credentials, multi-factor authentication, need-to-know access controls, and restricted administrative accounts.",
+     "sourceUrl": "https://trust.kahoot.com/privacy-policy/",
+     "sourceTitle": "Privacy Notice | Kahoot! Trust Center",
+     "publisher": "Kahoot! ASA",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "For example, access to any personal information we process in order to provide the Services is limited through login credentials, multi-factor authentication, access on a need-to-know basis and restricted access to administrative accounts for the employees who require access",
+     "publishedAt": "2026-10-22"
+    },
+    {
+     "id": "kahoot-3",
+     "packageName": "no.mobitroll.kahoot.android",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "User Content is private by default and visible only to the creator unless the user chooses to make it Public User Content, though players can submit nicknames, gameplay responses, and platform comments.",
+     "sourceUrl": "https://trust.kahoot.com/terms-and-conditions/",
+     "sourceTitle": "Terms and Conditions | Kahoot! Trust Center",
+     "publisher": "Kahoot! ASA",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "User Content is available to you only, kept with limited visibility and only used by Kahoot! for the purposes of providing the Services and Resources.",
+     "publishedAt": "2025-03-12"
+    },
+    {
+     "id": "kahoot-4",
+     "packageName": "no.mobitroll.kahoot.android",
+     "claimType": "CONTENT_POLICY",
+     "claim": "Kahoot!'s Acceptable Use Policy prohibits soliciting personal information from users or including outbound links that collect personal information or tracking pixels.",
+     "sourceUrl": "https://trust.kahoot.com/acceptable-use-policy/",
+     "sourceTitle": "Acceptable Use Policy | Kahoot! Trust Center",
+     "publisher": "Kahoot! ASA",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Your content created through the Services (including quizzes, games, and other interactive experiences) shall not promote, endorse, or make claims about your or any third party's products or services, and shall not include direct purchase appeals, special offers, calls to action, or solicitations for personal information.",
+     "publishedAt": "2026-10-22"
+    },
+    {
+     "id": "kahoot-5",
+     "packageName": "no.mobitroll.kahoot.android",
+     "claimType": "CONTENT_POLICY",
+     "claim": "Kahoot! uses automated filtering, content moderation, and age-appropriate recommender systems, and prohibits threatening, abusive, harassing, racist, or explicit user content.",
+     "sourceUrl": "https://trust.kahoot.com/acceptable-use-policy/",
+     "sourceTitle": "Acceptable Use Policy | Kahoot! Trust Center",
+     "publisher": "Kahoot! ASA",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "While Kahoot! employs automated filtering and content moderation measures as described in our Editorial Guidelines, we do not guarantee that all content will be reviewed before it is made available.",
+     "publishedAt": "2026-10-22"
+    },
+    {
+     "id": "kahoot-6",
+     "packageName": "no.mobitroll.kahoot.android",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Kahoot! uses the user's age provided at account creation to recommend age-appropriate content.",
+     "sourceUrl": "https://trust.kahoot.com/terms-and-conditions/",
+     "sourceTitle": "Terms and Conditions | Kahoot! Trust Center",
+     "publisher": "Kahoot! ASA",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "The user's age, if provided by the user at account creation . This helps us to provide users with age-appropriate content and to target certain content at particular age groups.",
+     "publishedAt": "2025-03-12"
+    },
+    {
+     "id": "kahoot-7",
+     "packageName": "no.mobitroll.kahoot.android",
+     "claimType": "MONETIZATION",
+     "claim": "Kahoot! offers Free Service Plans alongside Paid Service Plans, Content Subscriptions (such as Kahoot!+ AccessPass), and Marketplace content; free trials requiring payment details automatically convert into paid subscriptions unless canceled before the trial ends.",
+     "sourceUrl": "https://trust.kahoot.com/terms-and-conditions/",
+     "sourceTitle": "Terms and Conditions | Kahoot! Trust Center",
+     "publisher": "Kahoot! ASA",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "For some trials, we'll require you to provide your payment details to start the trial. In such cases, your trial will automatically be converted to a paid subscription for the selected Service Plan and/or Content Subscription as of the first day after the end of your trial period.",
+     "publishedAt": "2025-03-12"
+    },
+    {
+     "id": "kahoot-8",
+     "packageName": "no.mobitroll.kahoot.android",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Content presented to audiences that include children under 13 in the US (or under 16 elsewhere) is prohibited from encouraging children to engage with commercial content or ask parents to buy products.",
+     "sourceUrl": "https://trust.kahoot.com/acceptable-use-policy/",
+     "sourceTitle": "Acceptable Use Policy | Kahoot! Trust Center",
+     "publisher": "Kahoot! ASA",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Where such content may be presented to audiences that include children under 13 in the US or children under 16 in the rest of the world, it shall not encourage children to view or engage with commercial or sales content or to request that a parent or guardian purchase products or services",
+     "publishedAt": "2026-10-22"
+    }
+   ],
+   "dimensions": [
+    {
+     "dimension": "PRIVACY",
+     "baseSeverity": 1.5,
+     "traits": [],
+     "evidenceIds": [
+      "kahoot-0",
+      "kahoot-1"
+     ],
+     "concern": "Does not include third-party or targeted advertising; for child accounts, Kahoot! permanently alters the email address so it can only be used for password reminders and cannot be used to contact the child.",
+     "remainingRisk": "Automatically collected device and usage information is still processed to operate the service.",
+     "parentAction": "Create a child profile under a parent account or ensure your child enters their real age at signup.",
+     "mitigations": [
+      {
+       "id": "kahoot-m1",
+       "dimension": "PRIVACY",
+       "evidenceIds": [
+        "kahoot-0"
+       ],
+       "effectiveness": 0.3,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Kahoot! does not include third-party or targeted advertising and prohibits branded partners from collecting user data for ads."
+      },
+      {
+       "id": "kahoot-m2",
+       "dimension": "PRIVACY",
+       "evidenceIds": [
+        "kahoot-1"
+       ],
+       "effectiveness": 0.25,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "For child accounts, Kahoot! permanently hashes the email address for password reminders only and collects no other personal contact details.",
+       "ageBands": [
+        "UNDER_13"
+       ]
+      }
+     ]
+    },
+    {
+     "dimension": "SECURITY",
+     "baseSeverity": 1.5,
+     "traits": [],
+     "evidenceIds": [
+      "kahoot-2"
+     ],
+     "concern": "Restricts internal access to personal information through login credentials, multi-factor authentication, need-to-know access, and restricted administrative accounts.",
+     "remainingRisk": "Only developer documentation was verified; no independent Android vulnerability advisories were collected.",
+     "parentAction": "Use a unique password and keep the app updated.",
+     "mitigations": []
+    },
+    {
+     "dimension": "STRANGER_CONTACT",
+     "baseSeverity": 1.5,
+     "traits": [],
+     "evidenceIds": [
+      "kahoot-3",
+      "kahoot-4"
+     ],
+     "concern": "User-created quizzes are private by default unless published as Public User Content, and the Acceptable Use Policy prohibits soliciting personal information.",
+     "remainingRisk": "Live hosted games allow players to enter nicknames and submit gameplay responses.",
+     "parentAction": "Remind your child not to use their full real name as a nickname in public Kahoot! sessions.",
+     "mitigations": [
+      {
+       "id": "kahoot-m3",
+       "dimension": "STRANGER_CONTACT",
+       "evidenceIds": [
+        "kahoot-3",
+        "kahoot-4"
+       ],
+       "effectiveness": 0.3,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "User-created content is private by default and quizzes are prohibited from soliciting personal information."
+      }
+     ]
+    },
+    {
+     "dimension": "CONTENT",
+     "baseSeverity": 2.0,
+     "traits": [],
+     "evidenceIds": [
+      "kahoot-5",
+      "kahoot-6"
+     ],
+     "concern": "Educational quiz platform using automated filtering, content moderation, and age-based content recommendations; Kahoot! notes it does not guarantee all user-submitted content is reviewed before publication.",
+     "remainingRisk": "Publicly shared or AI-generated quizzes may not be pre-screened before publication.",
+     "parentAction": "Ensure your child's age is set accurately so age-appropriate recommendations apply.",
+     "mitigations": [
+      {
+       "id": "kahoot-m4",
+       "dimension": "CONTENT",
+       "evidenceIds": [
+        "kahoot-5",
+        "kahoot-6"
+       ],
+       "effectiveness": 0.25,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Kahoot! applies automated content filtering and uses account age to recommend age-appropriate content."
+      }
+     ]
+    },
+    {
+     "dimension": "SPENDING",
+     "baseSeverity": 2.0,
+     "traits": [],
+     "evidenceIds": [
+      "kahoot-7",
+      "kahoot-8"
+     ],
+     "concern": "Offers Free Service Plans alongside Paid Service Plans, Content Subscriptions (Kahoot!+ AccessPass), and Marketplace content; trials that collect payment details auto-convert into paid subscriptions unless canceled.",
+     "remainingRisk": "Content directed at under-13s in the US (or under-16s elsewhere) is prohibited from encouraging children to buy products or ask parents for purchases.",
+     "parentAction": "Do not enter payment details for free trials unless you intend to manage the subscription renewal.",
+     "mitigations": [
+      {
+       "id": "kahoot-m5",
+       "dimension": "SPENDING",
+       "evidenceIds": [
+        "kahoot-8"
+       ],
+       "effectiveness": 0.2,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Acceptable Use rules prohibit commercial purchase appeals in content directed at children under 13 in the US or under 16 elsewhere.",
+       "ageBands": [
+        "UNDER_13",
+        "AGE_13_15"
+       ]
+      }
+     ]
+    }
+   ],
+   "reviewThemes": [],
+   "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
   }
  ]
 }

@@ -618,5 +618,28 @@ def among_us(ids):
 apps.append(build("among_us", "com.innersloth.spacemafia", "amongus", "Among Us", "Innersloth LLC", "https://play.google.com/store/apps/details?id=com.innersloth.spacemafia", "Games", None,
                   [0, 1, 2, 3, 4, 5, 6, 7, 8], among_us))
 
+# ---- Kahoot!: 5 of 6 dimensions covered from official Kahoot! Trust Center Privacy Notice, Terms and Conditions, and Acceptable Use Policy. ENGAGEMENT is left unassessed because Kahoot!'s official documentation contains no claims on engagement mechanics or screen-time controls. Unscored.
+def kahoot(ids):
+    p = "kahoot"
+    return [
+     dim("PRIVACY", 1.5, ids(0, 1), "Does not include third-party or targeted advertising; for child accounts, Kahoot! permanently alters the email address so it can only be used for password reminders and cannot be used to contact the child.",
+         "Automatically collected device and usage information is still processed to operate the service.", "Create a child profile under a parent account or ensure your child enters their real age at signup.",
+         [mit(p, 1, "PRIVACY", ids(0), 0.3, ON, "Kahoot! does not include third-party or targeted advertising and prohibits branded partners from collecting user data for ads."),
+          mit(p, 2, "PRIVACY", ids(1), 0.25, ON, "For child accounts, Kahoot! permanently hashes the email address for password reminders only and collects no other personal contact details.", [U13])]),
+     dim("SECURITY", 1.5, ids(2), "Restricts internal access to personal information through login credentials, multi-factor authentication, need-to-know access, and restricted administrative accounts.",
+         "Only developer documentation was verified; no independent Android vulnerability advisories were collected.", "Use a unique password and keep the app updated.", []),
+     dim("STRANGER_CONTACT", 1.5, ids(3, 4), "User-created quizzes are private by default unless published as Public User Content, and the Acceptable Use Policy prohibits soliciting personal information.",
+         "Live hosted games allow players to enter nicknames and submit gameplay responses.", "Remind your child not to use their full real name as a nickname in public Kahoot! sessions.",
+         [mit(p, 3, "STRANGER_CONTACT", ids(3, 4), 0.3, ON, "User-created content is private by default and quizzes are prohibited from soliciting personal information.")]),
+     dim("CONTENT", 2.0, ids(5, 6), "Educational quiz platform using automated filtering, content moderation, and age-based content recommendations; Kahoot! notes it does not guarantee all user-submitted content is reviewed before publication.",
+         "Publicly shared or AI-generated quizzes may not be pre-screened before publication.", "Ensure your child's age is set accurately so age-appropriate recommendations apply.",
+         [mit(p, 4, "CONTENT", ids(5, 6), 0.25, ON, "Kahoot! applies automated content filtering and uses account age to recommend age-appropriate content.")]),
+     dim("SPENDING", 2.0, ids(7, 8), "Offers Free Service Plans alongside Paid Service Plans, Content Subscriptions (Kahoot!+ AccessPass), and Marketplace content; trials that collect payment details auto-convert into paid subscriptions unless canceled.",
+         "Content directed at under-13s in the US (or under-16s elsewhere) is prohibited from encouraging children to buy products or ask parents for purchases.", "Do not enter payment details for free trials unless you intend to manage the subscription renewal.",
+         [mit(p, 5, "SPENDING", ids(8), 0.2, ON, "Acceptable Use rules prohibit commercial purchase appeals in content directed at children under 13 in the US or under 16 elsewhere.", [U13, T])]),
+    ]
+apps.append(build("kahoot", "no.mobitroll.kahoot.android", "kahoot", "Kahoot!", "Kahoot!", "https://play.google.com/store/apps/details?id=no.mobitroll.kahoot.android", "Education", None,
+                  [0, 1, 2, 3, 4, 5, 6, 7, 8], kahoot))
+
 json.dump({"revision": "real-2026-11-14", "apps": apps}, open(OUT, "w"), indent=1, ensure_ascii=False)
 print("wrote", os.path.relpath(OUT), [(a["identity"]["displayName"], len(a["evidence"]), len(a["dimensions"])) for a in apps])
