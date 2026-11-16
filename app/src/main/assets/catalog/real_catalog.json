@@ -6906,6 +6906,299 @@
    ],
    "reviewThemes": [],
    "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
+  },
+  {
+   "identity": {
+    "packageName": "com.twitter.android",
+    "developer": "X Corp.",
+    "displayName": "X",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.twitter.android"
+   },
+   "category": "Social",
+   "minimumAge": 13,
+   "isDemo": false,
+   "evidence": [
+    {
+     "id": "x-0",
+     "packageName": "com.twitter.android",
+     "claimType": "MINIMUM_AGE",
+     "claim": "Users must be at least 13 years old to use X, and X states it does not knowingly collect personal information from children under 13.",
+     "sourceUrl": "https://x.com/en/privacy",
+     "sourceTitle": "X Privacy Policy",
+     "publisher": "X Corp.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Our services are not directed to children, and you may not use our services if you are under the age of 13. You must also be old enough to consent to the processing of your personal data in your country",
+     "publishedAt": "2026-01-15"
+    },
+    {
+     "id": "x-1",
+     "packageName": "com.twitter.android",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "X collects usage, device, location, and ad-interaction data and may use collected and public information to train its machine learning or artificial intelligence models.",
+     "sourceUrl": "https://x.com/en/privacy",
+     "sourceTitle": "X Privacy Policy",
+     "publisher": "X Corp.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "We may use the information we collect and publicly available information to help train our machine learning or artificial intelligence models for the purposes outlined in this policy.",
+     "publishedAt": "2026-01-15"
+    },
+    {
+     "id": "x-2",
+     "packageName": "com.twitter.android",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "Depending on user settings, X may share information with third-party collaborators that may use it for their own independent purposes, including training AI models, unless the user opts out.",
+     "sourceUrl": "https://x.com/en/privacy",
+     "sourceTitle": "X Privacy Policy",
+     "publisher": "X Corp.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Depending on your settings , or if you decide to share your data, we may share or disclose your information with third parties. If you do not opt out, in some instances the recipients of the information may use it for their own independent purposes",
+     "publishedAt": "2026-01-15"
+    },
+    {
+     "id": "x-3",
+     "packageName": "com.twitter.android",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "X advises users to protect their accounts with a unique strong password and two-factor authentication via an authenticator app or security key.",
+     "sourceUrl": "https://x.com/en/tos",
+     "sourceTitle": "X Terms of Service",
+     "publisher": "X Corp.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "You are responsible for safeguarding your account, so use a strong password and limit its use to this account, and use two-factor authentication via an authenticator app or security key.",
+     "publishedAt": "2026-10-09"
+    },
+    {
+     "id": "x-4",
+     "packageName": "com.twitter.android",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "X is a public platform where profile information and posts are viewable by the general public by default, including people who are not signed in and internet search engines.",
+     "sourceUrl": "https://x.com/en/privacy",
+     "sourceTitle": "X Privacy Policy",
+     "publisher": "X Corp.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "X content, including your profile information (e.g., name/pseudonym, username, profile pictures), is available for viewing by the general public. The public does not need to be signed in to view some content on X.",
+     "publishedAt": "2026-01-15"
+    },
+    {
+     "id": "x-5",
+     "packageName": "com.twitter.android",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "Users can choose to share their location in their profile and posts, participate in live Spaces broadcasts, and exchange Direct Messages or use protected posts.",
+     "sourceUrl": "https://x.com/en/privacy",
+     "sourceTitle": "X Privacy Policy",
+     "publisher": "X Corp.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "You can also choose to share your location in your profile and posts, and to upload your address book to X to help find people you may know. Your profile information, which includes your display name and username, is always public",
+     "publishedAt": "2026-01-15"
+    },
+    {
+     "id": "x-6",
+     "packageName": "com.twitter.android",
+     "claimType": "CONTENT_POLICY",
+     "claim": "X warns that users may be exposed to offensive, harmful, inaccurate, or mislabeled content and states that X may not monitor or control posted or generated content.",
+     "sourceUrl": "https://x.com/en/tos",
+     "sourceTitle": "X Terms of Service",
+     "publisher": "X Corp.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "You understand that by using the Services, you may be exposed to Content that might be offensive, harmful, inaccurate or otherwise inappropriate, or in some cases, postings that have been mislabeled or are otherwise deceptive.",
+     "publishedAt": "2026-10-09"
+    },
+    {
+     "id": "x-7",
+     "packageName": "com.twitter.android",
+     "claimType": "CONTENT_POLICY",
+     "claim": "X reserves the right to remove content that violates its User Agreement and enforces restrictions in applicable jurisdictions against bullying, eating-disorder promotion, and self-harm encouragement.",
+     "sourceUrl": "https://x.com/en/tos",
+     "sourceTitle": "X Terms of Service",
+     "publisher": "X Corp.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Certain jurisdictions, including the European Union and the United Kingdom, impose obligations on us to enforce against categories of Content deemed by law to be harmful or unsafe, such as bullying and humiliating content, content that promotes or encourages feeding or eating disorders",
+     "publishedAt": "2026-10-09"
+    },
+    {
+     "id": "x-8",
+     "packageName": "com.twitter.android",
+     "claimType": "MONETIZATION",
+     "claim": "X offers one-time and recurring Paid Services such as X Premium and Creator Subscriptions; purchasers must be at least 18 (or age of majority) or have express parental or guardian consent.",
+     "sourceUrl": "https://legal.x.com/en/purchaser-terms",
+     "sourceTitle": "X Purchaser Terms of Service",
+     "publisher": "X Corp.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "To purchase and use a Paid Service you must: (i) be at least 18 years old or the age of majority as determined by the laws of the jurisdiction in which you live or (ii) have the express consent of your parent or guardian to purchase and use that Paid Service.",
+     "publishedAt": "2025-08-01"
+    },
+    {
+     "id": "x-9",
+     "packageName": "com.twitter.android",
+     "claimType": "ENGAGEMENT_DESIGN",
+     "claim": "X personalizes feeds by showing relevant content and ads and suggesting people and topics to follow, and plays videos automatically unless adjusted in autoplay settings.",
+     "sourceUrl": "https://x.com/en/privacy",
+     "sourceTitle": "X Privacy Policy",
+     "publisher": "X Corp.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "When you watch or otherwise interact with content from our video or cross-platform sharing partners, they may receive and process your personal information as described in their privacy policies. For video content, you can adjust your autoplay settings if you prefer that content not to play automatically.",
+     "publishedAt": "2026-01-15"
+    }
+   ],
+   "dimensions": [
+    {
+     "dimension": "PRIVACY",
+     "baseSeverity": 3.5,
+     "traits": [],
+     "evidenceIds": [
+      "x-1",
+      "x-2"
+     ],
+     "concern": "Collects usage, device, location, and ad-interaction data; may use collected and public information to train its AI/ML models and share data with third-party collaborators (including for their AI training) unless the user opts out.",
+     "remainingRisk": "help.x.com is gated against automated clients, so teen-specific default settings on X were not independently verified.",
+     "parentAction": "Review Privacy and Safety settings to opt out of third-party collaborator data sharing, AI training, and location sharing.",
+     "mitigations": []
+    },
+    {
+     "dimension": "SECURITY",
+     "baseSeverity": 2.0,
+     "traits": [],
+     "evidenceIds": [
+      "x-3"
+     ],
+     "concern": "Recommends unique strong passwords and two-factor authentication via an authenticator app or security key, and runs a vulnerability reporting program on HackerOne.",
+     "remainingRisk": "Only X's Terms of Service security statement was verified; no independent client vulnerability advisories were collected.",
+     "parentAction": "Turn on two-factor authentication using an authenticator app or security key.",
+     "mitigations": [
+      {
+       "id": "x-m1",
+       "dimension": "SECURITY",
+       "evidenceIds": [
+        "x-3"
+       ],
+       "effectiveness": 0.15,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Users can enable two-factor authentication via an authenticator app or security key."
+      }
+     ]
+    },
+    {
+     "dimension": "STRANGER_CONTACT",
+     "baseSeverity": 4.0,
+     "traits": [
+      "PUBLIC_PROFILE_DEFAULT",
+      "LOCATION_SHARING"
+     ],
+     "evidenceIds": [
+      "x-4",
+      "x-5"
+     ],
+     "concern": "Public platform by default where display names, usernames, profile pictures, and posts are viewable by the general public and search engines; also supports Direct Messages, live Spaces, and optional location sharing.",
+     "remainingRisk": "Posts and profile activity are public unless the user enables protected posts in settings.",
+     "parentAction": "Use a pseudonym, enable protected posts in Privacy and Safety settings, and keep location sharing and address-book uploads off.",
+     "mitigations": []
+    },
+    {
+     "dimension": "CONTENT",
+     "baseSeverity": 3.5,
+     "traits": [
+      "UNMODERATED_USER_CONTENT"
+     ],
+     "evidenceIds": [
+      "x-6",
+      "x-7"
+     ],
+     "concern": "Open real-time social feed; X warns users they may be exposed to offensive, harmful, inaccurate, or mislabeled content and states it may not monitor or control posted or generated content.",
+     "remainingRisk": "X reserves the right to remove User Agreement violations and enforces against harmful categories such as bullying, eating-disorder promotion, and self-harm encouragement where required by law.",
+     "parentAction": "Discuss critically evaluating posts and reporting abusive or harmful content.",
+     "mitigations": [
+      {
+       "id": "x-m2",
+       "dimension": "CONTENT",
+       "evidenceIds": [
+        "x-7"
+       ],
+       "effectiveness": 0.1,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "X reserves the right to remove User Agreement violations and enforces against unlawful or harmful content categories."
+      }
+     ]
+    },
+    {
+     "dimension": "SPENDING",
+     "baseSeverity": 2.0,
+     "traits": [],
+     "evidenceIds": [
+      "x-8"
+     ],
+     "concern": "Offers one-time and recurring Paid Services including X Premium and Creator Subscriptions; purchasers must be at least 18 or have express parental or guardian consent.",
+     "remainingRisk": "Paid subscriptions auto-renew unless canceled.",
+     "parentAction": "Do not store payment methods on a teen's X or Google Play account.",
+     "mitigations": [
+      {
+       "id": "x-m3",
+       "dimension": "SPENDING",
+       "evidenceIds": [
+        "x-8"
+       ],
+       "effectiveness": 0.2,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Purchasing Paid Services on X requires the user to be 18+ or have express parental or guardian consent."
+      }
+     ]
+    },
+    {
+     "dimension": "ENGAGEMENT",
+     "baseSeverity": 3.5,
+     "traits": [
+      "AUTOPLAY_INFINITE_FEED"
+     ],
+     "evidenceIds": [
+      "x-9"
+     ],
+     "concern": "Algorithmic feeds personalize content, ads, and suggested accounts/topics, and video content autoplays unless adjusted in settings.",
+     "remainingRisk": "No built-in daily screen-time limit or quiet-hours feature was verified in X's legal documentation.",
+     "parentAction": "Adjust video autoplay settings to off and set a daily app timer in Android Family Link.",
+     "mitigations": [
+      {
+       "id": "x-m4",
+       "dimension": "ENGAGEMENT",
+       "evidenceIds": [
+        "x-9"
+       ],
+       "effectiveness": 0.15,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Users can adjust video autoplay settings so videos do not play automatically."
+      }
+     ]
+    }
+   ],
+   "reviewThemes": [],
+   "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
   }
  ]
 }

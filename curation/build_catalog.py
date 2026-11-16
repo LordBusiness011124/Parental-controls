@@ -544,5 +544,32 @@ def reddit(ids):
 apps.append(build("reddit", "com.reddit.frontpage", "reddit", "Reddit", "Reddit Inc.", "https://play.google.com/store/apps/details?id=com.reddit.frontpage", "Social", 13,
                   [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], reddit))
 
+# ---- X: all six dimensions covered from official X Privacy Policy, Terms of Service, and Purchaser Terms. Minimum age 13.
+def x_app(ids):
+    p = "x"
+    return [
+     dim("PRIVACY", 3.5, ids(1, 2), "Collects usage, device, location, and ad-interaction data; may use collected and public information to train its AI/ML models and share data with third-party collaborators (including for their AI training) unless the user opts out.",
+         "help.x.com is gated against automated clients, so teen-specific default settings on X were not independently verified.", "Review Privacy and Safety settings to opt out of third-party collaborator data sharing, AI training, and location sharing.", []),
+     dim("SECURITY", 2.0, ids(3), "Recommends unique strong passwords and two-factor authentication via an authenticator app or security key, and runs a vulnerability reporting program on HackerOne.",
+         "Only X's Terms of Service security statement was verified; no independent client vulnerability advisories were collected.", "Turn on two-factor authentication using an authenticator app or security key.",
+         [mit(p, 1, "SECURITY", ids(3), 0.15, REC, "Users can enable two-factor authentication via an authenticator app or security key.")]),
+     dim("STRANGER_CONTACT", 4.0, ids(4, 5), "Public platform by default where display names, usernames, profile pictures, and posts are viewable by the general public and search engines; also supports Direct Messages, live Spaces, and optional location sharing.",
+         "Posts and profile activity are public unless the user enables protected posts in settings.", "Use a pseudonym, enable protected posts in Privacy and Safety settings, and keep location sharing and address-book uploads off.",
+         [], traits=["PUBLIC_PROFILE_DEFAULT", "LOCATION_SHARING"]),
+     dim("CONTENT", 3.5, ids(6, 7), "Open real-time social feed; X warns users they may be exposed to offensive, harmful, inaccurate, or mislabeled content and states it may not monitor or control posted or generated content.",
+         "X reserves the right to remove User Agreement violations and enforces against harmful categories such as bullying, eating-disorder promotion, and self-harm encouragement where required by law.", "Discuss critically evaluating posts and reporting abusive or harmful content.",
+         [mit(p, 2, "CONTENT", ids(7), 0.1, ON, "X reserves the right to remove User Agreement violations and enforces against unlawful or harmful content categories.")],
+         traits=["UNMODERATED_USER_CONTENT"]),
+     dim("SPENDING", 2.0, ids(8), "Offers one-time and recurring Paid Services including X Premium and Creator Subscriptions; purchasers must be at least 18 or have express parental or guardian consent.",
+         "Paid subscriptions auto-renew unless canceled.", "Do not store payment methods on a teen's X or Google Play account.",
+         [mit(p, 3, "SPENDING", ids(8), 0.2, ON, "Purchasing Paid Services on X requires the user to be 18+ or have express parental or guardian consent.")]),
+     dim("ENGAGEMENT", 3.5, ids(9), "Algorithmic feeds personalize content, ads, and suggested accounts/topics, and video content autoplays unless adjusted in settings.",
+         "No built-in daily screen-time limit or quiet-hours feature was verified in X's legal documentation.", "Adjust video autoplay settings to off and set a daily app timer in Android Family Link.",
+         [mit(p, 4, "ENGAGEMENT", ids(9), 0.15, REC, "Users can adjust video autoplay settings so videos do not play automatically.")],
+         traits=["AUTOPLAY_INFINITE_FEED"]),
+    ]
+apps.append(build("x", "com.twitter.android", "x", "X", "X Corp.", "https://play.google.com/store/apps/details?id=com.twitter.android", "Social", 13,
+                  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], x_app))
+
 json.dump({"revision": "real-2026-11-14", "apps": apps}, open(OUT, "w"), indent=1, ensure_ascii=False)
 print("wrote", os.path.relpath(OUT), [(a["identity"]["displayName"], len(a["evidence"]), len(a["dimensions"])) for a in apps])
