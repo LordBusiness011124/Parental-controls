@@ -6,9 +6,9 @@ Branch: `catalog-expansion`
 ## Overview
 
 - **Existing apps repaired and re-verified (6):** TikTok, Roblox, Instagram, Discord, Duolingo, WhatsApp
-- **New apps researched, machine-verified, and added (11):** YouTube, YouTube Kids, Snapchat, Spotify, Netflix, Clash Royale, Minecraft, Pinterest, Telegram, Candy Crush Saga, Google Classroom
-- **Total apps in `real_catalog.json`:** 17 (13 scored with all 6 dimensions evidenced; 4 unscored with incomplete dimension coverage: WhatsApp, Telegram, Candy Crush Saga, Google Classroom)
-- **Total verified claims in `real_catalog.json`:** 218 (`100% VERIFIED` by `curation/verify_quotes.py` using the default `FamilyAppCheck-evidence-verifier/0.1 (read-only quote check)` user agent, with the sole noted exception of Duolingo's pre-existing base research file preserved per Section 6B)
+- **New apps researched, machine-verified, and added (20):** YouTube, YouTube Kids, Snapchat, Spotify, Netflix, Clash Royale, Minecraft, Pinterest, Telegram, Candy Crush Saga, Google Classroom, Signal, Reddit, X, Pokémon GO, Among Us, Kahoot!, Subway Surfers, BeReal, Zoom
+- **Total apps in `real_catalog.json`:** 26 (18 scored with all 6 dimensions evidenced; 8 unscored with incomplete dimension coverage: WhatsApp, Telegram, Candy Crush Saga, Google Classroom, Among Us, Kahoot!, Subway Surfers, Zoom)
+- **Total verified claims in `real_catalog.json`:** 310 (`100% VERIFIED` by `curation/verify_quotes.py` using the default `FamilyAppCheck-evidence-verifier/0.1 (read-only quote check)` user agent, with the sole noted exception of Duolingo's pre-existing base research file preserved per Section 6B)
 
 ---
 
@@ -243,6 +243,120 @@ Branch: `catalog-expansion`
   - `SPENDING` (`baseSeverity = 0.5`, claims `classroom-1`, `classroom-9`): Mitigation `classroom-m6` (`0.30`, `APP_DEFAULT_ON`, based on `classroom-1`, `classroom-9` no ads and disabled YouTube purchase features on K-12 under-18 accounts).
 - **Conflicts, surprises, or human checks:** None.
 
+### Signal (`org.thoughtcrime.securesms`) - added
+- **Verified claims:** 13 (`signal-0` through `signal-12`)   **Dropped:** 0 (`support.signal.org` returned HTTP 403, so all 13 claims were sourced from `signal.org/legal/`, `signal.org/donate/`, and `signal.org/blog/*`)
+- **Dimensions assessed:** `PRIVACY`, `SECURITY`, `STRANGER_CONTACT`, `CONTENT`, `SPENDING`, `ENGAGEMENT` (plus `MINIMUM_AGE`: 13 per `signal-0`)   **Dimensions left out:** None
+- **Scored?** Yes (all 6 dimensions have verified evidence)
+- **Judgment calls (severity, traits, mitigations) and claim IDs:**
+  - `PRIVACY` (`baseSeverity = 1.5`, claims `signal-1`, `signal-2`): Mitigations `signal-m1` (`0.35`, `APP_DEFAULT_ON`, `signal-1` never sells/monetizes data) and `signal-m2` (`0.25`, `APP_DEFAULT_ON`, `signal-2` hides phone numbers by default from non-contacts).
+  - `SECURITY` (`baseSeverity = 1.5`, claims `signal-3`, `signal-4`): Mitigations `signal-m3` (`0.30`, `APP_DEFAULT_ON`, `signal-3` default E2EE) and `signal-m4` (`0.15`, `RECOMMENDED_NOT_VERIFIED`, `signal-4` Registration Lock PIN).
+  - `STRANGER_CONTACT` (`baseSeverity = 2.5`, claims `signal-5`, `signal-6`, `signal-7`): Mitigations `signal-m5` (`0.30`, `APP_DEFAULT_ON`, `signal-6`, `signal-7` message requests hold unknown chats and block call ringing) and `signal-m6` (`0.20`, `RECOMMENDED_NOT_VERIFIED`, `signal-5` disable phone-number lookup).
+  - `CONTENT` (`baseSeverity = 2.5`, claim `signal-8`): End-to-end encryption prevents platform content scanning.
+  - `SPENDING` (`baseSeverity = 1.0`, claims `signal-9`, `signal-10`): Mitigation `signal-m7` (`0.30`, `APP_DEFAULT_ON`, `signal-9` nonprofit with no ads; optional donations and optional US$1.99/mo extended media backup).
+  - `ENGAGEMENT` (`baseSeverity = 1.5`, claims `signal-11`, `signal-12`): Mitigations `signal-m8` (`0.25`, `APP_DEFAULT_ON`, `signal-11` no public amplification feed) and `signal-m9` (`0.20`, `RECOMMENDED_NOT_VERIFIED`, `signal-12` opt out of Stories).
+- **Conflicts, surprises, or human checks:** None.
+
+### Reddit (`com.reddit.frontpage`) - added
+- **Verified claims:** 11 (`reddit-0` through `reddit-10`)   **Dropped:** 0 (`www.reddit.com/policies/privacy-policy` and `support.reddithelp.com` block automated clients, so all 11 claims were sourced from `redditinc.com/privacy`, `redditinc.com/policies/*`, and `redditinc.com/news/*`)
+- **Dimensions assessed:** `PRIVACY`, `SECURITY`, `STRANGER_CONTACT`, `CONTENT`, `SPENDING`, `ENGAGEMENT` (plus `MINIMUM_AGE`: 13 per `reddit-0`, 18+ for mature content)   **Dimensions left out:** None
+- **Scored?** Yes (all 6 dimensions have verified evidence)
+- **Judgment calls (severity, traits, mitigations) and claim IDs:**
+  - `PRIVACY` (`baseSeverity = 2.5`, claims `reddit-1`, `reddit-2`): Mitigations `reddit-m1` (`0.30`, `APP_DEFAULT_ON`, `reddit-1`, `reddit-2` strips media metadata, no real name required) and `reddit-m2` (`0.15`, `RECOMMENDED_NOT_VERIFIED`, `reddit-2` Anonymous Browsing mode).
+  - `SECURITY` (`baseSeverity = 2.5`, claims `reddit-3`, `reddit-4`): Covers February 2023 employee phishing incident (`reddit-3`, `RESOLVED`) and 2FA (`reddit-m3`, `0.15`, `RECOMMENDED_NOT_VERIFIED`, `reddit-4`).
+  - `STRANGER_CONTACT` (`baseSeverity = 3.5`, claims `reddit-5`, `reddit-6`, trait `PUBLIC_PROFILE_DEFAULT`): Mitigation `reddit-m4` (`0.20`, `RECOMMENDED_NOT_VERIFIED`, `reddit-5` hiding public post/comment history on profile).
+  - `CONTENT` (`baseSeverity = 3.5`, claims `reddit-0`, `reddit-7`, `reddit-8`): Mitigations `reddit-m5` (`0.20`, `APP_DEFAULT_ON`, `UNDER_13`/`AGE_13_15`/`AGE_16_17`, `reddit-0`, `reddit-7` 18+ mature content rule) and `reddit-m6` (`0.15`, `APP_DEFAULT_ON`, `reddit-8` automated + human safety moderation).
+  - `SPENDING` (`baseSeverity = 2.0`, claim `reddit-9`): Non-refundable Reddit Premium and digital goods (`reddit-9`).
+  - `ENGAGEMENT` (`baseSeverity = 3.0`, claim `reddit-10`, trait `AUTOPLAY_INFINITE_FEED`): Mitigation `reddit-m7` (`0.15`, `RECOMMENDED_NOT_VERIFIED`, `reddit-10` switching from 'For You' to 'Following' feed).
+- **Conflicts, surprises, or human checks:** None.
+
+### X (`com.twitter.android`) - added
+- **Verified claims:** 10 (`x-0` through `x-9`)   **Dropped:** 0 (`help.x.com` returns HTTP 403, so all 10 claims were sourced from `x.com/en/privacy`, `x.com/en/tos`, and `legal.x.com/en/purchaser-terms`)
+- **Dimensions assessed:** `PRIVACY`, `SECURITY`, `STRANGER_CONTACT`, `CONTENT`, `SPENDING`, `ENGAGEMENT` (plus `MINIMUM_AGE`: 13 per `x-0`)   **Dimensions left out:** None
+- **Scored?** Yes (all 6 dimensions have verified evidence)
+- **Judgment calls (severity, traits, mitigations) and claim IDs:**
+  - `PRIVACY` (`baseSeverity = 3.5`, claims `x-1`, `x-2`): Collects usage/device/location data, trains AI/ML models on collected/public info, and shares with third-party collaborators unless opted out.
+  - `SECURITY` (`baseSeverity = 2.0`, claim `x-3`): Mitigation `x-m1` (`0.15`, `RECOMMENDED_NOT_VERIFIED`, `x-3` 2FA via authenticator app or security key).
+  - `STRANGER_CONTACT` (`baseSeverity = 4.0`, claims `x-4`, `x-5`, traits `PUBLIC_PROFILE_DEFAULT`, `LOCATION_SHARING`): Public platform by default with optional location sharing and DMs.
+  - `CONTENT` (`baseSeverity = 3.5`, claims `x-6`, `x-7`, trait `UNMODERATED_USER_CONTENT`): X warns users may see offensive/harmful content (`x-6`); mitigation `x-m2` (`0.10`, `APP_DEFAULT_ON`, `x-7` enforcement against User Agreement violations and regulated harmful categories).
+  - `SPENDING` (`baseSeverity = 2.0`, claim `x-8`): Mitigation `x-m3` (`0.20`, `APP_DEFAULT_ON`, `x-8` Paid Services require 18+ or express parental consent).
+  - `ENGAGEMENT` (`baseSeverity = 3.5`, claim `x-9`, trait `AUTOPLAY_INFINITE_FEED`): Mitigation `x-m4` (`0.15`, `RECOMMENDED_NOT_VERIFIED`, `x-9` disabling video autoplay).
+- **Conflicts, surprises, or human checks:** None.
+
+### Pokémon GO (`com.nianticlabs.pokemongo`) - added
+- **Verified claims:** 10 (`pokemongo-0` through `pokemongo-9`)   **Dropped:** 0
+- **Dimensions assessed:** `PRIVACY`, `SECURITY`, `STRANGER_CONTACT`, `CONTENT`, `SPENDING`, `ENGAGEMENT` (`minimumAge = None`; all ages welcome with Kids @ Scopely Explore / Pokémon Trainer Club required under 13)   **Dimensions left out:** None
+- **Scored?** Yes (all 6 dimensions have verified evidence from `nianticlabs.com`)
+- **Judgment calls (severity, traits, mitigations) and claim IDs:**
+  - `PRIVACY` (`baseSeverity = 3.0`, claims `pokemongo-1`, `pokemongo-2`, trait `LOCATION_SHARING`): Mitigation `pokemongo-m1` (`0.30`, `APP_DEFAULT_ON`, `UNDER_13`, `pokemongo-2` disabling sponsored content and third-party sponsor sharing for child accounts).
+  - `SECURITY` (`baseSeverity = 2.0`, claims `pokemongo-0`, `pokemongo-3`): Mitigation `pokemongo-m2` (`0.20`, `APP_DEFAULT_ON`, `UNDER_13`, `pokemongo-3` ESRB Privacy Certified / kidSAFE parental consent portal).
+  - `STRANGER_CONTACT` (`baseSeverity = 3.0`, claims `pokemongo-4`, `pokemongo-5`): Mitigation `pokemongo-m3` (`0.35`, `APP_DEFAULT_ON`, `UNDER_13`, `pokemongo-4` disabling in-game chat, forums, and Campfire for child accounts).
+  - `CONTENT` (`baseSeverity = 2.0`, claim `pokemongo-6`): Mitigation `pokemongo-m4` (`0.20`, `APP_DEFAULT_ON`, `pokemongo-6` Player Guidelines against harassment/stalking).
+  - `SPENDING` (`baseSeverity = 3.0`, claim `pokemongo-7`): In-app purchases $0.99–$99.99 (`pokemongo-7`).
+  - `ENGAGEMENT` (`baseSeverity = 2.5`, claims `pokemongo-8`, `pokemongo-9`): Mitigation `pokemongo-m5` (`0.15`, `APP_DEFAULT_ON`, `pokemongo-8` automatic driving-speed lockout).
+- **Conflicts, surprises, or human checks:** None.
+
+### Among Us (`com.innersloth.spacemafia`) - added
+- **Verified claims:** 9 (`amongus-0` through `amongus-8`)   **Dropped:** 0
+- **Dimensions assessed:** `PRIVACY`, `SECURITY`, `STRANGER_CONTACT`, `CONTENT`, `SPENDING` (`minimumAge = None`; Child Users under 13 US / 13–16 EU require Kids Web Services parental consent)   **Dimensions left out:** `ENGAGEMENT` (Innersloth's Privacy Policy, Terms of Use, and FAQ contain no claims on engagement mechanics or screen-time limits; left unassessed per Rule 7)
+- **Scored?** No (5 of 6 dimensions evidenced; `ENGAGEMENT` is unassessed so the app shows "Insufficient evidence")
+- **Judgment calls (severity, traits, mitigations) and claim IDs:**
+  - `PRIVACY` (`baseSeverity = 1.5`, claims `amongus-1`, `amongus-2`): Mitigation `amongus-m1` (`0.35`, `APP_DEFAULT_ON`, `amongus-1`, `amongus-2` no targeted-ad selling/sharing and KWS parental consent).
+  - `SECURITY` (`baseSeverity = 2.0`, claim `amongus-3`): DTLS/TLS 1.2+/HTTPS encryption and salted SHA-256 hashing (`amongus-3`).
+  - `STRANGER_CONTACT` (`baseSeverity = 3.0`, claims `amongus-4`, `amongus-5`, `amongus-6`): Mitigations `amongus-m2` (`0.35`, `APP_DEFAULT_ON`, `UNDER_13`, `amongus-4`, `amongus-5` Quick-Chat Mode and randomized usernames for Child Users) and `amongus-m3` (`0.10`, `APP_DEFAULT_ON`, `amongus-6` in-game Kick Menu reporting).
+  - `CONTENT` (`baseSeverity = 2.5`, claim `amongus-7`): Terms of Use content prohibitions (`amongus-7`).
+  - `SPENDING` (`baseSeverity = 2.0`, claim `amongus-8`): App-store billed in-game purchases (`amongus-8`).
+- **Conflicts, surprises, or human checks:** None.
+
+### Kahoot! (`no.mobitroll.kahoot.android`) - added
+- **Verified claims:** 9 (`kahoot-0` through `kahoot-8`)   **Dropped:** 0
+- **Dimensions assessed:** `PRIVACY`, `SECURITY`, `STRANGER_CONTACT`, `CONTENT`, `SPENDING` (`minimumAge = None`)   **Dimensions left out:** `ENGAGEMENT` (Kahoot! Trust Center docs contain no claims on engagement mechanics or screen-time limits; left unassessed per Rule 7)
+- **Scored?** No (5 of 6 dimensions evidenced; `ENGAGEMENT` is unassessed so the app shows "Insufficient evidence")
+- **Judgment calls (severity, traits, mitigations) and claim IDs:**
+  - `PRIVACY` (`baseSeverity = 1.5`, claims `kahoot-0`, `kahoot-1`): Mitigations `kahoot-m1` (`0.30`, `APP_DEFAULT_ON`, `kahoot-0` no third-party/targeted ads) and `kahoot-m2` (`0.25`, `APP_DEFAULT_ON`, `UNDER_13`, `kahoot-1` permanent alteration of child email addresses to password-reminder-only).
+  - `SECURITY` (`baseSeverity = 1.5`, claim `kahoot-2`): Internal MFA, need-to-know, and admin access controls (`kahoot-2`).
+  - `STRANGER_CONTACT` (`baseSeverity = 1.5`, claims `kahoot-3`, `kahoot-4`): Mitigation `kahoot-m3` (`0.30`, `APP_DEFAULT_ON`, `kahoot-3`, `kahoot-4` private-by-default quizzes and ban on soliciting personal info).
+  - `CONTENT` (`baseSeverity = 2.0`, claims `kahoot-5`, `kahoot-6`): Mitigation `kahoot-m4` (`0.25`, `APP_DEFAULT_ON`, `kahoot-5`, `kahoot-6` automated filtering and age-based recommender controls).
+  - `SPENDING` (`baseSeverity = 2.0`, claims `kahoot-7`, `kahoot-8`): Mitigation `kahoot-m5` (`0.20`, `APP_DEFAULT_ON`, `UNDER_13` & `AGE_13_15`, `kahoot-8` banning commercial purchase appeals to under-13 US / under-16 ROW audiences).
+- **Conflicts, surprises, or human checks:** None.
+
+### Subway Surfers (`com.kiloo.subwaysurf`) - added
+- **Verified claims:** 8 (`subwaysurfers-0` through `subwaysurfers-7`)   **Dropped:** 0
+- **Dimensions assessed:** `PRIVACY`, `SECURITY`, `STRANGER_CONTACT`, `CONTENT`, `SPENDING` (`minimumAge = None`; in-game age gate used, TOS requires 13+ or 16+ in certain EU jurisdictions)   **Dimensions left out:** `ENGAGEMENT` (SYBO's static legal documentation contains no claims on engagement mechanics or screen-time limits; left unassessed per Rule 7)
+- **Scored?** No (5 of 6 dimensions evidenced; `ENGAGEMENT` is unassessed so the app shows "Insufficient evidence")
+- **Judgment calls (severity, traits, mitigations) and claim IDs:**
+  - `PRIVACY` (`baseSeverity = 2.0`, claims `subwaysurfers-1`, `subwaysurfers-2`): Mitigation `subwaysurfers-m1` (`0.35`, `APP_DEFAULT_ON`, `UNDER_13` & `AGE_13_15`, `subwaysurfers-1`, `subwaysurfers-2` no targeted ads under 16 and no location more granular than city level without consent).
+  - `SECURITY` (`baseSeverity = 2.0`, claim `subwaysurfers-3`): Encryption and pseudonymization safeguards (`subwaysurfers-3`).
+  - `STRANGER_CONTACT` (`baseSeverity = 1.5`, claim `subwaysurfers-4`): Optional Display Name on leaderboards and optional Facebook linking (`subwaysurfers-4`).
+  - `CONTENT` (`baseSeverity = 1.5`, claim `subwaysurfers-5`): TOS conduct prohibitions (`subwaysurfers-5`).
+  - `SPENDING` (`baseSeverity = 3.0`, claims `subwaysurfers-6`, `subwaysurfers-7`): Virtual Goods/Currency via real money or rewarded ads (`subwaysurfers-6`, `subwaysurfers-7`).
+- **Conflicts, surprises, or human checks:** None.
+
+### BeReal (`com.bereal.ft`) - added
+- **Verified claims:** 12 (`bereal-0` through `bereal-11`)   **Dropped:** 0
+- **Dimensions assessed:** `PRIVACY`, `SECURITY`, `STRANGER_CONTACT`, `CONTENT`, `SPENDING`, `ENGAGEMENT` (plus `MINIMUM_AGE`: 13 per `bereal-0`)   **Dimensions left out:** None
+- **Scored?** Yes (all 6 dimensions have verified evidence from `bereal.com`)
+- **Judgment calls (severity, traits, mitigations) and claim IDs:**
+  - `PRIVACY` (`baseSeverity = 2.5`, claims `bereal-1`, `bereal-2`, `bereal-3`, trait `LOCATION_SHARING`): Mitigations `bereal-m1` (`0.30`, `APP_DEFAULT_ON`, `UNDER_13`/`AGE_13_15`/`AGE_16_17`, `bereal-2` no targeted ads/profiling under 18) and `bereal-m2` (`0.15`, `APP_DEFAULT_ON`, `UNDER_13`/`AGE_13_15`/`AGE_16_17`, `bereal-1` approximate city-level location default for minors).
+  - `SECURITY` (`baseSeverity = 2.0`, claim `bereal-4`): Phone-number SMS verification and security alerts (`bereal-4`).
+  - `STRANGER_CONTACT` (`baseSeverity = 2.0`, claims `bereal-5`, `bereal-6`): Mitigation `bereal-m3` (`0.35`, `APP_DEFAULT_ON`, `UNDER_13`/`AGE_13_15`/`AGE_16_17`, `bereal-5` private minor accounts with no public profile).
+  - `CONTENT` (`baseSeverity = 2.5`, claim `bereal-7`): Mitigation `bereal-m4` (`0.25`, `APP_DEFAULT_ON`, `bereal-7` automated upload classifiers and 24/7 human moderation prioritizing young-user reports).
+  - `SPENDING` (`baseSeverity = 1.5`, claims `bereal-8`, `bereal-9`): Documents the conflict between `bereal.com/child-safety` ("no in-app purchases") and `bereal.com/en/terms` (US "No Ads" paid subscription).
+  - `ENGAGEMENT` (`baseSeverity = 2.5`, claims `bereal-10`, `bereal-11`): Mitigation `bereal-m5` (`0.20`, `APP_DEFAULT_ON`, `bereal-11` one daily prompt with no endless feed).
+- **Conflicts, surprises, or human checks:**
+  - **Source conflict:** `bereal.com/child-safety` states there are no in-app purchases or premium tiers, whereas the September 2026 Terms of Service (`bereal.com/en/terms`) document a US "No Ads" paid subscription. Both are cited neutrally in `SPENDING`.
+
+### Zoom (`us.zoom.videomeetings`) - added
+- **Verified claims:** 9 (`zoom-0` through `zoom-8`)   **Dropped:** 0
+- **Dimensions assessed:** `PRIVACY`, `SECURITY`, `STRANGER_CONTACT`, `CONTENT`, `SPENDING` (plus `MINIMUM_AGE`: 16 per `zoom-0` unless via K-12 school subscriber)   **Dimensions left out:** `ENGAGEMENT` (Zoom's official documentation contains no claims on engagement mechanics or screen-time limits; left unassessed per Rule 7)
+- **Scored?** No (5 of 6 dimensions evidenced; `ENGAGEMENT` is unassessed so the app shows "Insufficient evidence")
+- **Judgment calls (severity, traits, mitigations) and claim IDs:**
+  - `PRIVACY` (`baseSeverity = 2.0`, claims `zoom-1`, `zoom-2`): Mitigation `zoom-m1` (`0.30`, `APP_DEFAULT_ON`, `zoom-1`, `zoom-2` no marketing use of meeting/messaging content and no public personal info on educational accounts).
+  - `SECURITY` (`baseSeverity = 2.0`, claim `zoom-3`): Mitigation `zoom-m2` (`0.15`, `RECOMMENDED_NOT_VERIFIED`, `zoom-3` MFA and encryption safeguards).
+  - `STRANGER_CONTACT` (`baseSeverity = 2.0`, claims `zoom-4`, `zoom-5`): Mitigation `zoom-m3` (`0.25`, `APP_DEFAULT_ON`, `zoom-5` no pre-installed third-party apps on educational accounts without school approval).
+  - `CONTENT` (`baseSeverity = 2.0`, claims `zoom-6`, `zoom-7`): Mitigation `zoom-m4` (`0.25`, `APP_DEFAULT_ON`, `zoom-6`, `zoom-7` Acceptable Use rules and automated scanning of educational chat files, virtual backgrounds, and profile images).
+  - `SPENDING` (`baseSeverity = 1.5`, claim `zoom-8`): Non-cancelable/non-refundable paid subscription terms (`zoom-8`).
+- **Conflicts, surprises, or human checks:** None.
+
 ---
 
 ## Blocked, JS-Only, and Uncompressed-Gzip Sites Encountered
@@ -260,15 +374,17 @@ Per Rule 3, no user-agent spoofing, proxies, or headless browsers were used. Whe
 | `ico.org.uk/*` | Returns HTTP 403 Forbidden | Did not use ICO URLs. |
 | `policy.pinterest.com/*` | Returns raw gzip-compressed bytes even when `Accept-Encoding` is omitted (`verify_quotes.py` does not pass `--compressed`) | Used `help.pinterest.com/en/article/*` which serves uncompressed UTF-8 HTML. |
 | `www.twitch.tv/p/en/legal/*` and `safety.twitch.tv/*` | `www.twitch.tv/p/en/legal/*` returns raw gzip bytes without `Accept-Encoding`; `safety.twitch.tv` returns a 67-byte JS shell | Skipped Twitch per Section 6A ("skip any whose primary sources cannot be fetched and verified"). |
-| `www.reddit.com/policies/*` | Returns a 6-byte body (`"reddit"`) to non-browser clients | Skipped Reddit per Section 6A. |
-| `help.x.com/*` | Returns HTTP 403 Forbidden | Skipped X (Twitter) per Section 6A. |
+| `www.reddit.com/policies/*` and `support.reddithelp.com/*` | `www.reddit.com/policies/*` returns a 6-byte body (`"reddit"`); `support.reddithelp.com/*` returns HTTP 403 | Used fetchable `redditinc.com/privacy`, `redditinc.com/policies/*`, and `redditinc.com/news/*` pages for Reddit. |
+| `help.x.com/*` | Returns HTTP 403 Forbidden | Used fetchable `x.com/en/privacy`, `x.com/en/tos`, and `legal.x.com/en/purchaser-terms` for X. |
+| `support.signal.org/*` | Returns HTTP 403 Forbidden | Used fetchable `signal.org/legal/`, `signal.org/donate/`, and `signal.org/blog/*` for Signal. |
+| `genshin.hoyoverse.com/*` | Returns a 61-byte JS shell | Skipped Genshin Impact. |
 | `www.khanacademy.org/*` | Returns a 12-byte body to `curl` | Skipped Khan Academy per Section 6A. |
 
 ---
 
 ## Things Chosen Not to Do & Observations for the Owner
 
-1. **Skipped backlog apps whose primary sources block honest fetching (`Reddit`, `Twitch`, `X`, `Khan Academy`)** and deferred `Signal` after completing 11 new apps (within the 8–12 target batch) across 6 categories (`Video`, `Social`, `Music & Audio`, `Games`, `Messaging`, `Education`).
-2. **Did not pad missing `ENGAGEMENT` dimensions on `Telegram`, `Candy Crush Saga`, or `Google Classroom`, nor missing dimensions on `WhatsApp`:** Where official fetchable documentation did not contain verified engagement claims, the dimension was omitted so `ScoreEngine` returns `score = null` ("Insufficient evidence") as designed.
+1. **Skipped backlog apps whose primary sources block honest fetching (`Twitch`, `Khan Academy`, `Genshin Impact`)** while resolving `Signal`, `Reddit`, and `X` via their fetchable corporate/legal domains (`signal.org`, `redditinc.com`, `x.com`, `legal.x.com`).
+2. **Did not pad missing `ENGAGEMENT` dimensions on `Telegram`, `Candy Crush Saga`, `Google Classroom`, `Among Us`, `Kahoot!`, `Subway Surfers`, or `Zoom`, nor missing dimensions on `WhatsApp`:** Where official fetchable documentation did not contain verified engagement claims, the dimension was omitted so `ScoreEngine` returns `score = null` ("Insufficient evidence") as designed.
 3. **Code/script observation (`verify_quotes.py` and gzip responses):** `curation/verify_quotes.py` invokes `curl -sL -m 25 -A <UA> <url>` without `--compressed`. Most servers send uncompressed HTML when `Accept-Encoding` is absent, but Fastly/Cloudfront CDNs on `policy.pinterest.com` and `www.twitch.tv/p/en/legal/*` return raw gzip streams regardless. If the owner wishes to verify those domains in a future batch, adding `--compressed` to the `curl` invocation in `curation/verify_quotes.py` is a safe, standard HTTP flag (we did not modify `verify_quotes.py` in this branch).
-4. **Catalog test updates (`RealCatalogTest.kt`):** Updated `RealCatalogTest.kt` `now` and date bounds to `2026-11-15` (matching the re-verification date), added the 8 newly scored apps to `onlyFullyEvidencedAppsAreScored`, and added `Telegram`, `Candy Crush Saga`, and `Google Classroom` alongside `WhatsApp` in the unscored assertion list.
+4. **Catalog test updates (`RealCatalogTest.kt`):** Updated `RealCatalogTest.kt` `now` and date bounds to `2026-11-15` (matching the re-verification date), added all newly scored apps to `onlyFullyEvidencedAppsAreScored`, and added all newly unscored apps alongside `WhatsApp` in the unscored assertion list.
