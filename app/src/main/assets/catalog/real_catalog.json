@@ -8583,6 +8583,265 @@
    ],
    "reviewThemes": [],
    "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
+  },
+  {
+   "identity": {
+    "packageName": "us.zoom.videomeetings",
+    "developer": "Zoom Communications",
+    "displayName": "Zoom",
+    "storeUrl": "https://play.google.com/store/apps/details?id=us.zoom.videomeetings"
+   },
+   "category": "Communication",
+   "minimumAge": 16,
+   "isDemo": false,
+   "evidence": [
+    {
+     "id": "zoom-0",
+     "packageName": "us.zoom.videomeetings",
+     "claimType": "MINIMUM_AGE",
+     "claim": "Zoom is not intended for individuals under 16 years old unless used through a school subscriber using Zoom for Education (K-12).",
+     "sourceUrl": "https://www.zoom.com/en/trust/terms/",
+     "sourceTitle": "Zoom Terms of Service | Zoom",
+     "publisher": "Zoom Communications, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Zoom is not intended for use by individuals under the age of sixteen (16) years old, unless it is through a school subscriber (as defined in the Zoom Services Description ) using Zoom for Education (K-12).",
+     "publishedAt": "2023-08-11"
+    },
+    {
+     "id": "zoom-1",
+     "packageName": "us.zoom.videomeetings",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "Zoom states it does not use meeting, webinar, or messaging content for marketing or promotions, though website and app interactions may involve advertising and analytics services subject to opt-out.",
+     "sourceUrl": "https://explore.zoom.us/en/privacy/",
+     "sourceTitle": "Zoom Privacy Statement | Zoom",
+     "publisher": "Zoom Communications, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Zoom does not use meeting, webinar, or messaging content, or any content generated or shared as part of other collaborative features for any marketing or promotions",
+     "publishedAt": "2026-09-17"
+    },
+    {
+     "id": "zoom-2",
+     "packageName": "us.zoom.videomeetings",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "On Zoom for Education accounts, Zoom does not enable children to make personal information publicly available and requires school consent before installing third-party apps.",
+     "sourceUrl": "https://www.zoom.com/en/trust/schools-privacy-statement/",
+     "sourceTitle": "Children's Educational Privacy Statement",
+     "publisher": "Zoom Communications, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Zoom does not enable children to make personal information publicly available through the use of Zoom Products.",
+     "publishedAt": "2025-09-01"
+    },
+    {
+     "id": "zoom-3",
+     "packageName": "us.zoom.videomeetings",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Zoom's Trust Center states that its platform uses advanced encryption, multi-factor authentication, and data protection measures to safeguard user information.",
+     "sourceUrl": "https://www.zoom.com/en/trust/",
+     "sourceTitle": "Zoom Trust Center",
+     "publisher": "Zoom Communications, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Our infrastructure, platform, and processes are designed to keep you safe from evolving threats. From advanced encryption and multi-factor authentication to robust data protection measures"
+    },
+    {
+     "id": "zoom-4",
+     "packageName": "us.zoom.videomeetings",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "In school meetings or webinars, teachers, hosts, and other participants may see students' email, display name, profile picture, and shared messages or files depending on school settings.",
+     "sourceUrl": "https://www.zoom.com/en/trust/schools-privacy-statement/",
+     "sourceTitle": "Children's Educational Privacy Statement",
+     "publisher": "Zoom Communications, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Teachers, hosts and other participants in a classroom or meeting may be able to see students' email, display name, and profile picture, as well as content and information shared by students during a meeting or webinar.",
+     "publishedAt": "2025-09-01"
+    },
+    {
+     "id": "zoom-5",
+     "packageName": "us.zoom.videomeetings",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Zoom does not pre-install third-party apps on educational accounts, and third-party apps cannot access student data unless specifically approved by the school.",
+     "sourceUrl": "https://www.zoom.com/en/trust/schools-privacy-statement/",
+     "sourceTitle": "Children's Educational Privacy Statement",
+     "publisher": "Zoom Communications, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Zoom does not pre-install any apps on educational accounts, and apps will not be able to access personal information from students receiving educational services on Zoom Products unless the school or educational organization chooses to approve a specific app.",
+     "publishedAt": "2025-09-01"
+    },
+    {
+     "id": "zoom-6",
+     "packageName": "us.zoom.videomeetings",
+     "claimType": "CONTENT_POLICY",
+     "claim": "Zoom's Acceptable Use Guidelines prohibit violent threats, hateful conduct, harassment, and abusive speech, and violations can result in permanent suspension.",
+     "sourceUrl": "https://www.zoom.com/en/trust/acceptable-use-guidelines/",
+     "sourceTitle": "Zoom Acceptable Use Guidelines",
+     "publisher": "Zoom Communications, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "We also believe that hateful or abusive speech, including the use of profanity to harass or abuse, has no place on Zoom. Please see our Violent Threats Policy for more information. If you are found to have violated this policy, you will be permanently suspended from Zoom."
+    },
+    {
+     "id": "zoom-7",
+     "packageName": "us.zoom.videomeetings",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Zoom uses automated tools to scan virtual backgrounds, profile images, and files exchanged in educational chat for policy violations.",
+     "sourceUrl": "https://www.zoom.com/en/trust/schools-privacy-statement/",
+     "sourceTitle": "Children's Educational Privacy Statement",
+     "publisher": "Zoom Communications, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Zoom uses advanced tools to automatically scan content such as virtual backgrounds, profile images, and files uploaded or exchanged through chat, for the purpose of detecting and preventing violations",
+     "publishedAt": "2025-09-01"
+    },
+    {
+     "id": "zoom-8",
+     "packageName": "us.zoom.videomeetings",
+     "claimType": "MONETIZATION",
+     "claim": "Zoom offers recurring paid subscription plans where all charges are final, non-cancelable during the subscription term, and non-refundable unless required by law.",
+     "sourceUrl": "https://www.zoom.com/en/trust/terms/",
+     "sourceTitle": "Zoom Terms of Service | Zoom",
+     "publisher": "Zoom Communications, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "You agree that all payments are non-cancelable for the initial subscription term or the then-current renewal term, as applicable, and are final and non-refundable, unless otherwise agreed to by Zoom, required by law, or set forth in your Order Form.",
+     "publishedAt": "2023-08-11"
+    }
+   ],
+   "dimensions": [
+    {
+     "dimension": "PRIVACY",
+     "baseSeverity": 2.0,
+     "traits": [],
+     "evidenceIds": [
+      "zoom-1",
+      "zoom-2"
+     ],
+     "concern": "Does not use meeting, webinar, or messaging content for marketing or promotions; on Zoom for Education (K-12) accounts, students cannot make personal information public and school-installed third-party apps require parental consent for under-13s.",
+     "remainingRisk": "Standard consumer website and app interactions may involve advertising and analytics services unless opted out.",
+     "parentAction": "Use a school-managed Zoom for Education account for schoolwork and opt out of targeted advertising on personal accounts.",
+     "mitigations": [
+      {
+       "id": "zoom-m1",
+       "dimension": "PRIVACY",
+       "evidenceIds": [
+        "zoom-1",
+        "zoom-2"
+       ],
+       "effectiveness": 0.3,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Zoom does not use meeting or messaging content for marketing and blocks public personal info on educational accounts."
+      }
+     ]
+    },
+    {
+     "dimension": "SECURITY",
+     "baseSeverity": 2.0,
+     "traits": [],
+     "evidenceIds": [
+      "zoom-3"
+     ],
+     "concern": "Zoom's Trust Center states its platform uses advanced encryption, multi-factor authentication, and data protection measures.",
+     "remainingRisk": "Only developer Trust Center documentation was verified; no independent Android client advisories were collected.",
+     "parentAction": "Use meeting passcodes/waiting rooms and enable multi-factor authentication on Zoom accounts.",
+     "mitigations": [
+      {
+       "id": "zoom-m2",
+       "dimension": "SECURITY",
+       "evidenceIds": [
+        "zoom-3"
+       ],
+       "effectiveness": 0.15,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Zoom supports multi-factor authentication and encryption safeguards."
+      }
+     ]
+    },
+    {
+     "dimension": "STRANGER_CONTACT",
+     "baseSeverity": 2.0,
+     "traits": [],
+     "evidenceIds": [
+      "zoom-4",
+      "zoom-5"
+     ],
+     "concern": "Video meetings and webinars expose participants' display names, emails, profile pictures, and shared messages/files to hosts and other meeting attendees.",
+     "remainingRisk": "Joining open or un-passcoded public meeting links can expose participants to uninvited attendees.",
+     "parentAction": "Join only trusted meeting links from school or family, and use a non-identifying display name when appropriate.",
+     "mitigations": [
+      {
+       "id": "zoom-m3",
+       "dimension": "STRANGER_CONTACT",
+       "evidenceIds": [
+        "zoom-5"
+       ],
+       "effectiveness": 0.25,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Zoom does not pre-install third-party apps on educational accounts without school approval."
+      }
+     ]
+    },
+    {
+     "dimension": "CONTENT",
+     "baseSeverity": 2.0,
+     "traits": [],
+     "evidenceIds": [
+      "zoom-6",
+      "zoom-7"
+     ],
+     "concern": "Acceptable Use Guidelines prohibit violent threats, hateful conduct, harassment, and abusive speech; automated tools scan virtual backgrounds, profile images, and chat files in educational accounts.",
+     "remainingRisk": "Live audio and video in meetings are not pre-screened before being seen by participants.",
+     "parentAction": "Report abusive meetings or participants and leave any meeting with inappropriate content.",
+     "mitigations": [
+      {
+       "id": "zoom-m4",
+       "dimension": "CONTENT",
+       "evidenceIds": [
+        "zoom-6",
+        "zoom-7"
+       ],
+       "effectiveness": 0.25,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Acceptable Use rules ban harassment and hate speech, and automated tools scan educational chat files, virtual backgrounds, and profile images."
+      }
+     ]
+    },
+    {
+     "dimension": "SPENDING",
+     "baseSeverity": 1.5,
+     "traits": [],
+     "evidenceIds": [
+      "zoom-8"
+     ],
+     "concern": "Offers recurring paid subscription plans where charges are non-cancelable during the term and non-refundable unless required by law.",
+     "remainingRisk": "Free basic accounts can join meetings without purchasing a paid subscription.",
+     "parentAction": "Keep teens on free or school-provided accounts without a stored payment method.",
+     "mitigations": []
+    }
+   ],
+   "reviewThemes": [],
+   "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
   }
  ]
 }

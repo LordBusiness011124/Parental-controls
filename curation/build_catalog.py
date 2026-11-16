@@ -686,5 +686,27 @@ def bereal(ids):
 apps.append(build("bereal", "com.bereal.ft", "bereal", "BeReal", "BeReal", "https://play.google.com/store/apps/details?id=com.bereal.ft", "Social", 13,
                   [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], bereal))
 
+# ---- Zoom: 5 of 6 dimensions covered from official Zoom Privacy Statement, Children's Educational Privacy Statement, Trust Center, Acceptable Use Guidelines, and Terms of Service. ENGAGEMENT is left unassessed because Zoom's official documentation contains no claims on engagement mechanics or screen-time controls. Minimum age 16 (unless via K-12 school subscriber); unscored.
+def zoom(ids):
+    p = "zoom"
+    return [
+     dim("PRIVACY", 2.0, ids(1, 2), "Does not use meeting, webinar, or messaging content for marketing or promotions; on Zoom for Education (K-12) accounts, students cannot make personal information public and school-installed third-party apps require parental consent for under-13s.",
+         "Standard consumer website and app interactions may involve advertising and analytics services unless opted out.", "Use a school-managed Zoom for Education account for schoolwork and opt out of targeted advertising on personal accounts.",
+         [mit(p, 1, "PRIVACY", ids(1, 2), 0.3, ON, "Zoom does not use meeting or messaging content for marketing and blocks public personal info on educational accounts.")]),
+     dim("SECURITY", 2.0, ids(3), "Zoom's Trust Center states its platform uses advanced encryption, multi-factor authentication, and data protection measures.",
+         "Only developer Trust Center documentation was verified; no independent Android client advisories were collected.", "Use meeting passcodes/waiting rooms and enable multi-factor authentication on Zoom accounts.",
+         [mit(p, 2, "SECURITY", ids(3), 0.15, REC, "Zoom supports multi-factor authentication and encryption safeguards.")]),
+     dim("STRANGER_CONTACT", 2.0, ids(4, 5), "Video meetings and webinars expose participants' display names, emails, profile pictures, and shared messages/files to hosts and other meeting attendees.",
+         "Joining open or un-passcoded public meeting links can expose participants to uninvited attendees.", "Join only trusted meeting links from school or family, and use a non-identifying display name when appropriate.",
+         [mit(p, 3, "STRANGER_CONTACT", ids(5), 0.25, ON, "Zoom does not pre-install third-party apps on educational accounts without school approval.")]),
+     dim("CONTENT", 2.0, ids(6, 7), "Acceptable Use Guidelines prohibit violent threats, hateful conduct, harassment, and abusive speech; automated tools scan virtual backgrounds, profile images, and chat files in educational accounts.",
+         "Live audio and video in meetings are not pre-screened before being seen by participants.", "Report abusive meetings or participants and leave any meeting with inappropriate content.",
+         [mit(p, 4, "CONTENT", ids(6, 7), 0.25, ON, "Acceptable Use rules ban harassment and hate speech, and automated tools scan educational chat files, virtual backgrounds, and profile images.")]),
+     dim("SPENDING", 1.5, ids(8), "Offers recurring paid subscription plans where charges are non-cancelable during the term and non-refundable unless required by law.",
+         "Free basic accounts can join meetings without purchasing a paid subscription.", "Keep teens on free or school-provided accounts without a stored payment method.", []),
+    ]
+apps.append(build("zoom", "us.zoom.videomeetings", "zoom", "Zoom", "Zoom Communications", "https://play.google.com/store/apps/details?id=us.zoom.videomeetings", "Communication", 16,
+                  [0, 1, 2, 3, 4, 5, 6, 7, 8], zoom))
+
 json.dump({"revision": "real-2026-11-14", "apps": apps}, open(OUT, "w"), indent=1, ensure_ascii=False)
 print("wrote", os.path.relpath(OUT), [(a["identity"]["displayName"], len(a["evidence"]), len(a["dimensions"])) for a in apps])
