@@ -8244,6 +8244,345 @@
    ],
    "reviewThemes": [],
    "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
+  },
+  {
+   "identity": {
+    "packageName": "com.bereal.ft",
+    "developer": "BeReal",
+    "displayName": "BeReal",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.bereal.ft"
+   },
+   "category": "Social",
+   "minimumAge": 13,
+   "isDemo": false,
+   "evidence": [
+    {
+     "id": "bereal-0",
+     "packageName": "com.bereal.ft",
+     "claimType": "MINIMUM_AGE",
+     "claim": "Users must be at least 13 years old to use BeReal; anyone entering a birth date under 13 is blocked at signup, and accounts suspected of belonging to under-13s are suspended pending ID verification.",
+     "sourceUrl": "https://bereal.com/child-safety",
+     "sourceTitle": "Child Safety on BeReal",
+     "publisher": "BeReal SAS",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Anyone entering a date of birth under 13 is stopped at signup and cannot create an account. We know a declared birthday is a filter rather than proof, so we keep looking after signup."
+    },
+    {
+     "id": "bereal-1",
+     "packageName": "com.bereal.ft",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "If a minor chooses to share GPS location on a post, only approximate (city-level) location is shared by default rather than street-level location.",
+     "sourceUrl": "https://bereal.com/en/privacy",
+     "sourceTitle": "BeReal Privacy Policy",
+     "publisher": "BeReal SAS",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Your GPS location: you can decide to share your GPS location when you share Content through our App. If you choose to share your location and you are not a minor, by default, your precise location (street level) is shared but you can switch it to your approximate location (city level). If you are a minor, your approximate location is shared by default and only if you choose to share it.",
+     "publishedAt": "2026-11-03"
+    },
+    {
+     "id": "bereal-2",
+     "packageName": "com.bereal.ft",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "BeReal states that it does not serve targeted advertising to anyone under 18 and switches off advertising profiling for minors.",
+     "sourceUrl": "https://bereal.com/child-safety",
+     "sourceTitle": "Child Safety on BeReal",
+     "publisher": "BeReal SAS",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "We do not serve targeted advertising to anyone under 18. Advertising profiling is switched off for minors."
+    },
+    {
+     "id": "bereal-3",
+     "packageName": "com.bereal.ft",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "For adult accounts, BeReal analyzes account data and visual elements of photos to infer interests and gender for internal ad targeting.",
+     "sourceUrl": "https://bereal.com/en/privacy",
+     "sourceTitle": "BeReal Privacy Policy",
+     "publisher": "BeReal SAS",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "We will analyse Account Creation Data and the Content Data to infer information about you: Your time zone. Your likely interests derived from the visual elements of your photos, used exclusively as internal targeting criteria.",
+     "publishedAt": "2026-11-03"
+    },
+    {
+     "id": "bereal-4",
+     "packageName": "com.bereal.ft",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "BeReal uses phone-number SMS verification for account login and sends SMS security alerts.",
+     "sourceUrl": "https://bereal.com/en/terms",
+     "sourceTitle": "BeReal Terms of Service",
+     "publisher": "BeReal SAS",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "You are required to update your phone number immediately after any change to your contact details. Keeping your phone number up to date is essential for account verification, security and data protection reasons.",
+     "publishedAt": "2026-09-11"
+    },
+    {
+     "id": "bereal-5",
+     "packageName": "com.bereal.ft",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Minor accounts on BeReal are private with no public profile; strangers cannot find an account without knowing its phone number or username, and the user must accept friend requests.",
+     "sourceUrl": "https://bereal.com/child-safety",
+     "sourceTitle": "Child Safety on BeReal",
+     "publisher": "BeReal SAS",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Their account is private, and they have no public profile that a stranger can find. Nobody can find their account without already knowing their phone number or username, and your child has to accept."
+    },
+    {
+     "id": "bereal-6",
+     "packageName": "com.bereal.ft",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "Even if a user does not upload their own address book, BeReal may suggest friends to them if other users who imported their contacts have the user's phone number.",
+     "sourceUrl": "https://bereal.com/en/privacy",
+     "sourceTitle": "BeReal Privacy Policy",
+     "publisher": "BeReal SAS",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Bear in mind that even if you don't agree to share your address book with us, we can still make personalized friends' suggestions to you based on your contact details that we received from your friends who use our App",
+     "publishedAt": "2026-11-03"
+    },
+    {
+     "id": "bereal-7",
+     "packageName": "com.bereal.ft",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Automated classifiers scan every image at upload, and flagged content and user reports go to 24/7 human moderators with a prioritized queue for young users.",
+     "sourceUrl": "https://bereal.com/child-safety",
+     "sourceTitle": "Child Safety on BeReal",
+     "publisher": "BeReal SAS",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Every image is checked while it is published. Automated classifiers scan all content at upload and flag anything likely to break our rules. People review the decisions. Flagged content and user reports go to trained human moderators who work around the clock. Reports involving young users are especially prioritised in a separate queue."
+    },
+    {
+     "id": "bereal-8",
+     "packageName": "com.bereal.ft",
+     "claimType": "MONETIZATION",
+     "claim": "BeReal's Child Safety page states the app has no in-app purchases, virtual currency, or loot boxes for children.",
+     "sourceUrl": "https://bereal.com/child-safety",
+     "sourceTitle": "Child Safety on BeReal",
+     "publisher": "BeReal SAS",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "BeReal has no in-app purchases, no virtual currency, no loot boxes and no premium tiers. There is nothing inside the app for a child to spend money on, and no mechanic designed to encourage them to try."
+    },
+    {
+     "id": "bereal-9",
+     "packageName": "com.bereal.ft",
+     "claimType": "MONETIZATION",
+     "claim": "BeReal's September 2026 Terms of Service state that BeReal offers a paid 'No Ads' subscription in the United States managed through the Apple App Store or Google Play Store.",
+     "sourceUrl": "https://bereal.com/en/terms",
+     "sourceTitle": "BeReal Terms of Service",
+     "publisher": "BeReal SAS",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "BeReal offers a \"No Ads\" paid subscription, currently available to users located in the United States, allowing the removal of all advertisements shown in the application. BeReal reserves the right to extend this offer to other markets.",
+     "publishedAt": "2026-09-11"
+    },
+    {
+     "id": "bereal-10",
+     "packageName": "com.bereal.ft",
+     "claimType": "ENGAGEMENT_DESIGN",
+     "claim": "Users can only view their friends' daily content after they have posted their own daily BeReal photo.",
+     "sourceUrl": "https://bereal.com/en/privacy",
+     "sourceTitle": "BeReal Privacy Policy",
+     "publisher": "BeReal SAS",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "You can create an account without allowing us to access and collect data from your device's camera or photo library. However, you will only be able to see your friends' Content when you have posted your own BeReal. It's a foundational part of how BeReal works.",
+     "publishedAt": "2026-11-03"
+    },
+    {
+     "id": "bereal-11",
+     "packageName": "com.bereal.ft",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "BeReal centers on sharing one moment a day with friends rather than an endless scrolling feed.",
+     "sourceUrl": "https://bereal.com/child-safety",
+     "sourceTitle": "Child Safety on BeReal",
+     "publisher": "BeReal SAS",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "The app is one moment a day. There is no endless feed to get lost in."
+    }
+   ],
+   "dimensions": [
+    {
+     "dimension": "PRIVACY",
+     "baseSeverity": 2.5,
+     "traits": [
+      "LOCATION_SHARING"
+     ],
+     "evidenceIds": [
+      "bereal-1",
+      "bereal-2",
+      "bereal-3"
+     ],
+     "concern": "Collects account, usage, and photo data (inferring interests and gender for adult internal ad targeting); for minors under 18, targeted advertising and ad profiling are switched off, and optional GPS sharing defaults to approximate (city-level) location.",
+     "remainingRisk": "Users can still choose to share approximate location on posts if enabled.",
+     "parentAction": "Keep post location sharing turned off and decline address-book contact importing.",
+     "mitigations": [
+      {
+       "id": "bereal-m1",
+       "dimension": "PRIVACY",
+       "evidenceIds": [
+        "bereal-2"
+       ],
+       "effectiveness": 0.3,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "BeReal does not serve targeted advertising to anyone under 18 and switches off advertising profiling for minors.",
+       "ageBands": [
+        "UNDER_13",
+        "AGE_13_15",
+        "AGE_16_17"
+       ]
+      },
+      {
+       "id": "bereal-m2",
+       "dimension": "PRIVACY",
+       "evidenceIds": [
+        "bereal-1"
+       ],
+       "effectiveness": 0.15,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "For minors who opt into sharing location on a post, only approximate (city-level) location is shared by default.",
+       "ageBands": [
+        "UNDER_13",
+        "AGE_13_15",
+        "AGE_16_17"
+       ]
+      }
+     ]
+    },
+    {
+     "dimension": "SECURITY",
+     "baseSeverity": 2.0,
+     "traits": [],
+     "evidenceIds": [
+      "bereal-4"
+     ],
+     "concern": "Authenticates accounts using phone-number SMS verification and sends SMS security alerts.",
+     "remainingRisk": "Only developer documentation was verified; no independent Android vulnerability advisories were collected.",
+     "parentAction": "Keep the phone number linked to the account up to date.",
+     "mitigations": []
+    },
+    {
+     "dimension": "STRANGER_CONTACT",
+     "baseSeverity": 2.0,
+     "traits": [],
+     "evidenceIds": [
+      "bereal-5",
+      "bereal-6"
+     ],
+     "concern": "Daily photo-sharing and chat app; minor accounts are private with no public profile, and strangers cannot find an account without already knowing its phone number or username.",
+     "remainingRisk": "Even if a user declines address-book access, BeReal may still suggest friends based on phone numbers uploaded by other users who imported their contacts.",
+     "parentAction": "Review friend requests together so your teen only accepts people they know in real life.",
+     "mitigations": [
+      {
+       "id": "bereal-m3",
+       "dimension": "STRANGER_CONTACT",
+       "evidenceIds": [
+        "bereal-5"
+       ],
+       "effectiveness": 0.35,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Minor accounts are private with no public profile and require knowing the phone number or username plus friend acceptance.",
+       "ageBands": [
+        "UNDER_13",
+        "AGE_13_15",
+        "AGE_16_17"
+       ]
+      }
+     ]
+    },
+    {
+     "dimension": "CONTENT",
+     "baseSeverity": 2.5,
+     "traits": [],
+     "evidenceIds": [
+      "bereal-7"
+     ],
+     "concern": "Friends share daily dual-camera photos and videos; automated classifiers scan every image at upload and route flagged posts and young-user reports to a prioritized 24/7 human moderation queue.",
+     "remainingRisk": "Unfiltered daily photos from accepted friends are visible once the user posts their own BeReal.",
+     "parentAction": "Discuss what is appropriate to capture in daily photos and how to use in-app reporting.",
+     "mitigations": [
+      {
+       "id": "bereal-m4",
+       "dimension": "CONTENT",
+       "evidenceIds": [
+        "bereal-7"
+       ],
+       "effectiveness": 0.25,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Every image is scanned by automated classifiers at upload, with 24/7 human moderation prioritizing reports involving young users."
+      }
+     ]
+    },
+    {
+     "dimension": "SPENDING",
+     "baseSeverity": 1.5,
+     "traits": [],
+     "evidenceIds": [
+      "bereal-8",
+      "bereal-9"
+     ],
+     "concern": "BeReal's Child Safety page states there is nothing in the app for a child to buy, whereas its September 2026 Terms of Service and November 2026 Privacy Policy document a paid 'No Ads' subscription in the United States.",
+     "remainingRisk": "Official pages conflict on whether in-app purchases exist because the 'No Ads' subscription was introduced in the US Terms of Service.",
+     "parentAction": "Require Google Play authentication for any app-store subscriptions.",
+     "mitigations": []
+    },
+    {
+     "dimension": "ENGAGEMENT",
+     "baseSeverity": 2.5,
+     "traits": [],
+     "evidenceIds": [
+      "bereal-10",
+      "bereal-11"
+     ],
+     "concern": "Prompts users once a day to post a photo and locks viewing friends' posts until the user posts their own daily BeReal, without an endless scrolling feed.",
+     "remainingRisk": "The daily notification prompt and reciprocal lock ('post to see friends') create daily social pressure to post on time.",
+     "parentAction": "Agree that your teen can skip or mute the daily notification during school, homework, or family time.",
+     "mitigations": [
+      {
+       "id": "bereal-m5",
+       "dimension": "ENGAGEMENT",
+       "evidenceIds": [
+        "bereal-11"
+       ],
+       "effectiveness": 0.2,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "BeReal is limited to one daily post prompt with friends and has no endless scrolling feed."
+      }
+     ]
+    }
+   ],
+   "reviewThemes": [],
+   "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
   }
  ]
 }

@@ -660,5 +660,31 @@ def subway_surfers(ids):
 apps.append(build("subway_surfers", "com.kiloo.subwaysurf", "subwaysurfers", "Subway Surfers", "SYBO Games", "https://play.google.com/store/apps/details?id=com.kiloo.subwaysurf", "Games", None,
                   [0, 1, 2, 3, 4, 5, 6, 7], subway_surfers))
 
+# ---- BeReal: all six dimensions covered from official BeReal Privacy Policy, Terms of Service, and Child Safety documentation. Minimum age 13.
+def bereal(ids):
+    p = "bereal"
+    return [
+     dim("PRIVACY", 2.5, ids(1, 2, 3), "Collects account, usage, and photo data (inferring interests and gender for adult internal ad targeting); for minors under 18, targeted advertising and ad profiling are switched off, and optional GPS sharing defaults to approximate (city-level) location.",
+         "Users can still choose to share approximate location on posts if enabled.", "Keep post location sharing turned off and decline address-book contact importing.",
+         [mit(p, 1, "PRIVACY", ids(2), 0.3, ON, "BeReal does not serve targeted advertising to anyone under 18 and switches off advertising profiling for minors.", [U13, T, O]),
+          mit(p, 2, "PRIVACY", ids(1), 0.15, ON, "For minors who opt into sharing location on a post, only approximate (city-level) location is shared by default.", [U13, T, O])],
+         traits=["LOCATION_SHARING"]),
+     dim("SECURITY", 2.0, ids(4), "Authenticates accounts using phone-number SMS verification and sends SMS security alerts.",
+         "Only developer documentation was verified; no independent Android vulnerability advisories were collected.", "Keep the phone number linked to the account up to date.", []),
+     dim("STRANGER_CONTACT", 2.0, ids(5, 6), "Daily photo-sharing and chat app; minor accounts are private with no public profile, and strangers cannot find an account without already knowing its phone number or username.",
+         "Even if a user declines address-book access, BeReal may still suggest friends based on phone numbers uploaded by other users who imported their contacts.", "Review friend requests together so your teen only accepts people they know in real life.",
+         [mit(p, 3, "STRANGER_CONTACT", ids(5), 0.35, ON, "Minor accounts are private with no public profile and require knowing the phone number or username plus friend acceptance.", [U13, T, O])]),
+     dim("CONTENT", 2.5, ids(7), "Friends share daily dual-camera photos and videos; automated classifiers scan every image at upload and route flagged posts and young-user reports to a prioritized 24/7 human moderation queue.",
+         "Unfiltered daily photos from accepted friends are visible once the user posts their own BeReal.", "Discuss what is appropriate to capture in daily photos and how to use in-app reporting.",
+         [mit(p, 4, "CONTENT", ids(7), 0.25, ON, "Every image is scanned by automated classifiers at upload, with 24/7 human moderation prioritizing reports involving young users.")]),
+     dim("SPENDING", 1.5, ids(8, 9), "BeReal's Child Safety page states there is nothing in the app for a child to buy, whereas its September 2026 Terms of Service and November 2026 Privacy Policy document a paid 'No Ads' subscription in the United States.",
+         "Official pages conflict on whether in-app purchases exist because the 'No Ads' subscription was introduced in the US Terms of Service.", "Require Google Play authentication for any app-store subscriptions.", []),
+     dim("ENGAGEMENT", 2.5, ids(10, 11), "Prompts users once a day to post a photo and locks viewing friends' posts until the user posts their own daily BeReal, without an endless scrolling feed.",
+         "The daily notification prompt and reciprocal lock ('post to see friends') create daily social pressure to post on time.", "Agree that your teen can skip or mute the daily notification during school, homework, or family time.",
+         [mit(p, 5, "ENGAGEMENT", ids(11), 0.2, ON, "BeReal is limited to one daily post prompt with friends and has no endless scrolling feed.")]),
+    ]
+apps.append(build("bereal", "com.bereal.ft", "bereal", "BeReal", "BeReal", "https://play.google.com/store/apps/details?id=com.bereal.ft", "Social", 13,
+                  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], bereal))
+
 json.dump({"revision": "real-2026-11-14", "apps": apps}, open(OUT, "w"), indent=1, ensure_ascii=False)
 print("wrote", os.path.relpath(OUT), [(a["identity"]["displayName"], len(a["evidence"]), len(a["dimensions"])) for a in apps])
