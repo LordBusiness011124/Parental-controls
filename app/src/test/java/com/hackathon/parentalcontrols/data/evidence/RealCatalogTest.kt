@@ -46,7 +46,7 @@ class RealCatalogTest {
     @Test fun onlyFullyEvidencedAppsAreScored() {
         val e = ScoreEngine()
         val scored = catalog.apps.filter { e.baseline(it, AgeBand.AGE_13_15, now).score != null }.map { it.identity.displayName }.toSet()
-        assertEquals(setOf("TikTok", "Roblox", "Instagram", "Discord", "Duolingo", "YouTube", "YouTube Kids", "Snapchat", "Spotify", "Netflix", "Clash Royale", "Minecraft", "Pinterest", "Signal"), scored)
+        assertEquals(setOf("TikTok", "Roblox", "Instagram", "Discord", "Duolingo", "YouTube", "YouTube Kids", "Snapchat", "Spotify", "Netflix", "Clash Royale", "Minecraft", "Pinterest", "Signal", "Reddit"), scored)
         // Missing dimensions never produce a number.
         listOf("WhatsApp", "Telegram", "Candy Crush Saga", "Google Classroom").forEach { n ->
             assertNull(n, e.baseline(catalog.apps.first { it.identity.displayName == n }, AgeBand.AGE_13_15, now).score)

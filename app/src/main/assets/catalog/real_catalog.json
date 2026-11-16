@@ -6563,6 +6563,349 @@
    ],
    "reviewThemes": [],
    "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
+  },
+  {
+   "identity": {
+    "packageName": "com.reddit.frontpage",
+    "developer": "Reddit Inc.",
+    "displayName": "Reddit",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.reddit.frontpage"
+   },
+   "category": "Social",
+   "minimumAge": 13,
+   "isDemo": false,
+   "evidence": [
+    {
+     "id": "reddit-0",
+     "packageName": "com.reddit.frontpage",
+     "claimType": "MINIMUM_AGE",
+     "claim": "Users must be at least 13 years old to use or access Reddit, and at least 18 years old to view mature content.",
+     "sourceUrl": "https://www.redditinc.com/policies/user-agreement",
+     "sourceTitle": "User Agreement",
+     "publisher": "Reddit, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "No one under 13 is allowed to use or access the Services. Parts of our Services require you to be older to use them. For example, you must be at least 18 years old to view mature content on Reddit.",
+     "publishedAt": "2026-05-26"
+    },
+    {
+     "id": "reddit-1",
+     "packageName": "com.reddit.frontpage",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "Reddit states it never sells personal information and does not work with data brokers.",
+     "sourceUrl": "https://redditinc.com/privacy",
+     "sourceTitle": "Reddit Inc Privacy Page",
+     "publisher": "Reddit, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "At Reddit, we don't collect more user data than necessary, and we never sell your personal information. Because privacy is your right."
+    },
+    {
+     "id": "reddit-2",
+     "packageName": "com.reddit.frontpage",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Reddit does not require a real name or photo, strips location and personal metadata from uploaded images and videos, and provides an Anonymous Browsing mode.",
+     "sourceUrl": "https://redditinc.com/privacy",
+     "sourceTitle": "Reddit Inc Privacy Page",
+     "publisher": "Reddit, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "We strip location and personal information metadata from the images and videos you choose to share We forbid doxxing (involuntarily revealing someone's real world identity) people on the Reddit platform Anonymous Browsing mode won't associate your activity with your account, including browsing and searches"
+    },
+    {
+     "id": "reddit-3",
+     "packageName": "com.reddit.frontpage",
+     "claimType": "BREACH",
+     "claim": "In February 2023, an attacker used a phishing campaign against Reddit employees to access internal documents, limited code, employee contact details, and limited advertiser info.",
+     "sourceUrl": "https://redditinc.com/news/sharing-our-findings-around-a-data-security-incident",
+     "sourceTitle": "Sharing Our Findings Around a Data Security Incident",
+     "publisher": "Reddit, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "RESOLVED",
+     "isDemo": false,
+     "quote": "On February 5, 2023, Reddit became aware of a phishing campaign targeting Reddit employees. After obtaining one employee's credentials, the attacker gained access to some internal documents and internal business information.",
+     "publishedAt": "2023-02-09",
+     "eventDate": "2023-02-05",
+     "response": "Our employee self-reported and the Security team responded quickly to remove the infiltrator's access, notify law enforcement, and commence an internal investigation."
+    },
+    {
+     "id": "reddit-4",
+     "packageName": "com.reddit.frontpage",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Reddit recommends that users protect their accounts with a strong unique password and two-factor authentication.",
+     "sourceUrl": "https://www.redditinc.com/policies/user-agreement",
+     "sourceTitle": "User Agreement",
+     "publisher": "Reddit, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "You must maintain the security of your Account and immediately notify Reddit if you discover or suspect that someone has accessed your Account without your permission. We recommend that you use a strong password that is used only with your Account and enable two-factor authentication .",
+     "publishedAt": "2026-05-26"
+    },
+    {
+     "id": "reddit-5",
+     "packageName": "com.reddit.frontpage",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "By default, all public posts and comments are visible on a user's Reddit profile, though users can change their 'Content and activity' setting to hide all or selected communities.",
+     "sourceUrl": "https://redditinc.com/news/redditors-can-now-curate-their-profiles-and-choose-what-they-want-to-share",
+     "sourceTitle": "Redditors Can Now Curate Their Profiles and Choose What They Want to Share",
+     "publisher": "Reddit, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "The ability to keep all posts and comments visible (current default). The option to hide all public posts and comments, including those made directly on their profile (new option).",
+     "publishedAt": "2025-06-03"
+    },
+    {
+     "id": "reddit-6",
+     "packageName": "com.reddit.frontpage",
+     "claimType": "CONTENT_POLICY",
+     "claim": "Reddit's rules prohibit harassment, bullying, threats of violence, and revealing someone's personal or confidential information.",
+     "sourceUrl": "https://www.redditinc.com/policies/content-policy",
+     "sourceTitle": "Reddit Rules",
+     "publisher": "Reddit, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Everyone has a right to use Reddit free of harassment, bullying , and threats of violence . Communities and users that incite violence or that promote hate based on identity or vulnerability will be banned."
+    },
+    {
+     "id": "reddit-7",
+     "packageName": "com.reddit.frontpage",
+     "claimType": "CONTENT_POLICY",
+     "claim": "Reddit prohibits sharing sexual, abusive, or suggestive content involving minors and requires communities and posts with graphic or sexually explicit material to be labeled.",
+     "sourceUrl": "https://www.redditinc.com/policies/content-policy",
+     "sourceTitle": "Reddit Rules",
+     "publisher": "Reddit, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Do not share or encourage the sharing of sexual , abusive , or suggestive content involving minors. Any predatory or inappropriate behavior involving a minor is also strictly prohibited."
+    },
+    {
+     "id": "reddit-8",
+     "packageName": "com.reddit.frontpage",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Content moderation on Reddit combines internal safety teams using automated tooling and human review with volunteer community moderators and NSFW tags or quarantines.",
+     "sourceUrl": "https://redditinc.com/news/keeping-our-platform-safe",
+     "sourceTitle": "Keeping Our Platform Safe",
+     "publisher": "Reddit, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Reddit's safety teams use a combination of automated tooling and human review to detect and remove violating content, and are continually iterating on new tools and policies to improve our capabilities.",
+     "publishedAt": "2024-03-15"
+    },
+    {
+     "id": "reddit-9",
+     "packageName": "com.reddit.frontpage",
+     "claimType": "MONETIZATION",
+     "claim": "Reddit offers recurring Reddit Premium subscriptions, digital gifts, and third-party paid digital goods; all purchases are final and non-refundable.",
+     "sourceUrl": "https://www.redditinc.com/policies/econ-terms",
+     "sourceTitle": "Reddit Econ Terms",
+     "publisher": "Reddit, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "You have immediate access to, and use of, Paid Services you buy through the Services. As a result, all purchases are final, non-refundable, and non-returnable to the furthest extent permitted by law.",
+     "publishedAt": "2024-09-24"
+    },
+    {
+     "id": "reddit-10",
+     "packageName": "com.reddit.frontpage",
+     "claimType": "ENGAGEMENT_DESIGN",
+     "claim": "Reddit personalizes content recommendations based on user activity and offers a 'For You' recommendation feed alongside a 'Following' feed limited to joined communities.",
+     "sourceUrl": "https://redditinc.com/news/explore-more-communities-with-reddits-new-feed-updates",
+     "sourceTitle": "Explore More Communities with Reddit's New Feed Updates",
+     "publisher": "Reddit, Inc.",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "For You combines posts from communities you have joined with recommendations related to your interests. It can help you discover relevant communities and conversations you might not otherwise come across. Following only shows posts from communities you have joined",
+     "publishedAt": "2026-10-28"
+    }
+   ],
+   "dimensions": [
+    {
+     "dimension": "PRIVACY",
+     "baseSeverity": 2.5,
+     "traits": [],
+     "evidenceIds": [
+      "reddit-1",
+      "reddit-2"
+     ],
+     "concern": "Does not require a real name or photo, strips location and personal metadata from uploaded images and videos, and provides an Anonymous Browsing mode; full consumer privacy policy on reddit.com is gated against automated clients.",
+     "remainingRisk": "Public posts and comments are indexed and licensed broadly under the User Agreement unless hidden or deleted.",
+     "parentAction": "Use Anonymous Browsing mode or a pseudonymous username that does not reveal your child's identity.",
+     "mitigations": [
+      {
+       "id": "reddit-m1",
+       "dimension": "PRIVACY",
+       "evidenceIds": [
+        "reddit-1",
+        "reddit-2"
+       ],
+       "effectiveness": 0.3,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Reddit strips location and personal metadata from uploaded media, does not require real names, and states it never sells personal information."
+      },
+      {
+       "id": "reddit-m2",
+       "dimension": "PRIVACY",
+       "evidenceIds": [
+        "reddit-2"
+       ],
+       "effectiveness": 0.15,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Users can browse in Anonymous Browsing mode so searches and browsing are not associated with their account."
+      }
+     ]
+    },
+    {
+     "dimension": "SECURITY",
+     "baseSeverity": 2.5,
+     "traits": [],
+     "evidenceIds": [
+      "reddit-3",
+      "reddit-4"
+     ],
+     "concern": "In February 2023, an attacker used an employee phishing campaign to access internal documents, limited code, and employee/advertiser contact info; Reddit recommends strong passwords and two-factor authentication.",
+     "remainingRisk": "Reddit stated production systems and user passwords were not impacted in the 2023 phishing incident.",
+     "parentAction": "Enable two-factor authentication on the Reddit account.",
+     "mitigations": [
+      {
+       "id": "reddit-m3",
+       "dimension": "SECURITY",
+       "evidenceIds": [
+        "reddit-4"
+       ],
+       "effectiveness": 0.15,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Users can enable two-factor authentication on their Reddit account."
+      }
+     ]
+    },
+    {
+     "dimension": "STRANGER_CONTACT",
+     "baseSeverity": 3.5,
+     "traits": [
+      "PUBLIC_PROFILE_DEFAULT"
+     ],
+     "evidenceIds": [
+      "reddit-5",
+      "reddit-6"
+     ],
+     "concern": "Open pseudonymous community forum where all public posts and comments are visible on a user's profile by default.",
+     "remainingRisk": "Users can hide public post/comment history on their profile under 'Curate your profile', though community moderators retain 28-day visibility when moderating.",
+     "parentAction": "In 'Curate your profile', hide public post and comment history and hide follower counts.",
+     "mitigations": [
+      {
+       "id": "reddit-m4",
+       "dimension": "STRANGER_CONTACT",
+       "evidenceIds": [
+        "reddit-5"
+       ],
+       "effectiveness": 0.2,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Users can hide all public posts and comments on their profile under 'Curate your profile'."
+      }
+     ]
+    },
+    {
+     "dimension": "CONTENT",
+     "baseSeverity": 3.5,
+     "traits": [],
+     "evidenceIds": [
+      "reddit-0",
+      "reddit-7",
+      "reddit-8"
+     ],
+     "concern": "Hosts hundreds of thousands of user-run communities including mature (18+ / NSFW) topics alongside general-interest forums.",
+     "remainingRisk": "Moderation relies on automated tooling, internal safety teams, and volunteer subreddit moderators.",
+     "parentAction": "Ensure the account is set up with an accurate birth date (mature content requires 18+) and keep the NSFW toggle off.",
+     "mitigations": [
+      {
+       "id": "reddit-m5",
+       "dimension": "CONTENT",
+       "evidenceIds": [
+        "reddit-0",
+        "reddit-7"
+       ],
+       "effectiveness": 0.2,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Mature content requires users to be at least 18, and graphic or sexually explicit communities must be labeled NSFW.",
+       "ageBands": [
+        "UNDER_13",
+        "AGE_13_15",
+        "AGE_16_17"
+       ]
+      },
+      {
+       "id": "reddit-m6",
+       "dimension": "CONTENT",
+       "evidenceIds": [
+        "reddit-8"
+       ],
+       "effectiveness": 0.15,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Internal safety teams and community moderators use automated tooling and human review to remove rule-violating content."
+      }
+     ]
+    },
+    {
+     "dimension": "SPENDING",
+     "baseSeverity": 2.0,
+     "traits": [],
+     "evidenceIds": [
+      "reddit-9"
+     ],
+     "concern": "Offers recurring Reddit Premium subscriptions, digital gifts, and third-party digital goods; all purchases are final and non-refundable.",
+     "remainingRisk": "Free trial subscriptions convert into recurring paid subscriptions unless canceled before the trial ends.",
+     "parentAction": "Require Google Play authentication for all purchases and do not link a payment method to the Reddit account.",
+     "mitigations": []
+    },
+    {
+     "dimension": "ENGAGEMENT",
+     "baseSeverity": 3.0,
+     "traits": [
+      "AUTOPLAY_INFINITE_FEED"
+     ],
+     "evidenceIds": [
+      "reddit-10"
+     ],
+     "concern": "Algorithmic 'For You' feed recommends posts and communities based on user activity alongside karma and contribution counts; users can switch to the 'Following' feed.",
+     "remainingRisk": "No verified built-in daily screen-time limit or quiet-hours feature was found on redditinc.com.",
+     "parentAction": "Switch the default view to the 'Following' feed so only joined communities appear, and set a daily app timer in Android Family Link.",
+     "mitigations": [
+      {
+       "id": "reddit-m7",
+       "dimension": "ENGAGEMENT",
+       "evidenceIds": [
+        "reddit-10"
+       ],
+       "effectiveness": 0.15,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Users can switch from the algorithmic 'For You' feed to the 'Following' feed that shows only joined communities."
+      }
+     ]
+    }
+   ],
+   "reviewThemes": [],
+   "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
   }
  ]
 }

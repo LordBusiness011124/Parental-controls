@@ -515,5 +515,34 @@ def signal(ids):
 apps.append(build("signal", "org.thoughtcrime.securesms", "signal", "Signal", "Signal Foundation", "https://play.google.com/store/apps/details?id=org.thoughtcrime.securesms", "Messaging", 13,
                   [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], signal))
 
+# ---- Reddit: all six dimensions covered from official Reddit Inc. privacy, policies, and safety announcements. Minimum age 13 (18+ for mature content).
+def reddit(ids):
+    p = "reddit"
+    return [
+     dim("PRIVACY", 2.5, ids(1, 2), "Does not require a real name or photo, strips location and personal metadata from uploaded images and videos, and provides an Anonymous Browsing mode; full consumer privacy policy on reddit.com is gated against automated clients.",
+         "Public posts and comments are indexed and licensed broadly under the User Agreement unless hidden or deleted.", "Use Anonymous Browsing mode or a pseudonymous username that does not reveal your child's identity.",
+         [mit(p, 1, "PRIVACY", ids(1, 2), 0.3, ON, "Reddit strips location and personal metadata from uploaded media, does not require real names, and states it never sells personal information."),
+          mit(p, 2, "PRIVACY", ids(2), 0.15, REC, "Users can browse in Anonymous Browsing mode so searches and browsing are not associated with their account.")]),
+     dim("SECURITY", 2.5, ids(3, 4), "In February 2023, an attacker used an employee phishing campaign to access internal documents, limited code, and employee/advertiser contact info; Reddit recommends strong passwords and two-factor authentication.",
+         "Reddit stated production systems and user passwords were not impacted in the 2023 phishing incident.", "Enable two-factor authentication on the Reddit account.",
+         [mit(p, 3, "SECURITY", ids(4), 0.15, REC, "Users can enable two-factor authentication on their Reddit account.")]),
+     dim("STRANGER_CONTACT", 3.5, ids(5, 6), "Open pseudonymous community forum where all public posts and comments are visible on a user's profile by default.",
+         "Users can hide public post/comment history on their profile under 'Curate your profile', though community moderators retain 28-day visibility when moderating.", "In 'Curate your profile', hide public post and comment history and hide follower counts.",
+         [mit(p, 4, "STRANGER_CONTACT", ids(5), 0.2, REC, "Users can hide all public posts and comments on their profile under 'Curate your profile'.") ],
+         traits=["PUBLIC_PROFILE_DEFAULT"]),
+     dim("CONTENT", 3.5, ids(0, 7, 8), "Hosts hundreds of thousands of user-run communities including mature (18+ / NSFW) topics alongside general-interest forums.",
+         "Moderation relies on automated tooling, internal safety teams, and volunteer subreddit moderators.", "Ensure the account is set up with an accurate birth date (mature content requires 18+) and keep the NSFW toggle off.",
+         [mit(p, 5, "CONTENT", ids(0, 7), 0.2, ON, "Mature content requires users to be at least 18, and graphic or sexually explicit communities must be labeled NSFW.", [U13, T, O]),
+          mit(p, 6, "CONTENT", ids(8), 0.15, ON, "Internal safety teams and community moderators use automated tooling and human review to remove rule-violating content.")]),
+     dim("SPENDING", 2.0, ids(9), "Offers recurring Reddit Premium subscriptions, digital gifts, and third-party digital goods; all purchases are final and non-refundable.",
+         "Free trial subscriptions convert into recurring paid subscriptions unless canceled before the trial ends.", "Require Google Play authentication for all purchases and do not link a payment method to the Reddit account.", []),
+     dim("ENGAGEMENT", 3.0, ids(10), "Algorithmic 'For You' feed recommends posts and communities based on user activity alongside karma and contribution counts; users can switch to the 'Following' feed.",
+         "No verified built-in daily screen-time limit or quiet-hours feature was found on redditinc.com.", "Switch the default view to the 'Following' feed so only joined communities appear, and set a daily app timer in Android Family Link.",
+         [mit(p, 7, "ENGAGEMENT", ids(10), 0.15, REC, "Users can switch from the algorithmic 'For You' feed to the 'Following' feed that shows only joined communities.")],
+         traits=["AUTOPLAY_INFINITE_FEED"]),
+    ]
+apps.append(build("reddit", "com.reddit.frontpage", "reddit", "Reddit", "Reddit Inc.", "https://play.google.com/store/apps/details?id=com.reddit.frontpage", "Social", 13,
+                  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], reddit))
+
 json.dump({"revision": "real-2026-11-14", "apps": apps}, open(OUT, "w"), indent=1, ensure_ascii=False)
 print("wrote", os.path.relpath(OUT), [(a["identity"]["displayName"], len(a["evidence"]), len(a["dimensions"])) for a in apps])
