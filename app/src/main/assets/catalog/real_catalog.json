@@ -8029,6 +8029,221 @@
    ],
    "reviewThemes": [],
    "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
+  },
+  {
+   "identity": {
+    "packageName": "com.kiloo.subwaysurf",
+    "developer": "SYBO Games",
+    "displayName": "Subway Surfers",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.kiloo.subwaysurf"
+   },
+   "category": "Games",
+   "minimumAge": null,
+   "isDemo": false,
+   "evidence": [
+    {
+     "id": "subwaysurfers-0",
+     "packageName": "com.kiloo.subwaysurf",
+     "claimType": "MINIMUM_AGE",
+     "claim": "SYBO implements an in-game age gate; while some apps are intended for all ages, users accepting the Terms of Service represent that they are 13 or older (or 16 in certain EU jurisdictions).",
+     "sourceUrl": "https://sybogames.com/privacy-policy/",
+     "sourceTitle": "SYBO - Privacy Policy",
+     "publisher": "SYBO ApS",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Some of our apps are intended for users of all ages. SYBO has implemented an age-gate into its games to check players' age.",
+     "publishedAt": "2026-09-01"
+    },
+    {
+     "id": "subwaysurfers-1",
+     "packageName": "com.kiloo.subwaysurf",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "SYBO states that players under 16 are never served targeted advertising, and players 16 or over are asked for consent before targeted advertising is served.",
+     "sourceUrl": "https://sybogames.com/privacy-policy/",
+     "sourceTitle": "SYBO - Privacy Policy",
+     "publisher": "SYBO ApS",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "If you are 16 or over, we will ask for your consent to serve your targeted advertising. You can choose to give us this consent or not. It is up to you. And whatever you choose, it will have no bearing on your ability to enjoy our games. If you are under-16 years of age, we will never serve you targeted advertising.",
+     "publishedAt": "2026-09-01"
+    },
+    {
+     "id": "subwaysurfers-2",
+     "packageName": "com.kiloo.subwaysurf",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "Neither SYBO nor its partners collect location information more granular than city level without explicit user consent, nor do they build profiles or serve behavioral ads to users below the age of digital consent.",
+     "sourceUrl": "https://sybogames.com/privacy-policy/",
+     "sourceTitle": "SYBO - Privacy Policy",
+     "publisher": "SYBO ApS",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "We collect location information in order to comply with legislation and policies that apply to your area. However, neither we nor our partners collect location information more granular than city level without your explicit consent.",
+     "publishedAt": "2026-09-01"
+    },
+    {
+     "id": "subwaysurfers-3",
+     "packageName": "com.kiloo.subwaysurf",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "SYBO states it protects personal information using data encryption and pseudonymization where applicable.",
+     "sourceUrl": "https://sybogames.com/privacy-policy/",
+     "sourceTitle": "SYBO - Privacy Policy",
+     "publisher": "SYBO ApS",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "We have implemented security measures to ensure that our internal procedures meet our high-security policy standards. Accordingly, we strive to protect the quality and integrity of your personal information. This includes encryption of data and use of pseudonymization, whenever applicable.",
+     "publishedAt": "2026-09-01"
+    },
+    {
+     "id": "subwaysurfers-4",
+     "packageName": "com.kiloo.subwaysurf",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "Players can optionally create a display name visible on friend lists and leaderboards, and users aged 13+ (or 16+ in certain EU jurisdictions) may connect a Facebook account.",
+     "sourceUrl": "https://sybogames.com/privacy-policy/",
+     "sourceTitle": "SYBO - Privacy Policy",
+     "publisher": "SYBO ApS",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Some of our Services may allow you to create a personalized nickname (a \"Display Name\") that is associated with your user account and visible to other players. Creating a Display Name is optional and not required to access or enjoy our games.",
+     "publishedAt": "2026-09-01"
+    },
+    {
+     "id": "subwaysurfers-5",
+     "packageName": "com.kiloo.subwaysurf",
+     "claimType": "CONTENT_POLICY",
+     "claim": "SYBO prohibits threatening, racist, harassing, discriminatory, abusive, or offensive conduct and monitors display names and communications for violations.",
+     "sourceUrl": "https://sybogames.com/terms-of-service/",
+     "sourceTitle": "SYBO - Terms of Service",
+     "publisher": "SYBO ApS",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Do not do, post or say anything that is or may be considered threatening, racist, harassing, xenophobic, sexist, discriminatory, abusive, defamatory or otherwise offensive or illegal. This includes in any chat or other communications with users.",
+     "publishedAt": "2025-04-22"
+    },
+    {
+     "id": "subwaysurfers-6",
+     "packageName": "com.kiloo.subwaysurf",
+     "claimType": "MONETIZATION",
+     "claim": "Players can obtain Virtual Goods and Virtual Currency by watching in-game advertisements, completing offers, or purchasing them with real-world money; all payments are non-refundable and non-transferable.",
+     "sourceUrl": "https://sybogames.com/terms-of-service/",
+     "sourceTitle": "SYBO - Terms of Service",
+     "publisher": "SYBO ApS",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "The Services may let you purchase and/or otherwise obtain (for example, by completing offers or watching in-game advertisements) virtual, in-game digital items and content including for example cosmetic and in-game enhancements and other downloadable content (\"Virtual Goods\") .",
+     "publishedAt": "2025-04-22"
+    },
+    {
+     "id": "subwaysurfers-7",
+     "packageName": "com.kiloo.subwaysurf",
+     "claimType": "MONETIZATION",
+     "claim": "Users are responsible for obtaining parent or guardian approval for any payment method used to buy Virtual Goods, and all payments are non-refundable except as expressly provided.",
+     "sourceUrl": "https://sybogames.com/terms-of-service/",
+     "sourceTitle": "SYBO - Terms of Service",
+     "publisher": "SYBO ApS",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "You are responsible for ensuring that you have authorization to use any chosen payment method, which includes obtaining account holder/parent/guardian approval if applicable. You are responsible for ensuring that this authorization is maintained at all material times. Do not make inappropriate charge-back or refund requests. You are responsible for applicable fees and taxes. All payments are non-refundable and non-transferable except as expressly provided in these TOS.",
+     "publishedAt": "2025-04-22"
+    }
+   ],
+   "dimensions": [
+    {
+     "dimension": "PRIVACY",
+     "baseSeverity": 2.0,
+     "traits": [],
+     "evidenceIds": [
+      "subwaysurfers-1",
+      "subwaysurfers-2"
+     ],
+     "concern": "Uses an in-game age gate; never serves targeted advertising to players under 16 and does not collect location data more granular than city level without explicit consent.",
+     "remainingRisk": "Device, log, and consumption information are still collected to operate the game.",
+     "parentAction": "Ensure your child enters their real age at the in-game age gate so under-16 targeted-advertising restrictions apply.",
+     "mitigations": [
+      {
+       "id": "subwaysurfers-m1",
+       "dimension": "PRIVACY",
+       "evidenceIds": [
+        "subwaysurfers-1",
+        "subwaysurfers-2"
+       ],
+       "effectiveness": 0.35,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "SYBO never serves targeted advertising to players under 16 and limits location collection to city level without explicit consent.",
+       "ageBands": [
+        "UNDER_13",
+        "AGE_13_15"
+       ]
+      }
+     ]
+    },
+    {
+     "dimension": "SECURITY",
+     "baseSeverity": 2.0,
+     "traits": [],
+     "evidenceIds": [
+      "subwaysurfers-3"
+     ],
+     "concern": "SYBO states it applies data encryption and pseudonymization where applicable to protect personal information.",
+     "remainingRisk": "Only developer documentation was verified; no independent Android vulnerability advisories were collected.",
+     "parentAction": "Keep the app updated and avoid linking third-party social accounts unnecessarily.",
+     "mitigations": []
+    },
+    {
+     "dimension": "STRANGER_CONTACT",
+     "baseSeverity": 1.5,
+     "traits": [],
+     "evidenceIds": [
+      "subwaysurfers-4"
+     ],
+     "concern": "Single-player endless runner where creating a Display Name for friend lists and leaderboards is optional; players 13+ (or 16+ in parts of the EU) may optionally connect Facebook.",
+     "remainingRisk": "Connecting a Facebook account shares friend list and profile information.",
+     "parentAction": "Play without linking a Facebook account and avoid using a real name as an optional Display Name.",
+     "mitigations": []
+    },
+    {
+     "dimension": "CONTENT",
+     "baseSeverity": 1.5,
+     "traits": [],
+     "evidenceIds": [
+      "subwaysurfers-5"
+     ],
+     "concern": "Cartoon endless runner; Terms of Service prohibit threatening, racist, harassing, or offensive conduct and monitor display names and communications.",
+     "remainingRisk": "In-game advertisements are shown during free play.",
+     "parentAction": "Review in-game ad prompts with younger children.",
+     "mitigations": []
+    },
+    {
+     "dimension": "SPENDING",
+     "baseSeverity": 3.0,
+     "traits": [],
+     "evidenceIds": [
+      "subwaysurfers-6",
+      "subwaysurfers-7"
+     ],
+     "concern": "Offers Virtual Goods and Virtual Currency purchased with real money or earned via in-game ads/offers; all payments are non-refundable and non-transferable.",
+     "remainingRisk": "Rewarded ads and in-app currency bundles encourage repeat microtransactions.",
+     "parentAction": "Require Google Play authentication for all purchases and do not save payment methods on a child's device.",
+     "mitigations": []
+    }
+   ],
+   "reviewThemes": [],
+   "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
   }
  ]
 }

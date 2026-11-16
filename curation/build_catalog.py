@@ -641,5 +641,24 @@ def kahoot(ids):
 apps.append(build("kahoot", "no.mobitroll.kahoot.android", "kahoot", "Kahoot!", "Kahoot!", "https://play.google.com/store/apps/details?id=no.mobitroll.kahoot.android", "Education", None,
                   [0, 1, 2, 3, 4, 5, 6, 7, 8], kahoot))
 
+# ---- Subway Surfers: 5 of 6 dimensions covered from official SYBO ApS Privacy Policy and Terms of Service. ENGAGEMENT is left unassessed because SYBO's static legal documentation contains no claims on engagement mechanics or screen-time controls. Unscored.
+def subway_surfers(ids):
+    p = "subwaysurfers"
+    return [
+     dim("PRIVACY", 2.0, ids(1, 2), "Uses an in-game age gate; never serves targeted advertising to players under 16 and does not collect location data more granular than city level without explicit consent.",
+         "Device, log, and consumption information are still collected to operate the game.", "Ensure your child enters their real age at the in-game age gate so under-16 targeted-advertising restrictions apply.",
+         [mit(p, 1, "PRIVACY", ids(1, 2), 0.35, ON, "SYBO never serves targeted advertising to players under 16 and limits location collection to city level without explicit consent.", [U13, T])]),
+     dim("SECURITY", 2.0, ids(3), "SYBO states it applies data encryption and pseudonymization where applicable to protect personal information.",
+         "Only developer documentation was verified; no independent Android vulnerability advisories were collected.", "Keep the app updated and avoid linking third-party social accounts unnecessarily.", []),
+     dim("STRANGER_CONTACT", 1.5, ids(4), "Single-player endless runner where creating a Display Name for friend lists and leaderboards is optional; players 13+ (or 16+ in parts of the EU) may optionally connect Facebook.",
+         "Connecting a Facebook account shares friend list and profile information.", "Play without linking a Facebook account and avoid using a real name as an optional Display Name.", []),
+     dim("CONTENT", 1.5, ids(5), "Cartoon endless runner; Terms of Service prohibit threatening, racist, harassing, or offensive conduct and monitor display names and communications.",
+         "In-game advertisements are shown during free play.", "Review in-game ad prompts with younger children.", []),
+     dim("SPENDING", 3.0, ids(6, 7), "Offers Virtual Goods and Virtual Currency purchased with real money or earned via in-game ads/offers; all payments are non-refundable and non-transferable.",
+         "Rewarded ads and in-app currency bundles encourage repeat microtransactions.", "Require Google Play authentication for all purchases and do not save payment methods on a child's device.", []),
+    ]
+apps.append(build("subway_surfers", "com.kiloo.subwaysurf", "subwaysurfers", "Subway Surfers", "SYBO Games", "https://play.google.com/store/apps/details?id=com.kiloo.subwaysurf", "Games", None,
+                  [0, 1, 2, 3, 4, 5, 6, 7], subway_surfers))
+
 json.dump({"revision": "real-2026-11-14", "apps": apps}, open(OUT, "w"), indent=1, ensure_ascii=False)
 print("wrote", os.path.relpath(OUT), [(a["identity"]["displayName"], len(a["evidence"]), len(a["dimensions"])) for a in apps])
