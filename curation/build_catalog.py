@@ -486,5 +486,34 @@ def google_classroom(ids):
 apps.append(build("google_classroom", "com.google.android.apps.classroom", "classroom", "Google Classroom", "Google LLC", "https://play.google.com/store/apps/details?id=com.google.android.apps.classroom", "Education", None,
                   [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], google_classroom))
 
+# ---- Signal: all six dimensions covered from official Signal Terms & Privacy Policy, Donate page, and official blog announcements. Minimum age 13.
+def signal(ids):
+    p = "signal"
+    return [
+     dim("PRIVACY", 1.5, ids(1, 2), "Requires a phone number to register; Signal states it never sells, rents, or monetizes personal data, end-to-end encrypts profile info and messages, and hides phone numbers from non-contacts by default.",
+         "Phone numbers are still used for account registration and optional hashed contact discovery.", "In Settings > Privacy > Phone Number, review who can see or find the account by phone number.",
+         [mit(p, 1, "PRIVACY", ids(1), 0.35, ON, "Signal does not sell, rent, or monetize personal data or content."),
+          mit(p, 2, "PRIVACY", ids(2), 0.25, ON, "Phone numbers are hidden by default from people who do not already have the number saved in their phone contacts.")]),
+     dim("SECURITY", 1.5, ids(3, 4), "Uses end-to-end encryption for all messages and calls, stores message history on the user's device, and provides an optional Registration Lock PIN.",
+         "Only developer documentation was verified; no independent Android vulnerability advisories were collected.", "Enable a Registration Lock PIN in Signal's privacy settings.",
+         [mit(p, 3, "SECURITY", ids(3), 0.3, ON, "All messages and calls are end-to-end encrypted by default so Signal cannot decrypt or access their contents."),
+          mit(p, 4, "SECURITY", ids(4), 0.15, REC, "Users can set a Registration Lock PIN to protect account registration.")]),
+     dim("STRANGER_CONTACT", 2.5, ids(5, 6, 7), "Users can be contacted by phone number (unless disabled) or by a shared unique username; message requests hold new chats and block incoming call rings from non-contacts until approved.",
+         "There is no parent-supervised account mode or teen-specific contact lock.", "In Settings > Privacy > Phone Number, set 'Who can find me by number' to Nobody so only known contacts or approved usernames can reach your child.",
+         [mit(p, 5, "STRANGER_CONTACT", ids(6, 7), 0.3, ON, "Message requests hold chats and group invites from non-contacts for review and prevent calls from ringing until approved."),
+          mit(p, 6, "STRANGER_CONTACT", ids(5), 0.2, REC, "Users can disable phone-number lookup so strangers cannot find them by phone number.")]),
+     dim("CONTENT", 2.5, ids(8), "End-to-end encrypted 1:1 chats, group chats, and Stories mean Signal cannot view or pre-screen user-shared content.",
+         "Because messages are end-to-end encrypted, content moderation relies on blocking/reporting contacts rather than platform scanning.", "Discuss blocking unwanted contacts or leaving group chats if inappropriate content is shared.", []),
+     dim("SPENDING", 1.0, ids(9, 10), "Operated by a 501(c)(3) nonprofit with no ads; offers optional in-app donations and an optional US$1.99/month subscription for extended media backup storage beyond 45 days.",
+         "Text backups and the last 45 days of media backups are free.", "Require Google Play authentication for any in-app subscriptions or donations.",
+         [mit(p, 7, "SPENDING", ids(9), 0.3, ON, "Signal is a nonprofit service with no ads or commercial product placements.")]),
+     dim("ENGAGEMENT", 1.5, ids(11, 12), "Private messaging and optional 24-hour Stories shared only with selected connections or groups, with no public follower counts or algorithmic amplification feed.",
+         "Stories can be turned off completely in Settings without notifying contacts.", "Turn off Stories in Settings > Stories if your child only needs direct messaging.",
+         [mit(p, 8, "ENGAGEMENT", ids(11), 0.25, ON, "Signal Stories have no public amplification feed and are limited to existing connections or groups."),
+          mit(p, 9, "ENGAGEMENT", ids(12), 0.2, REC, "Users can turn off Stories completely in Settings without broadcasting the choice to contacts.")]),
+    ]
+apps.append(build("signal", "org.thoughtcrime.securesms", "signal", "Signal", "Signal Foundation", "https://play.google.com/store/apps/details?id=org.thoughtcrime.securesms", "Messaging", 13,
+                  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], signal))
+
 json.dump({"revision": "real-2026-11-14", "apps": apps}, open(OUT, "w"), indent=1, ensure_ascii=False)
 print("wrote", os.path.relpath(OUT), [(a["identity"]["displayName"], len(a["evidence"]), len(a["dimensions"])) for a in apps])

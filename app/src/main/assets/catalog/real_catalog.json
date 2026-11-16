@@ -6178,6 +6178,391 @@
    ],
    "reviewThemes": [],
    "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
+  },
+  {
+   "identity": {
+    "packageName": "org.thoughtcrime.securesms",
+    "developer": "Signal Foundation",
+    "displayName": "Signal",
+    "storeUrl": "https://play.google.com/store/apps/details?id=org.thoughtcrime.securesms"
+   },
+   "category": "Messaging",
+   "minimumAge": 13,
+   "isDemo": false,
+   "evidence": [
+    {
+     "id": "signal-0",
+     "packageName": "org.thoughtcrime.securesms",
+     "claimType": "MINIMUM_AGE",
+     "claim": "Users must be at least 13 years old to use Signal Services, or older where required by local law.",
+     "sourceUrl": "https://signal.org/legal/",
+     "sourceTitle": "Signal >> Terms of Service & Privacy Policy",
+     "publisher": "Signal Messenger, LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Minimum Age. You must be at least 13 years old to use our Services. The minimum age to use our Services without parental approval may be higher in your home country.",
+     "publishedAt": "2018-05-25"
+    },
+    {
+     "id": "signal-1",
+     "packageName": "org.thoughtcrime.securesms",
+     "claimType": "PRIVACY_PRACTICE",
+     "claim": "Signal states that it never sells, rents, or monetizes user personal data or content.",
+     "sourceUrl": "https://signal.org/legal/",
+     "sourceTitle": "Signal >> Terms of Service & Privacy Policy",
+     "publisher": "Signal Messenger, LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Signal does not sell, rent or monetize your personal data or content in any way - ever. Please read our Privacy Policy to understand how we safeguard the information you provide when using our Services.",
+     "publishedAt": "2018-05-25"
+    },
+    {
+     "id": "signal-2",
+     "packageName": "org.thoughtcrime.securesms",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "By default, a user's phone number is hidden from people in Signal unless those people already have the number saved in their phone contacts.",
+     "sourceUrl": "https://signal.org/blog/phone-number-privacy-usernames/",
+     "sourceTitle": "Keep your phone number private with Signal usernames",
+     "publisher": "Signal Messenger, LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "If you use Signal, your phone number will no longer be visible to everyone you chat with by default. People who have your number saved in their phone's contacts will still see your phone number since they already know it.",
+     "publishedAt": "2024-02-20"
+    },
+    {
+     "id": "signal-3",
+     "packageName": "org.thoughtcrime.securesms",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Signal end-to-end encrypts all messages and calls so Signal cannot decrypt or access their contents, storing message history on the user's devices.",
+     "sourceUrl": "https://signal.org/legal/",
+     "sourceTitle": "Signal >> Terms of Service & Privacy Policy",
+     "publisher": "Signal Messenger, LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Signal cannot decrypt or otherwise access the content of your messages or calls. Signal queues end-to-end encrypted messages on its servers for delivery to devices that are temporarily offline",
+     "publishedAt": "2018-05-25"
+    },
+    {
+     "id": "signal-4",
+     "packageName": "org.thoughtcrime.securesms",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Users can enable a Registration Lock PIN in Signal's settings to protect their account registration.",
+     "sourceUrl": "https://signal.org/legal/",
+     "sourceTitle": "Signal >> Terms of Service & Privacy Policy",
+     "publisher": "Signal Messenger, LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "You can manage your personal information in Signal's application settings. For example, you can update your profile information or choose to enable additional privacy features like a Registration Lock PIN.",
+     "publishedAt": "2018-05-25"
+    },
+    {
+     "id": "signal-5",
+     "packageName": "org.thoughtcrime.securesms",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Users can enable an optional privacy setting preventing anyone from finding them on Signal by phone number unless they have their exact unique username.",
+     "sourceUrl": "https://signal.org/blog/phone-number-privacy-usernames/",
+     "sourceTitle": "Keep your phone number private with Signal usernames",
+     "publisher": "Signal Messenger, LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "If you don't want people to be able to find you by searching for your phone number on Signal, you can now enable a new, optional privacy setting. This means that unless people have your exact unique username, they won't be able to start a conversation",
+     "publishedAt": "2024-02-20"
+    },
+    {
+     "id": "signal-6",
+     "packageName": "org.thoughtcrime.securesms",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Message requests hold new chats or group invitations from non-contacts so the user can review and accept, delete, or block the conversation.",
+     "sourceUrl": "https://signal.org/blog/message-requests/",
+     "sourceTitle": "Accept the unexpected: Message Requests are now available in Signal",
+     "publisher": "Signal Messenger, LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "With message requests, when someone who isn't in your contacts starts a new chat with you or adds you to a group, you can quickly see more info before accepting the request, deleting it, or blocking the conversation.",
+     "publishedAt": "2020-08-12"
+    },
+    {
+     "id": "signal-7",
+     "packageName": "org.thoughtcrime.securesms",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Voice and video calls from callers who are not in the user's contacts do not ring the phone until the user approves the message request.",
+     "sourceUrl": "https://signal.org/blog/message-requests/",
+     "sourceTitle": "Accept the unexpected: Message Requests are now available in Signal",
+     "publisher": "Signal Messenger, LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Message requests improve the voice and video call experience for new conversations too. Unless the caller is already in your contacts, your phone won't ring until you approve the request.",
+     "publishedAt": "2020-08-12"
+    },
+    {
+     "id": "signal-8",
+     "packageName": "org.thoughtcrime.securesms",
+     "claimType": "CONTENT_POLICY",
+     "claim": "Because Signal messages are end-to-end encrypted, Signal states it cannot access user messages and does not control user content.",
+     "sourceUrl": "https://signal.org/legal/",
+     "sourceTitle": "Signal >> Terms of Service & Privacy Policy",
+     "publisher": "Signal Messenger, LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "We do not control, and are not responsible for, controlling how or when our users use our Services. We are not responsible for the actions or information (including content) of our users or other third parties.",
+     "publishedAt": "2018-05-25"
+    },
+    {
+     "id": "signal-9",
+     "packageName": "org.thoughtcrime.securesms",
+     "claimType": "MONETIZATION",
+     "claim": "Signal is operated by a 501(c)(3) nonprofit with no ads or trackers, funded through optional user donations that grant an optional profile badge.",
+     "sourceUrl": "https://signal.org/donate/",
+     "sourceTitle": "Signal >> Donate to Signal Private Messenger",
+     "publisher": "Signal Technology Foundation",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "Signal is a nonprofit built for you. No ads, no trackers, no surveillance. Donating to Signal helps pay for the servers, bandwidth, and ongoing development"
+    },
+    {
+     "id": "signal-10",
+     "packageName": "org.thoughtcrime.securesms",
+     "claimType": "MONETIZATION",
+     "claim": "Signal offers free end-to-end encrypted text and 45-day media backups, plus an optional paid subscription plan for extended media backup storage.",
+     "sourceUrl": "https://signal.org/blog/introducing-secure-backups/",
+     "sourceTitle": "Introducing Signal Secure Backups",
+     "publisher": "Signal Messenger, LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "As a nonprofit that refuses to collect or sell your data, Signal needs to cover those costs differently than other tech organizations that offer similar products but support themselves by selling ads and monetizing data.",
+     "publishedAt": "2025-09-08"
+    },
+    {
+     "id": "signal-11",
+     "packageName": "org.thoughtcrime.securesms",
+     "claimType": "ENGAGEMENT_DESIGN",
+     "claim": "Signal Stories expire after 24 hours and are shared only with selected connections or groups rather than an algorithmic amplification feed.",
+     "sourceUrl": "https://signal.org/blog/introducing-stories/",
+     "sourceTitle": "Story Time",
+     "publisher": "Signal Messenger, LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "It's not about building a following or amplifying content for engagement. Our focus is and has always been on facilitating private, intimate conversations between you and the people who matter to you.",
+     "publishedAt": "2022-11-07"
+    },
+    {
+     "id": "signal-12",
+     "packageName": "org.thoughtcrime.securesms",
+     "claimType": "SAFETY_FEATURE",
+     "claim": "Users can completely turn off Stories in Settings without notifying their contacts.",
+     "sourceUrl": "https://signal.org/blog/introducing-stories/",
+     "sourceTitle": "Story Time",
+     "publisher": "Signal Messenger, LLC",
+     "sourceTier": "DEVELOPER_DOC",
+     "checkedAt": "2026-11-15",
+     "status": "NOT_APPLICABLE",
+     "isDemo": false,
+     "quote": "To opt out of stories, go to Settings -> Stories -> Turn off stories. The choice to turn off stories is not broadcast to anyone; your story-sharing friends won't know that you have opted out of seeing their updates.",
+     "publishedAt": "2022-11-07"
+    }
+   ],
+   "dimensions": [
+    {
+     "dimension": "PRIVACY",
+     "baseSeverity": 1.5,
+     "traits": [],
+     "evidenceIds": [
+      "signal-1",
+      "signal-2"
+     ],
+     "concern": "Requires a phone number to register; Signal states it never sells, rents, or monetizes personal data, end-to-end encrypts profile info and messages, and hides phone numbers from non-contacts by default.",
+     "remainingRisk": "Phone numbers are still used for account registration and optional hashed contact discovery.",
+     "parentAction": "In Settings > Privacy > Phone Number, review who can see or find the account by phone number.",
+     "mitigations": [
+      {
+       "id": "signal-m1",
+       "dimension": "PRIVACY",
+       "evidenceIds": [
+        "signal-1"
+       ],
+       "effectiveness": 0.35,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Signal does not sell, rent, or monetize personal data or content."
+      },
+      {
+       "id": "signal-m2",
+       "dimension": "PRIVACY",
+       "evidenceIds": [
+        "signal-2"
+       ],
+       "effectiveness": 0.25,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Phone numbers are hidden by default from people who do not already have the number saved in their phone contacts."
+      }
+     ]
+    },
+    {
+     "dimension": "SECURITY",
+     "baseSeverity": 1.5,
+     "traits": [],
+     "evidenceIds": [
+      "signal-3",
+      "signal-4"
+     ],
+     "concern": "Uses end-to-end encryption for all messages and calls, stores message history on the user's device, and provides an optional Registration Lock PIN.",
+     "remainingRisk": "Only developer documentation was verified; no independent Android vulnerability advisories were collected.",
+     "parentAction": "Enable a Registration Lock PIN in Signal's privacy settings.",
+     "mitigations": [
+      {
+       "id": "signal-m3",
+       "dimension": "SECURITY",
+       "evidenceIds": [
+        "signal-3"
+       ],
+       "effectiveness": 0.3,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "All messages and calls are end-to-end encrypted by default so Signal cannot decrypt or access their contents."
+      },
+      {
+       "id": "signal-m4",
+       "dimension": "SECURITY",
+       "evidenceIds": [
+        "signal-4"
+       ],
+       "effectiveness": 0.15,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Users can set a Registration Lock PIN to protect account registration."
+      }
+     ]
+    },
+    {
+     "dimension": "STRANGER_CONTACT",
+     "baseSeverity": 2.5,
+     "traits": [],
+     "evidenceIds": [
+      "signal-5",
+      "signal-6",
+      "signal-7"
+     ],
+     "concern": "Users can be contacted by phone number (unless disabled) or by a shared unique username; message requests hold new chats and block incoming call rings from non-contacts until approved.",
+     "remainingRisk": "There is no parent-supervised account mode or teen-specific contact lock.",
+     "parentAction": "In Settings > Privacy > Phone Number, set 'Who can find me by number' to Nobody so only known contacts or approved usernames can reach your child.",
+     "mitigations": [
+      {
+       "id": "signal-m5",
+       "dimension": "STRANGER_CONTACT",
+       "evidenceIds": [
+        "signal-6",
+        "signal-7"
+       ],
+       "effectiveness": 0.3,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Message requests hold chats and group invites from non-contacts for review and prevent calls from ringing until approved."
+      },
+      {
+       "id": "signal-m6",
+       "dimension": "STRANGER_CONTACT",
+       "evidenceIds": [
+        "signal-5"
+       ],
+       "effectiveness": 0.2,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Users can disable phone-number lookup so strangers cannot find them by phone number."
+      }
+     ]
+    },
+    {
+     "dimension": "CONTENT",
+     "baseSeverity": 2.5,
+     "traits": [],
+     "evidenceIds": [
+      "signal-8"
+     ],
+     "concern": "End-to-end encrypted 1:1 chats, group chats, and Stories mean Signal cannot view or pre-screen user-shared content.",
+     "remainingRisk": "Because messages are end-to-end encrypted, content moderation relies on blocking/reporting contacts rather than platform scanning.",
+     "parentAction": "Discuss blocking unwanted contacts or leaving group chats if inappropriate content is shared.",
+     "mitigations": []
+    },
+    {
+     "dimension": "SPENDING",
+     "baseSeverity": 1.0,
+     "traits": [],
+     "evidenceIds": [
+      "signal-9",
+      "signal-10"
+     ],
+     "concern": "Operated by a 501(c)(3) nonprofit with no ads; offers optional in-app donations and an optional US$1.99/month subscription for extended media backup storage beyond 45 days.",
+     "remainingRisk": "Text backups and the last 45 days of media backups are free.",
+     "parentAction": "Require Google Play authentication for any in-app subscriptions or donations.",
+     "mitigations": [
+      {
+       "id": "signal-m7",
+       "dimension": "SPENDING",
+       "evidenceIds": [
+        "signal-9"
+       ],
+       "effectiveness": 0.3,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Signal is a nonprofit service with no ads or commercial product placements."
+      }
+     ]
+    },
+    {
+     "dimension": "ENGAGEMENT",
+     "baseSeverity": 1.5,
+     "traits": [],
+     "evidenceIds": [
+      "signal-11",
+      "signal-12"
+     ],
+     "concern": "Private messaging and optional 24-hour Stories shared only with selected connections or groups, with no public follower counts or algorithmic amplification feed.",
+     "remainingRisk": "Stories can be turned off completely in Settings without notifying contacts.",
+     "parentAction": "Turn off Stories in Settings > Stories if your child only needs direct messaging.",
+     "mitigations": [
+      {
+       "id": "signal-m8",
+       "dimension": "ENGAGEMENT",
+       "evidenceIds": [
+        "signal-11"
+       ],
+       "effectiveness": 0.25,
+       "verificationState": "APP_DEFAULT_ON",
+       "explanation": "Signal Stories have no public amplification feed and are limited to existing connections or groups."
+      },
+      {
+       "id": "signal-m9",
+       "dimension": "ENGAGEMENT",
+       "evidenceIds": [
+        "signal-12"
+       ],
+       "effectiveness": 0.2,
+       "verificationState": "RECOMMENDED_NOT_VERIFIED",
+       "explanation": "Users can turn off Stories completely in Settings without broadcasting the choice to contacts."
+      }
+     ]
+    }
+   ],
+   "reviewThemes": [],
+   "assessmentNote": "Real app, researched from the cited sources on 2026-11-14 (each quote machine-checked against the page where the site allowed it). Severity, trait and mitigation numbers are prototype curator judgments, not measurements, and are unvalidated. Dimensions without verified evidence are left unassessed rather than guessed."
   }
  ]
 }
