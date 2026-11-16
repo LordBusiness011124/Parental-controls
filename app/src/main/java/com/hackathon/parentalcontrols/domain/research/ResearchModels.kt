@@ -30,3 +30,8 @@ data class AutoResearch(
 )
 
 data class ResearchOutcome(val research: AutoResearch?, val message: String?)
+
+@Serializable
+data class ResolvePackagePayload(val packageName: String = "", val appName: String = "")
+
+data class ResolvePackageOutcome(val packageName: String?, val appName: String?, val message: String?)

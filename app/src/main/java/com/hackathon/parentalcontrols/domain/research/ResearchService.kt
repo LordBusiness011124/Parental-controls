@@ -7,6 +7,7 @@ import com.hackathon.parentalcontrols.domain.evidence.ClaimType
 import com.hackathon.parentalcontrols.domain.evidence.Evidence
 import com.hackathon.parentalcontrols.domain.evidence.EvidenceStatus
 import com.hackathon.parentalcontrols.domain.evidence.SourceTier
+import com.hackathon.parentalcontrols.domain.requests.PackageInput
 import com.hackathon.parentalcontrols.domain.scoring.Dimension
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -117,8 +118,41 @@ class ResearchService(
         }
     }
 
+    /** Resolves an app name (e.g. "Twitch") to its Android Play Store package ID using AI. */
+    suspend fun resolvePackage(appQuery: String): ResolvePackageOutcome {
+        val q = appQuery.trim()
+        if (q.length < 2) return ResolvePackageOutcome(null, null, "Enter at least 2 characters.")
+        if (!provider.isConfigured) return ResolvePackageOutcome(null, null, "AI is not configured in this build.")
+        try {
+            guard.acquire()?.let { return ResolvePackageOutcome(null, null, it) }
+            val raw = withTimeout(stepTimeoutMillis) { provider.generate(ResearchPrompts.resolveUser(q), ResearchPrompts.RESOLVE_SYSTEM) }
+            val payload = parse(ResolvePackagePayload.serializer(), raw)
+                ?: return ResolvePackageOutcome(null, null, "The AI answer could not be understood. Try pasting a Play Store link.")
+            val pkg = payload.packageName.trim()
+            if (!PackageInput.isPackageName(pkg)) {
+                return ResolvePackageOutcome(null, null, "Could not find a valid Android package ID for “$q”. Try pasting a Play Store link.")
+            }
+            return ResolvePackageOutcome(pkg, payload.appName.trim().take(60).ifBlank { null }, null)
+        } catch (e: TimeoutCancellationException) {
+            return ResolvePackageOutcome(null, null, "The AI service timed out.")
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: QuotaExceededException) {
+            guard.onQuotaExceeded()
+            return ResolvePackageOutcome(null, null, "The free AI quota was reached. Try again in a few minutes.")
+        } catch (e: Exception) {
+            return ResolvePackageOutcome(null, null, "The AI service is unavailable.")
+        }
+    }
+
     private fun <T> parse(s: kotlinx.serialization.KSerializer<T>, raw: String): T? = try {
-        if (raw.length > 60_000) null else json.decodeFromString(s, raw.trim().removePrefix("```json").removePrefix("```").removeSuffix("```").trim())
+        if (raw.length > 60_000) null else {
+            val cleaned = raw.trim().removePrefix("```json").removePrefix("```").removeSuffix("```").trim()
+            val start = cleaned.indexOf('{')
+            val end = cleaned.lastIndexOf('}')
+            val body = if (start >= 0 && end > start) cleaned.substring(start, end + 1) else cleaned
+            json.decodeFromString(s, body)
+        }
     } catch (e: Exception) { null }
 
     companion object {
@@ -138,6 +172,16 @@ class ResearchService(
 }
 
 object ResearchPrompts {
+    val RESOLVE_SYSTEM = """
+        You identify the official Google Play Android package ID for an app name.
+        Rules:
+        - Only return a package ID if you are confident it is the real official Android package on Google Play.
+        - If unsure or unknown, return an empty string for packageName.
+        - Respond with one JSON object: {"packageName":string,"appName":string}. No markdown.
+    """.trimIndent()
+
+    fun resolveUser(appQuery: String) = "App name: $appQuery"
+
     val DISCOVER_SYSTEM = """
         You help parents research an Android app. Name OFFICIAL, PRIMARY web pages about its safety: the developer's privacy policy, terms of service, safety or help-center pages, security advisories, and regulator publications.
         Rules:
