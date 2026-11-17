@@ -236,3 +236,33 @@ class ResolveInputTest {
         assertEquals(7, p.calls)
     }
 }
+
+class SchemaDriftTest {
+    private class P(val r: List<String>) : AiExplanationProvider {
+        var calls = 0
+        override val modelVersion = "m"; override val isConfigured = true
+        override suspend fun generate(prompt: String, system: String, grounded: Boolean): String = r[minOf(calls++, r.lastIndex)]
+    }
+    private val page = "Safety. " + "x ".repeat(1500) + "Teens can only be messaged by people they follow and are connected with. " + "y ".repeat(100)
+    private val fetch = PageFetcher { FetchResult.Page(it, "T", page) }
+    private val discover = """{"appName":"A","developer":"D","urls":[{"url":"https://dev.example/s","why":"w"}],"confidence":0.9}"""
+
+    @Test fun extraFieldsFromTheModelAreIgnored() = runTest {
+        val ex = """{"items":[{"sourceId":"S1","dimension":"STRANGER_CONTACT","claimType":"SAFETY_FEATURE","claim":"c","quote":"Teens can only be messaged by people they follow and are connected with.","confidence":1}],"note":"x"}"""
+        val r = ResearchService(P(listOf(discover, ex)), fetch).research("a.b").research!!
+        assertEquals(1, r.evidence.size)
+    }
+
+    @Test fun aWrongShapedAnswerIsNotUnderstoodNeverSilentlyEmpty() = runTest {
+        val wrong = """{"claims":[{"sourceId":"S1","quote":"Teens can only be messaged by people they follow and are connected with."}]}"""
+        val out = ResearchService(P(listOf(discover, wrong)), fetch).research("a.b")
+        assertNull(out.research); assertTrue(out.message!!.contains("could not be understood"))
+        val out2 = ResearchService(P(listOf("""{"pages":["https://x.example"]}""")), fetch).research("a.b")
+        assertTrue(out2.message!!.contains("could not be understood"))
+    }
+
+    @Test fun aGenuineEmptyListIsStillNothingFound() = runTest {
+        val out = ResearchService(P(listOf(discover, """{"items":[]}""")), fetch).research("a.b")
+        assertTrue(out.message!!.contains("nothing relevant"))
+    }
+}

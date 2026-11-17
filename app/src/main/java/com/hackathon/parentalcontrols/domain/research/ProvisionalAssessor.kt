@@ -112,9 +112,11 @@ object ProvisionalPrompts {
 class ProvisionalAssessor(
     private val provider: AiExplanationProvider,
     private val guard: AiGuard = AiGuard(),
-    private val timeoutMillis: Long = 60_000,
+    private val timeoutMillis: Long = 90_000,
+    private val onDebug: (String) -> Unit = {},
 ) {
-    private val json = Json { ignoreUnknownKeys = false; isLenient = false }
+    // Unknown extra fields are ignored (never acted on); every field that IS used is validated by ProvisionalValidator.
+    private val json = Json { ignoreUnknownKeys = true; isLenient = true }
 
     suspend fun propose(packageName: String, evidence: List<Evidence>): Result<List<DimensionInput>> {
         if (evidence.none { it.dimension != null }) return Result.failure(IllegalStateException("No evidence to rate"))
@@ -123,6 +125,7 @@ class ProvisionalAssessor(
             val raw = withTimeout(timeoutMillis) { provider.generate(ProvisionalPrompts.user(packageName, evidence), ProvisionalPrompts.SYSTEM) }
             val body = raw.trim().removePrefix("```json").removePrefix("```").removeSuffix("```").trim()
             val payload = json.decodeFromString(ProvisionalPayload.serializer(), body)
+            if (!body.contains("\"dimensions\"")) error("answer has no dimensions field")
             Result.success(ProvisionalValidator.validate(payload, evidence).first)
         } catch (e: TimeoutCancellationException) {
             Result.failure(IllegalStateException("The AI service timed out"))
@@ -131,6 +134,7 @@ class ProvisionalAssessor(
         } catch (e: QuotaExceededException) {
             guard.onQuotaExceeded(); Result.failure(IllegalStateException("The free AI quota was reached"))
         } catch (e: Exception) {
+            onDebug("assess failed: ${e::class.java.simpleName}: ${e.message?.take(200)}")
             Result.failure(IllegalStateException("The rating could not be produced"))
         }
     }

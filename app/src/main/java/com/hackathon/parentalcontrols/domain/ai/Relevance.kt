@@ -67,7 +67,7 @@ object RelevancePrompt {
     }
 }
 
-class RelevanceService(private val provider: AiExplanationProvider, private val timeoutMillis: Long = 45_000, private val guard: AiGuard = AiGuard()) {
+class RelevanceService(private val provider: AiExplanationProvider, private val timeoutMillis: Long = 90_000, private val guard: AiGuard = AiGuard()) {
     /** Returns suggestions, or a failure message. Never throws except cancellation. */
     suspend fun check(appName: String, packageName: String, evidence: List<Evidence>): Result<List<RelevanceItem>> {
         if (!provider.isConfigured) return Result.failure(IllegalStateException("AI is not configured"))

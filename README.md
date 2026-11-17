@@ -18,7 +18,7 @@ The safety score is an **explainable product heuristic**, not a probability of h
 | Gemini explanations | **Verified live on the emulator** through Firebase AI Logic with App Check (debug token) on the free Spark plan: real `gemini-3.5-flash` output passed validation and was used. Also checked against the Gemini API directly, including prompt-injection resistance. Not yet tried from the on-screen toggle/button, a release build (Play Integrity), or a physical device. |
 | Play link sharing | Works on emulator. |
 | Real, researched app reports | **26 real apps, 309 claims** researched from primary sources and independently re-verified (every quote re-fetched; `curation/check_claims.py` also audits numbers in claims). **18 are scored** (all six dimensions covered); 8 show *Insufficient evidence* (WhatsApp, Telegram, Candy Crush, Google Classroom, Among Us, Kahoot!, Subway Surfers, Zoom). 9 Duolingo quotes come from JavaScript-only pages and still need a human spot-check. Three clearly labeled **fictional** demo apps remain for the offline demo. Severity numbers are curator judgments; each dimension rests on a few sources. |
-| Live app search (child and parent) | **Verified end to end on the emulator** (PIN-gated parent, child search of reviewed apps, AI name lookup, Play-link share, child check, request, parent decision, child sees the decision). Free-tier AI quota limits how many checks can run per day; a full-score provisional rating was covered by unit tests but not captured live because the quota ran out. |
+| Live app search (child and parent) | **Verified end to end on the emulator** (PIN-gated parent, child search of reviewed apps, AI name lookup, Play-link share, child check, request, parent decision, child sees the decision). Free-tier AI quota limits how many checks can run per day; a full provisional rating was captured live (Brawl Stars: 7 verified claims, all six dimensions, 64/100, low confidence). Gemini itself is intermittently slow or unavailable; the app times out, retries and says so. |
 | Research an app not in the catalog | **Works live on the emulator** (Discord: 11 claims read from discord.com pages, 0 fabricated; a fake package returns nothing). Free tier, 2 AI calls per research. Preliminary findings only: no score. |
 | Evidence freshness check | Age-based check always works. The AI "check with web search" button reaches Gemini but **Google Search grounding hit the free-tier quota**, so the app shows "The free AI quota was reached" and keeps the age-based check; it likely needs a billed plan to run. |
 
@@ -53,7 +53,7 @@ Tests:
 firebase.projectId=...
 firebase.appId=...
 firebase.apiKey=...        # Firebase project identifier, protected by App Check; not a Gemini secret
-gemini.model=...           # a currently supported model name; chosen by configuration, not hardcoded
+gemini.model=...           # a currently supported model; configuration, not hardcoded. `gemini-3.5-flash-lite` answers in ~7-10 s; the larger `gemini-3.5-flash` took 40-80 s per call under load on 2026-11-17 and made the 3-call research flow too slow
 ```
 
 You also need an AI Logic-enabled Firebase project, App Check (Play Integrity in release; the debug provider in debug builds), and to verify current quotas and pricing. Without these, `isConfigured` is false and the UI says so. A parent must also switch AI on per install. Only the package name, age band and public curated evidence are sent. Never the child's name, request text, usage or device identifiers.

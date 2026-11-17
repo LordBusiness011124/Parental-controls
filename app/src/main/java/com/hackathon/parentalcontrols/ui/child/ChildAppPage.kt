@@ -88,7 +88,7 @@ fun ChildAppPage(profile: ChildProfile, pkg: String, catalog: Catalog?, containe
                         researching = false
                         if (out.research?.dimensions?.isNotEmpty() == true) onOpenReport()
                     }
-                }) { Text(if (researching) "Checking this app… about a minute" else "Check this app") }
+                }) { Text(if (researching) "Checking this app… this can take a minute or two" else "Check this app") }
                 Text("This reads public pages and gives a provisional rating. It can be wrong.", style = MaterialTheme.typography.bodySmall)
             } else Text("A parent can switch on AI checking to rate apps that are not in the list.", style = MaterialTheme.typography.bodySmall)
             message?.let { Text(it, color = MaterialTheme.colorScheme.error) }

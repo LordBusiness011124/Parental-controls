@@ -61,7 +61,7 @@ fun PreliminaryResearchCard(packageName: String, container: AppContainer, onOpen
                         message = out.message
                         busy = false
                     }
-                }) { Text(if (busy) "Researching… this can take a minute" else if (saved == null) "Research this app" else "Research again") }
+                }) { Text(if (busy) "Researching… this can take a minute or two" else if (saved == null) "Research this app" else "Research again") }
             }
             message?.let { Text(it, color = MaterialTheme.colorScheme.error) }
 

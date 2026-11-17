@@ -17,7 +17,7 @@ class ExplanationService(
     private val provider: AiExplanationProvider,
     private val cache: MutableMap<String, Explanation> = HashMap(),
     private val clock: () -> Long = System::currentTimeMillis,
-    private val timeoutMillis: Long = 20_000,
+    private val timeoutMillis: Long = 45_000,
     private val maxAttempts: Int = 2,
     private val backoffMillis: Long = 500,
     private val guard: AiGuard = AiGuard(clock = clock),

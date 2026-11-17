@@ -44,10 +44,13 @@ class ResearchService(
     private val guard: AiGuard = AiGuard(),
     private val today: () -> LocalDate = { LocalDate.now() },
     private val clock: () -> Long = System::currentTimeMillis,
-    private val stepTimeoutMillis: Long = 60_000,
+    private val stepTimeoutMillis: Long = 90_000,
+    /** Optional diagnostics (never used in production wiring): receives which step failed to parse and the start of the raw output. */
+    private val onDebug: (String) -> Unit = {},
 ) {
-    private val json = Json { ignoreUnknownKeys = false; isLenient = false }
-    private val assessor = ProvisionalAssessor(provider, guard, stepTimeoutMillis)
+    // Extra fields from the model are ignored; each used field is validated (sources, quotes, dimensions) before anything is kept.
+    private val json = Json { ignoreUnknownKeys = true; isLenient = true }
+    private val assessor = ProvisionalAssessor(provider, guard, stepTimeoutMillis, onDebug)
 
     suspend fun research(packageName: String): ResearchOutcome {
         if (!provider.isConfigured) return ResearchOutcome(null, "AI is not configured in this build.")
@@ -56,7 +59,7 @@ class ResearchService(
             // ---- Stage 1: candidate pages
             guard.acquire()?.let { return ResearchOutcome(null, it) }
             val candRaw = withTimeout(stepTimeoutMillis) { provider.generate(ResearchPrompts.discoverUser(packageName), ResearchPrompts.DISCOVER_SYSTEM) }
-            val cand = parse(CandidatePayload.serializer(), candRaw) ?: return ResearchOutcome(null, "The AI answer could not be understood. Try again later.")
+            val cand = parse(CandidatePayload.serializer(), candRaw)?.takeIf { candRaw.contains("\"urls\"") } ?: run { onDebug("discover unparseable: ${candRaw.take(900)}"); return ResearchOutcome(null, "The AI answer could not be understood. Try again later.") }
             val urls = cand.urls.map { it.url.trim() }.distinct().take(MAX_URLS)
             if (urls.isEmpty()) return ResearchOutcome(null, "The AI did not name any official pages for this app.")
 
@@ -81,8 +84,9 @@ class ResearchService(
             guard.acquire()?.let { return ResearchOutcome(null, it) }
             val sources = chosen.mapIndexed { i, p -> "S${i + 1}" to p }
             val exRaw = withTimeout(stepTimeoutMillis) { provider.generate(ResearchPrompts.extractUser(packageName, sources), ResearchPrompts.EXTRACT_SYSTEM) }
-            val ex = parse(ExtractionPayload.serializer(), exRaw) ?: return ResearchOutcome(null, "The AI answer could not be understood. Try again later.")
+            val ex = parse(ExtractionPayload.serializer(), exRaw)?.takeIf { exRaw.contains("\"items\"") } ?: run { onDebug("extract unparseable: ${exRaw.take(400)}"); return ResearchOutcome(null, "The AI answer could not be understood. Try again later.") }
 
+            if (ex.items.isEmpty()) onDebug("extract returned no items; raw: ${exRaw.take(700)}")
             val evidence = mutableListOf<Evidence>()
             val seenQuotes = HashSet<String>()
             for (item in ex.items.take(MAX_ITEMS)) {

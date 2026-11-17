@@ -16,7 +16,8 @@ class AutoResearchLiveTest {
 
     @Test fun researchesARealApp() = runBlocking {
         assumeTrue("Firebase AI is not configured", container.aiProvider.isConfigured)
-        val out = container.researchService.research(androidx.test.platform.app.InstrumentationRegistry.getArguments().getString("pkg") ?: "com.discord")
+        val svc = com.hackathon.parentalcontrols.domain.research.ResearchService(container.aiProvider, com.hackathon.parentalcontrols.data.research.HttpPageFetcher(), container.aiGuard, onDebug = { println("RLIVE dbg " + it.replace('\n', ' ')) })
+        val out = svc.research(androidx.test.platform.app.InstrumentationRegistry.getArguments().getString("pkg") ?: "com.discord")
         println("RLIVE message=${out.message}")
         val r = out.research
         println("RLIVE name=${r?.appNameGuess} dev=${r?.developerGuess} evidence=${r?.evidence?.size} skipped=${r?.skipped?.size}")
@@ -34,5 +35,14 @@ class AutoResearchLiveTest {
         val out = container.researchService.research("zz.nonexistent.appqwerty987")
         println("RLIVE fake: message=${out.message} evidence=${out.research?.evidence?.size}")
         assertTrue("must not invent evidence for an unknown app", (out.research?.evidence?.size ?: 0) == 0 || out.research!!.evidence.all { !it.quote.isNullOrBlank() })
+    }
+
+    @Test fun discoverStepTiming() = runBlocking {
+        assumeTrue("Firebase AI is not configured", container.aiProvider.isConfigured)
+        for (i in 1..2) {
+            val t0 = System.nanoTime()
+            val r = try { container.aiProvider.generate(com.hackathon.parentalcontrols.domain.research.ResearchPrompts.discoverUser("com.supercell.brawlstars"), com.hackathon.parentalcontrols.domain.research.ResearchPrompts.DISCOVER_SYSTEM) } catch (e: Exception) { "ERR ${e::class.java.simpleName}: ${e.message?.take(160)}" }
+            println("RLIVE discover #$i took ${(System.nanoTime() - t0) / 1_000_000} ms -> ${r.take(140).replace('\n', ' ')}")
+        }
     }
 }
