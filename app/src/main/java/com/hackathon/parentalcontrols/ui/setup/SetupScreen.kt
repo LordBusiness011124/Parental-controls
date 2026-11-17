@@ -31,7 +31,7 @@ import com.hackathon.parentalcontrols.data.auth.PinAuthenticator
 import com.hackathon.parentalcontrols.domain.profile.AgeBand
 
 @Composable
-fun SetupScreen(onComplete: (pin: String, nickname: String, ageBand: AgeBand) -> Unit) {
+fun SetupScreen(error: String? = null, onComplete: (pin: String, nickname: String, ageBand: AgeBand) -> Unit) {
     var pin by rememberSaveable { mutableStateOf("") }
     var confirm by rememberSaveable { mutableStateOf("") }
     var nickname by rememberSaveable { mutableStateOf("") }
@@ -84,6 +84,7 @@ fun SetupScreen(onComplete: (pin: String, nickname: String, ageBand: AgeBand) ->
             }
         }
 
+        error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
         Button(onClick = { onComplete(pin, nickname.trim(), ageBand) }, enabled = canContinue, modifier = Modifier.fillMaxWidth()) {
             Text("Save and switch to Child mode")
         }

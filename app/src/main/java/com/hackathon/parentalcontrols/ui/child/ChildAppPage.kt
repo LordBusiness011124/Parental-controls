@@ -76,10 +76,12 @@ fun ChildAppPage(profile: ChildProfile, pkg: String, catalog: Catalog?, containe
         else if (curated == null) {
             if (saved != null) Text(saved!!.ratingNote ?: "We read some pages but did not find enough for a rating.", style = MaterialTheme.typography.bodySmall)
             saved?.suggestedUrls?.filter { it.startsWith("https://") }?.takeIf { saved?.evidence.isNullOrEmpty() }?.take(3)?.forEach { u -> TextButton(onClick = { uri.openUri(u) }) { Text("Read: ${u.removePrefix("https://").take(50)}") } }
-            if (container.aiProvider.isConfigured && aiOn) {
+            if (saved != null) Text("A parent can run this check again.", style = MaterialTheme.typography.bodySmall)
+            else if (container.aiProvider.isConfigured && aiOn) {
                 OutlinedButton(enabled = !researching, modifier = Modifier.fillMaxWidth(), onClick = {
                     researching = true; message = null
                     scope.launch {
+                        if (!container.childAiBudget.tryConsume()) { researching = false; message = "You have used today's app checks. Ask a parent."; return@launch }
                         val out = container.researchService.research(pkg)
                         out.research?.let { container.autoResearchRepository.save(it) }
                         message = out.message ?: out.research?.ratingNote?.takeIf { it.isNotBlank() && out.research.dimensions.isEmpty() }

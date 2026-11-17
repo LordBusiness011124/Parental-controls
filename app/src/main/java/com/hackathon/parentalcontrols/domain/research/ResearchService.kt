@@ -136,6 +136,8 @@ class ResearchService(
     suspend fun resolvePackage(appQuery: String): ResolvePackageOutcome {
         val q = appQuery.trim()
         if (q.length < 2) return ResolvePackageOutcome(null, null, "Enter at least 2 characters.")
+        // Only something that looks like an app name is ever sent to the AI; arbitrary typed text is refused.
+        if (!APP_NAME.matches(q)) return ResolvePackageOutcome(null, null, "Use just the app's name (letters and numbers, up to 40 characters).")
         if (!provider.isConfigured) return ResolvePackageOutcome(null, null, "AI is not configured in this build.")
         try {
             guard.acquire()?.let { return ResolvePackageOutcome(null, null, it) }
@@ -170,6 +172,7 @@ class ResearchService(
     } catch (e: Exception) { null }
 
     companion object {
+        val APP_NAME = Regex("^[\\p{L}\\p{N} .:'&+!\\-]{2,40}$")
         const val MIN_EVIDENCE_FOR_RATING = 3
         const val MAX_URLS = 8
         const val MAX_PAGES = 5

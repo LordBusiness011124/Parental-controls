@@ -24,7 +24,7 @@ fun AppRoot(vm: RootViewModel) {
 
     when (val s = state) {
         RootState.Loading -> Box(Modifier.fillMaxSize(), Alignment.Center) { CircularProgressIndicator() }
-        RootState.NeedsSetup -> SetupScreen(onComplete = vm::completeSetup)
+        RootState.NeedsSetup -> SetupScreen(error = vm.setupError.collectAsState().value, onComplete = vm::completeSetup)
         is RootState.Ready -> when (mode) {
             Mode.CHILD -> ChildShell(s.profile, vm.container, verifyPin = vm::verifyPin, onParentUnlocked = vm::enterParentMode)
             Mode.PARENT -> ParentShell(s.profile, vm.container, onSwitchToChild = vm.session::enterChildMode)

@@ -7,14 +7,50 @@ object PageText {
         .replace('–', '-').replace('—', '-').replace(' ', ' ')
         .lowercase().replace(Regex("\\s+"), " ").trim()
 
+    private val SKIP_TAGS = setOf("script", "style", "noscript", "svg", "template")
+    const val MAX_HTML_CHARS = 1_500_000
+
+    /**
+     * Linear-time tag stripper (no backtracking regexes), safe on hostile input: every position is visited a bounded
+     * number of times, unclosed script/style blocks end the scan, and the input is capped.
+     */
     fun htmlToText(html: String): String {
-        var t = html.replace(Regex("(?is)<(script|style|noscript|svg|template)[^>]*>.*?</\\1>"), " ")
-        t = t.replace(Regex("(?s)<!--.*?-->"), " ").replace(Regex("(?s)<[^>]+>"), " ")
-        return decodeEntities(t).replace(Regex("\\s+"), " ").trim()
+        val src = if (html.length > MAX_HTML_CHARS) html.substring(0, MAX_HTML_CHARS) else html
+        val n = src.length
+        val sb = StringBuilder(n / 2)
+        var i = 0
+        while (i < n) {
+            val c = src[i]
+            if (c != '<') { sb.append(c); i++; continue }
+            if (src.startsWith("<!--", i)) { val e = src.indexOf("-->", i + 4); sb.append(' '); i = if (e < 0) n else e + 3; continue }
+            var j = i + 1
+            val closing = j < n && src[j] == '/'
+            if (closing) j++
+            val nameStart = j
+            while (j < n && (src[j].isLetterOrDigit() || src[j] == '-')) j++
+            if (j == nameStart) { sb.append('<'); i++; continue }          // a literal "<" in text, not a tag
+            val name = src.substring(nameStart, j).lowercase()
+            val gt = src.indexOf('>', j)
+            val tagEnd = if (gt < 0) n else gt + 1
+            if (!closing && name in SKIP_TAGS) {
+                val close = src.indexOf("</$name", tagEnd, ignoreCase = true)
+                val after = if (close < 0) -1 else src.indexOf('>', close)
+                sb.append(' ')
+                i = if (after < 0) n else after + 1
+                continue
+            }
+            sb.append(' '); i = tagEnd
+        }
+        return decodeEntities(sb.toString()).replace(Regex("\\s+"), " ").trim()
     }
 
-    fun title(html: String): String? =
-        Regex("(?is)<title[^>]*>(.*?)</title>").find(html)?.groupValues?.get(1)?.let { decodeEntities(it).replace(Regex("\\s+"), " ").trim() }?.takeIf { it.isNotEmpty() }
+    fun title(html: String): String? {
+        val head = if (html.length > MAX_HTML_CHARS) html.substring(0, MAX_HTML_CHARS) else html
+        val open = head.indexOf("<title", 0, ignoreCase = true).takeIf { it >= 0 } ?: return null
+        val start = head.indexOf('>', open).takeIf { it >= 0 }?.plus(1) ?: return null
+        val end = head.indexOf("</title", start, ignoreCase = true).takeIf { it >= 0 } ?: return null
+        return decodeEntities(head.substring(start, end)).replace(Regex("\\s+"), " ").trim().takeIf { it.isNotEmpty() }
+    }
 
     private val named = mapOf("amp" to "&", "lt" to "<", "gt" to ">", "quot" to "\"", "apos" to "'", "nbsp" to " ", "rsquo" to "’", "lsquo" to "‘", "ldquo" to "“", "rdquo" to "”", "ndash" to "–", "mdash" to "—")
 

@@ -98,6 +98,7 @@ fun ChildHomeScreen(
                     TextButton(enabled = !resolving, onClick = {
                         resolving = true; pasteError = null
                         resolveScope.launch {
+                            if (!container.childAiBudget.tryConsume()) { resolving = false; pasteError = "You have used today's app checks. Ask a parent."; return@launch }
                             val out = container.researchService.resolvePackage(query)
                             resolving = false
                             if (out.packageName != null) onOpenApp(out.packageName) else pasteError = out.message

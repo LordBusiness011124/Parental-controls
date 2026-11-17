@@ -6,55 +6,68 @@ import com.hackathon.parentalcontrols.domain.research.PageText
 import com.hackathon.parentalcontrols.domain.research.UrlSafety
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.net.HttpURLConnection
-import java.net.URI
+import okhttp3.Dns
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import okio.Buffer
+import okio.buffer
+import okio.source
+import java.net.InetAddress
+import java.util.concurrent.TimeUnit
 
 /**
  * Reads public pages with an honest user agent. Respects refusals: a site that blocks automated
- * access simply yields no evidence. Every hop (including redirects) is re-checked by [UrlSafety];
- * only text/html or text/plain is read, capped in size.
+ * access simply yields no evidence. Safety properties:
+ *  - the DNS step itself rejects any non-public address, so the connection can only go to addresses that were checked
+ *    (no check-then-connect gap for DNS rebinding); redirects are followed manually and each hop re-validated;
+ *  - https on port 443 only, no credentials, whole-call deadline, size cap on the decoded body, text content types only.
  */
 class HttpPageFetcher(private val resolver: UrlSafety.Resolver = UrlSafety.systemResolver) : PageFetcher {
+    private val client = OkHttpClient.Builder()
+        .followRedirects(false).followSslRedirects(false)
+        .connectTimeout(10, TimeUnit.SECONDS).readTimeout(15, TimeUnit.SECONDS).callTimeout(CALL_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+        .dns(object : Dns {
+            override fun lookup(hostname: String): List<InetAddress> = UrlSafety.publicAddresses(hostname, resolver)
+        })
+        .build()
+
     override suspend fun fetch(url: String): FetchResult = withContext(Dispatchers.IO) {
         var current = url
         repeat(MAX_REDIRECTS + 1) {
-            val uri: URI = UrlSafety.check(current, resolver).getOrElse { return@withContext FetchResult.Failed(it.message ?: "Unsafe URL") }
-            val conn = uri.toURL().openConnection() as HttpURLConnection
+            val uri = UrlSafety.check(current, resolver).getOrElse { return@withContext FetchResult.Failed(it.message ?: "Unsafe URL") }
+            val request = Request.Builder().url(uri.toString())
+                .header("User-Agent", "FamilyAppCheck/0.1 (parental-controls research; read-only)")
+                .header("Accept", "text/html,text/plain;q=0.9").header("Accept-Language", "en").build()
             try {
-                conn.instanceFollowRedirects = false
-                conn.connectTimeout = 10_000; conn.readTimeout = 15_000
-                conn.setRequestProperty("User-Agent", "FamilyAppCheck/0.1 (parental-controls research; read-only)")
-                conn.setRequestProperty("Accept", "text/html,text/plain;q=0.9")
-                conn.setRequestProperty("Accept-Language", "en")
-                val code = conn.responseCode
-                if (code in 300..399) {
-                    val loc = conn.getHeaderField("Location") ?: return@withContext FetchResult.Failed("Redirect without location")
-                    current = uri.resolve(loc).toString()
-                    return@repeat
+                client.newCall(request).execute().use { resp ->
+                    val code = resp.code
+                    if (code in 300..399) {
+                        val loc = resp.header("Location") ?: return@withContext FetchResult.Failed("Redirect without location")
+                        current = uri.resolve(loc).toString()
+                        return@repeat
+                    }
+                    if (code != 200) return@withContext FetchResult.Failed("HTTP $code")
+                    val type = resp.header("Content-Type")?.lowercase().orEmpty()
+                    if (!(type.startsWith("text/html") || type.startsWith("text/plain") || type.startsWith("application/xhtml"))) return@withContext FetchResult.Failed("Unsupported content type")
+                    val raw = readCapped(resp.body!!.source(), MAX_BYTES)
+                    val bytes = if (raw.size >= 2 && raw[0] == 0x1f.toByte() && raw[1] == 0x8b.toByte())   // some servers send gzip without the header
+                        java.util.zip.GZIPInputStream(raw.inputStream()).use { gz -> readCapped(gz.source().buffer(), MAX_BYTES) } else raw
+                    val html = String(bytes, Charsets.UTF_8)
+                    val text = if (type.startsWith("text/plain")) html else PageText.htmlToText(html)
+                    return@withContext FetchResult.Page(current, if (type.startsWith("text/plain")) null else PageText.title(html), text)
                 }
-                if (code != 200) return@withContext FetchResult.Failed("HTTP $code")
-                val type = conn.contentType?.lowercase().orEmpty()
-                if (!(type.startsWith("text/html") || type.startsWith("text/plain") || type.startsWith("application/xhtml"))) return@withContext FetchResult.Failed("Unsupported content type")
-                val bytes = conn.inputStream.use { it.readNBytesCapped(MAX_BYTES) }.let { raw ->
-                    if (raw.size >= 2 && raw[0] == 0x1f.toByte() && raw[1] == 0x8b.toByte()) {
-                        java.util.zip.GZIPInputStream(raw.inputStream()).use { it.readNBytesCapped(MAX_BYTES) }
-                    } else raw
-                }
-                val html = String(bytes, Charsets.UTF_8)
-                val text = if (type.startsWith("text/plain")) html else PageText.htmlToText(html)
-                return@withContext FetchResult.Page(current, if (type.startsWith("text/plain")) null else PageText.title(html), text)
             } catch (e: Exception) {
                 return@withContext FetchResult.Failed(e.javaClass.simpleName)
-            } finally { conn.disconnect() }
+            }
         }
         FetchResult.Failed("Too many redirects")
     }
 
-    private fun java.io.InputStream.readNBytesCapped(max: Int): ByteArray {
-        val out = java.io.ByteArrayOutputStream(); val buf = ByteArray(8192); var total = 0
-        while (true) { val n = read(buf); if (n < 0) break; total += n; if (total > max) break; out.write(buf, 0, n) }
-        return out.toByteArray()
+    private fun readCapped(source: okio.BufferedSource, max: Int): ByteArray {
+        val out = Buffer()
+        while (out.size < max && source.read(out, 8192) != -1L) { /* keep reading up to the cap */ }
+        return out.readByteArray(minOf(out.size, max.toLong()))
     }
 
-    companion object { const val MAX_REDIRECTS = 3; const val MAX_BYTES = 2_000_000 }
+    companion object { const val MAX_REDIRECTS = 3; const val MAX_BYTES = 2_000_000; const val CALL_TIMEOUT_SECONDS = 25L }
 }

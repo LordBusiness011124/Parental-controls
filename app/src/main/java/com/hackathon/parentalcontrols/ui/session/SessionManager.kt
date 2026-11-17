@@ -19,11 +19,16 @@ class SessionManager(
     val mode: StateFlow<Mode> = _mode.asStateFlow()
 
     private var lastInteraction = 0L
+    private var lastUnlockElapsed = -1L
 
     fun enterParentMode() {
         lastInteraction = elapsedRealtime()
+        lastUnlockElapsed = lastInteraction
         _mode.value = Mode.PARENT
     }
+
+    /** True if a parent entered the PIN within the last [millis] (stays true after relocking, so a parent can finish a Settings task). */
+    fun unlockedWithin(millis: Long) = lastUnlockElapsed >= 0 && elapsedRealtime() - lastUnlockElapsed < millis
 
     fun enterChildMode() {
         _mode.value = Mode.CHILD

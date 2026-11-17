@@ -39,9 +39,22 @@ class RootViewModel(val container: AppContainer) : ViewModel() {
     val scoreEngine get() = container.scoreEngine
 
     /** PIN is written first; a crash in between leaves setup incomplete, never a profile without a PIN. */
+    val setupError = MutableStateFlow<String?>(null)
+
     fun completeSetup(pin: String, nickname: String, ageBand: AgeBand) {
         viewModelScope.launch {
-            container.pinAuthenticator.setPin(pin)
+            setupError.value = null
+            val auth = container.pinAuthenticator
+            if (auth.isPinSet()) {
+                // A PIN already exists (e.g. an interrupted setup). It can only be reused, never silently replaced.
+                when (val r = auth.verify(pin)) {
+                    PinResult.Success -> Unit
+                    is PinResult.Locked -> { setupError.value = "Too many attempts. Try again later."; return@launch }
+                    else -> { setupError.value = "A parent PIN is already set on this device. Enter that PIN to continue."; return@launch }
+                }
+            } else {
+                auth.setPin(pin)
+            }
             pinSet.value = true
             container.profileRepository.createProfile(nickname, ageBand)
         }

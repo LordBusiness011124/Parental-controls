@@ -48,7 +48,7 @@ class AppContainer(context: Context) {
 
     val requestRepository: RequestRepository by lazy { RoomRequestRepository(database) }
     val profileRepository: ProfileRepository by lazy { RoomProfileRepository(database.childProfileDao()) }
-    val pinAuthenticator: PinAuthenticator by lazy { PinAuthenticator(DataStorePinStorage(appContext)) }
+    val pinAuthenticator: PinAuthenticator by lazy { PinAuthenticator(DataStorePinStorage(appContext), com.hackathon.parentalcontrols.data.auth.AndroidTimeSource(appContext)) }
     val evidenceProvider: CuratedEvidenceProvider by lazy { AssetCuratedEvidenceProvider(appContext) }
     val scoreEngine = ScoreEngine()
     val usageStore by lazy { RoomUsageStore(database.usageDao()) }
@@ -67,6 +67,8 @@ class AppContainer(context: Context) {
     val aiSettings by lazy { AiSettings(appContext) }
     val aiProvider by lazy { FirebaseGeminiProvider(appContext) }
     val aiGuard by lazy { com.hackathon.parentalcontrols.domain.ai.AiGuard(com.hackathon.parentalcontrols.data.ai.DailyAiBudget(appContext)) }
+    /** Separate, smaller allowance for checks a CHILD starts, so a child cannot use up the parent's AI budget. */
+    val childAiBudget by lazy { com.hackathon.parentalcontrols.data.ai.DailyAiBudget(appContext, limit = 12, prefix = "child_") }
     val explanationService by lazy { ExplanationService(aiProvider, guard = aiGuard) }
     val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val metaStore by lazy { MetaStore(appContext) }

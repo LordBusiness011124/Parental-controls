@@ -11,9 +11,12 @@ import java.time.LocalDate
 private val Context.budgetStore by preferencesDataStore(name = "ai_budget")
 
 /** Persisted per-day cap on real AI calls so a free tier cannot be drained by repeated taps or a restart. */
-class DailyAiBudget(private val context: Context, private val limit: Int = DEFAULT_LIMIT, private val today: () -> String = { LocalDate.now().toString() }) : AiBudget {
-    private val dayKey = stringPreferencesKey("day")
-    private val countKey = intPreferencesKey("count")
+class DailyAiBudget(
+    private val context: Context, private val limit: Int = DEFAULT_LIMIT, private val prefix: String = "",
+    private val today: () -> String = { LocalDate.now().toString() },
+) : AiBudget {
+    private val dayKey = stringPreferencesKey(prefix + "day")
+    private val countKey = intPreferencesKey(prefix + "count")
 
     override suspend fun tryConsume(): Boolean {
         var allowed = false

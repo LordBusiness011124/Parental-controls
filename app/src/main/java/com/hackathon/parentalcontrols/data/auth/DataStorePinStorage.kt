@@ -17,6 +17,9 @@ class DataStorePinStorage(private val context: Context) : PinStorage {
     private val iterKey = intPreferencesKey("iterations")
     private val failedKey = intPreferencesKey("failed_attempts")
     private val lockedKey = longPreferencesKey("locked_until")
+    private val lockStartKey = longPreferencesKey("lock_start_elapsed")
+    private val lockDurKey = longPreferencesKey("lock_duration")
+    private val lockBootKey = intPreferencesKey("lock_boot")
 
     override suspend fun read(): PinRecord? {
         val p = context.pinStore.data.first()
@@ -28,6 +31,9 @@ class DataStorePinStorage(private val context: Context) : PinStorage {
             iterations = p[iterKey] ?: return null,
             failedAttempts = p[failedKey] ?: 0,
             lockedUntilMillis = p[lockedKey] ?: 0L,
+            lockStartElapsed = p[lockStartKey] ?: 0L,
+            lockDurationMillis = p[lockDurKey] ?: 0L,
+            lockBootCount = p[lockBootKey] ?: -1,
         )
     }
 
@@ -38,6 +44,9 @@ class DataStorePinStorage(private val context: Context) : PinStorage {
             it[iterKey] = record.iterations
             it[failedKey] = record.failedAttempts
             it[lockedKey] = record.lockedUntilMillis
+            it[lockStartKey] = record.lockStartElapsed
+            it[lockDurKey] = record.lockDurationMillis
+            it[lockBootKey] = record.lockBootCount
         }
     }
 }

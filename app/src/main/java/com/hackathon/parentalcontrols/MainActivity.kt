@@ -1,9 +1,10 @@
 package com.hackathon.parentalcontrols
 
-import android.content.Intent
 import android.os.Bundle
-import com.hackathon.parentalcontrols.domain.requests.PackageInput
-import com.hackathon.parentalcontrols.ui.child.SharedLinks
+import android.view.WindowManager
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import com.hackathon.parentalcontrols.ui.session.Mode
 import android.view.MotionEvent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -19,16 +20,15 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.hackathon.parentalcontrols.ui.AppRoot
 import com.hackathon.parentalcontrols.ui.RootViewModel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
-    companion object { const val EXTRA_SHARED_PACKAGE = "shared_package" }
-
     private val container get() = (application as ParentalApp).container
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        consumeShare(intent)
-        container.checkSoon() // recheck on start to cover broadcasts missed while the process was not running
+        // Recheck to cover broadcasts missed while the process was not running; off the main thread so launch stays fast.
+        container.appScope.launch { container.checkSoon() }
         setContent {
             val vm: RootViewModel = viewModel(factory = object : ViewModelProvider.Factory {
                 @Suppress("UNCHECKED_CAST")
@@ -40,20 +40,15 @@ class MainActivity : ComponentActivity() {
                     container.session.checkInactivity()
                 }
             }
+            val mode by container.session.mode.collectAsState()
+            LaunchedEffect(mode) {
+                // Parent screens show reports and decisions; keep them out of screenshots, recents thumbnails and screen sharing in release builds.
+                if (!BuildConfig.DEBUG) {
+                    if (mode == Mode.PARENT) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE) else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+                }
+            }
             MaterialTheme { Surface(Modifier.fillMaxSize().safeDrawingPadding()) { AppRoot(vm) } }
         }
-    }
-
-    override fun onNewIntent(intent: Intent) {
-        super.onNewIntent(intent)
-        consumeShare(intent)
-    }
-
-    private fun consumeShare(intent: Intent?) {
-        val pkg = intent?.getStringExtra(EXTRA_SHARED_PACKAGE) ?: return
-        intent.removeExtra(EXTRA_SHARED_PACKAGE)
-        // Re-validate even though the sender is our own activity, and always land in Child mode.
-        if (PackageInput.isPackageName(pkg)) { container.session.enterChildMode(); SharedLinks.offer(pkg) }
     }
 
     override fun onStop() {

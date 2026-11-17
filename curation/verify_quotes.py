@@ -30,7 +30,7 @@ def norm(s: str) -> str:
 
 
 def page_text(url: str) -> str:
-    p = subprocess.run(["curl", "-sL", "--max-time", "30", "-A", UA, "-H", "Accept-Language: en", "-w", "\n%{http_code}", url],
+    p = subprocess.run(["curl", "-sL", "--proto", "=https", "--proto-redir", "=https", "--max-filesize", "5000000", "--max-time", "30", "-A", UA, "-H", "Accept-Language: en", "-w", "\n%{http_code}", "--", url],
                        capture_output=True)
     body, _, code = p.stdout.rpartition(b"\n")
     if code.strip() != b"200":

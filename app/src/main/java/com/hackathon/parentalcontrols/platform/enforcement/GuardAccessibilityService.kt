@@ -10,7 +10,9 @@ import android.view.accessibility.AccessibilityEvent
 import com.hackathon.parentalcontrols.ParentalApp
 import com.hackathon.parentalcontrols.domain.enforcement.BlockReason
 import com.hackathon.parentalcontrols.domain.enforcement.EnforcementRules
+import com.hackathon.parentalcontrols.domain.enforcement.SettingsGuard
 import com.hackathon.parentalcontrols.domain.enforcement.Verdict
+import com.hackathon.parentalcontrols.ui.session.Mode
 import com.hackathon.parentalcontrols.domain.policies.AppPolicy
 import com.hackathon.parentalcontrols.domain.requests.SubmitResult
 import com.hackathon.parentalcontrols.platform.notifications.Notifier
@@ -109,10 +111,16 @@ class GuardAccessibilityService : AccessibilityService() {
     override fun onAccessibilityEvent(event: AccessibilityEvent) {
         if (event.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
         val pkg = event.packageName?.toString() ?: return
-        scope.launch { lock.withLock { handle(pkg) } }
+        val cls = event.className?.toString()
+        scope.launch { lock.withLock { handle(pkg, cls) } }
     }
 
-    private suspend fun handle(pkg: String) {
+    private suspend fun handle(pkg: String, className: String?) {
+        if (SettingsGuard.isSensitive(pkg, className) && container.session.mode.value == Mode.CHILD && !container.session.unlockedWithin(SettingsGuard.PARENT_GRACE_MILLIS)) {
+            performGlobalAction(GLOBAL_ACTION_HOME)
+            overlay.show("Settings are locked", "This Settings page can change Family App Check, so it is locked. Ask a parent to unlock it.", null)
+            return
+        }
         if (allowlist.isIgnorable(pkg) && pkg != packageName) return
         if (allowlist.isAllowlisted(pkg)) { container.usageAccountant.onForeground(null); lastForeground = null; return }
         lastForeground = pkg

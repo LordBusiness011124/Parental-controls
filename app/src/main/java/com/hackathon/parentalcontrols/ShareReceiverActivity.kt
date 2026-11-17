@@ -16,8 +16,12 @@ class ShareReceiverActivity : Activity() {
         super.onCreate(savedInstanceState)
         val text = intent?.takeIf { it.action == Intent.ACTION_SEND }?.getCharSequenceExtra(Intent.EXTRA_TEXT)?.toString().orEmpty().take(2048)
         when (val r = PackageInput.fromSharedText(text)) {
-            is PackageInput.Valid -> startActivity(Intent(this, MainActivity::class.java)
-                .putExtra(MainActivity.EXTRA_SHARED_PACKAGE, r.packageName).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP))
+            is PackageInput.Valid -> {
+                // In-process hand-off: nothing for another app to spoof on the exported launcher activity.
+                (application as ParentalApp).container.session.enterChildMode()
+                com.hackathon.parentalcontrols.ui.child.SharedLinks.offer(r.packageName)
+                startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP))
+            }
             is PackageInput.Invalid -> Toast.makeText(this, r.reason, Toast.LENGTH_LONG).show()
         }
         finish()

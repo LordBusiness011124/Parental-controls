@@ -1,5 +1,7 @@
 package com.hackathon.parentalcontrols.data.auth
 
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import java.security.MessageDigest
 import java.security.SecureRandom
 import javax.crypto.SecretKeyFactory
@@ -11,13 +13,25 @@ data class PinRecord(
     val hash: ByteArray,
     val iterations: Int,
     val failedAttempts: Int = 0,
-    /** Wall-clock epoch millis. Wall clock is used because it survives reboot; see limitations. */
+    /** Wall-clock deadline, kept only as a fallback across reboots (the wall clock can be changed). */
     val lockedUntilMillis: Long = 0L,
+    /** Monotonic time the lock started and how long it lasts; immune to wall-clock changes within a boot. */
+    val lockStartElapsed: Long = 0L,
+    val lockDurationMillis: Long = 0L,
+    val lockBootCount: Int = -1,
 )
 
 interface PinStorage {
     suspend fun read(): PinRecord?
     suspend fun write(record: PinRecord)
+}
+
+/** Time sources for lockout. Elapsed time does not move when the user edits the date or time. */
+interface TimeSource {
+    fun wallMillis(): Long
+    fun elapsedMillis(): Long
+    /** Increments on every reboot, so a lock can tell whether the monotonic clock is still comparable. */
+    fun bootCount(): Int
 }
 
 sealed interface PinResult {
@@ -28,41 +42,63 @@ sealed interface PinResult {
 }
 
 /**
- * PBKDF2-HMAC-SHA256 with a random per-install salt (vetted slow hash available on all API 29+
- * devices) and persisted attempt throttling. There is deliberately no reset path: a forgotten PIN
- * requires clearing app data, which also removes the profile and policies.
+ * PBKDF2-HMAC-SHA256 with a random per-install salt and persisted, clock-tamper-resistant throttling.
+ * Verification is serialized so parallel guesses cannot all read the same failure count. There is
+ * deliberately no reset path: a forgotten PIN requires clearing app data, which also removes the profile.
  */
 class PinAuthenticator(
     private val storage: PinStorage,
-    private val clock: () -> Long = System::currentTimeMillis,
+    private val time: TimeSource = DefaultTimeSource,
     private val iterations: Int = DEFAULT_ITERATIONS,
     private val random: SecureRandom = SecureRandom(),
 ) {
+    private val lock = Mutex()
+
     suspend fun isPinSet(): Boolean = storage.read() != null
 
-    suspend fun setPin(pin: String) {
+    suspend fun setPin(pin: String) = lock.withLock {
         require(isValidFormat(pin)) { "PIN must be $MIN_LENGTH-$MAX_LENGTH digits" }
+        // Never replace an existing PIN here; changing it must go through verification first.
+        check(storage.read() == null) { "A PIN is already set" }
         val salt = ByteArray(SALT_BYTES).also(random::nextBytes)
         storage.write(PinRecord(salt, derive(pin, salt, iterations), iterations))
     }
 
-    suspend fun verify(pin: String): PinResult {
-        val record = storage.read() ?: return PinResult.NotSet
-        val now = clock()
-        if (now < record.lockedUntilMillis) return PinResult.Locked(record.lockedUntilMillis)
+    suspend fun verify(pin: String): PinResult = lock.withLock {
+        val record = storage.read() ?: return@withLock PinResult.NotSet
+        val remaining = remainingLock(record)
+        if (remaining > 0) return@withLock PinResult.Locked(time.wallMillis() + remaining)
 
         val matches = isValidFormat(pin) &&
             MessageDigest.isEqual(derive(pin, record.salt, record.iterations), record.hash)
         if (matches) {
-            if (record.failedAttempts != 0 || record.lockedUntilMillis != 0L) {
-                storage.write(record.copy(failedAttempts = 0, lockedUntilMillis = 0L))
+            if (record.failedAttempts != 0 || record.lockDurationMillis != 0L) {
+                storage.write(record.copy(failedAttempts = 0, lockedUntilMillis = 0L, lockDurationMillis = 0L, lockStartElapsed = 0L, lockBootCount = -1))
             }
-            return PinResult.Success
+            return@withLock PinResult.Success
         }
         val failures = record.failedAttempts + 1
-        val lockedUntil = now + lockoutMillis(failures)
-        storage.write(record.copy(failedAttempts = failures, lockedUntilMillis = if (lockedUntil > now) lockedUntil else 0L))
-        return PinResult.Wrong(failures, if (lockedUntil > now) lockedUntil else 0L)
+        val duration = lockoutMillis(failures)
+        val wall = time.wallMillis()
+        storage.write(record.copy(
+            failedAttempts = failures,
+            lockedUntilMillis = if (duration > 0) wall + duration else 0L,
+            lockStartElapsed = time.elapsedMillis(), lockDurationMillis = duration, lockBootCount = time.bootCount(),
+        ))
+        PinResult.Wrong(failures, if (duration > 0) wall + duration else 0L)
+    }
+
+    /** Milliseconds of lockout left. Within one boot only the monotonic clock counts; after a reboot the wall clock is a fallback. */
+    private fun remainingLock(r: PinRecord): Long {
+        val duration = r.lockDurationMillis
+        if (duration <= 0L) return 0L
+        if (time.bootCount() == r.lockBootCount) {
+            return (duration - (time.elapsedMillis() - r.lockStartElapsed)).coerceIn(0L, duration)
+        }
+        // Rebooted: monotonic time restarted. If the wall clock now reads earlier than when the lock began, assume tampering and keep the full lock.
+        val wall = time.wallMillis()
+        val wallStart = r.lockedUntilMillis - duration
+        return if (wall < wallStart) duration else (r.lockedUntilMillis - wall).coerceIn(0L, duration)
     }
 
     private fun derive(pin: String, salt: ByteArray, iterations: Int): ByteArray {
@@ -72,6 +108,12 @@ class PinAuthenticator(
         } finally {
             spec.clearPassword()
         }
+    }
+
+    object DefaultTimeSource : TimeSource {
+        override fun wallMillis() = System.currentTimeMillis()
+        override fun elapsedMillis() = android.os.SystemClock.elapsedRealtime()
+        override fun bootCount() = 0
     }
 
     companion object {

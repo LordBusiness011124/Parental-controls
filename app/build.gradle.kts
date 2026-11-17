@@ -14,8 +14,8 @@ android {
         applicationId = "com.hackathon.parentalcontrols"
         minSdk = 29
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "1.0.0"
         // Firebase AI Logic config comes from gradle properties / local.properties (never committed). Empty = AI disabled.
         // The Firebase API key is a project identifier protected by App Check, not a Gemini secret; no Gemini key is embedded.
         fun cfg(name: String) = (project.findProperty(name) as String?)?.replace("\"", "") ?: ""
@@ -62,6 +62,7 @@ dependencies {
     implementation(libs.firebase.ai)
     implementation(libs.firebase.appcheck.playintegrity)
     debugImplementation(libs.firebase.appcheck.debug)
+    implementation(libs.okhttp)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.android)
     debugImplementation(libs.compose.ui.tooling)

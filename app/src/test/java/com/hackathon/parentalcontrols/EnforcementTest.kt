@@ -84,3 +84,27 @@ class EnforcementTest {
         assertNotNull(w.check(1_020_000 + 3_600_000, 25_000, "Asia/Tokyo"))
     }
 }
+
+class SettingsGuardTest {
+    @org.junit.Test fun blocksPagesThatCanDisableOrWipeTheGuard() {
+        listOf("com.android.settings.Settings\$AccessibilitySettingsActivity", "com.android.settings.applications.InstalledAppDetails",
+            "com.android.settings.Settings\$DateTimeSettingsActivity", "com.android.settings.deviceadminadd.DeviceAdminAdd", "com.android.settings.Settings\$AppInfoActivity")
+            .forEach { org.junit.Assert.assertTrue(it, SettingsGuard.isSensitive("com.android.settings", it)) }
+    }
+
+    @org.junit.Test fun leavesEverydaySettingsAndOtherAppsAlone() {
+        listOf("com.android.settings.Settings", "com.android.settings.wifi.WifiSettings", "com.android.settings.Settings\$BluetoothSettingsActivity")
+            .forEach { org.junit.Assert.assertFalse(it, SettingsGuard.isSensitive("com.android.settings", it)) }
+        org.junit.Assert.assertFalse(SettingsGuard.isSensitive("com.other.app", "com.other.AccessibilityActivity"))
+        org.junit.Assert.assertFalse(SettingsGuard.isSensitive("com.android.settings", null))
+    }
+
+    @org.junit.Test fun parentGraceWindowStaysOpenAfterRelocking() {
+        var t = 0L; val s = com.hackathon.parentalcontrols.ui.session.SessionManager({ t })
+        org.junit.Assert.assertFalse(s.unlockedWithin(SettingsGuard.PARENT_GRACE_MILLIS))
+        s.enterParentMode(); s.enterChildMode(); t = 60_000
+        org.junit.Assert.assertTrue(s.unlockedWithin(SettingsGuard.PARENT_GRACE_MILLIS))
+        t = SettingsGuard.PARENT_GRACE_MILLIS + 1
+        org.junit.Assert.assertFalse(s.unlockedWithin(SettingsGuard.PARENT_GRACE_MILLIS))
+    }
+}
