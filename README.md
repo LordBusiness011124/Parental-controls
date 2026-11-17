@@ -1,5 +1,7 @@
 # Family App Check (Android prototype)
 
+> **Submission overview:** [docs/SUBMISSION.md](docs/SUBMISSION.md) · **Security notes:** [SECURITY.md](SECURITY.md)
+
 A one-device Android prototype that helps a parent answer: *"Should my child use this app, what could go wrong, and which precautions would help?"* A child asks for an app, the parent sees an age-specific, source-backed report, and decides: approve, deny, or approve with a daily time limit.
 
 The safety score is an **explainable product heuristic**, not a probability of harm or a security certification. Nothing is ever approved automatically. See [docs/ANDROID_BUILD_PLAN.md](docs/ANDROID_BUILD_PLAN.md) for the full brief this follows.
@@ -15,12 +17,14 @@ The safety score is an **explainable product heuristic**, not a probability of h
 | Permission inspection and change alerts | Works on emulator against real installed apps. |
 | Gemini explanations | **Verified live on the emulator** through Firebase AI Logic with App Check (debug token) on the free Spark plan: real `gemini-3.5-flash` output passed validation and was used. Also checked against the Gemini API directly, including prompt-injection resistance. Not yet tried from the on-screen toggle/button, a release build (Play Integrity), or a physical device. |
 | Play link sharing | Works on emulator. |
-| Real, researched app reports | **26 real apps** researched from primary sources and independently re-verified (every quote re-fetched; `curation/check_claims.py` also audits numbers in claims). **18 are scored** (all six dimensions covered); 8 show *Insufficient evidence* (WhatsApp, Telegram, Candy Crush, Google Classroom, Among Us, Kahoot!, Subway Surfers, Zoom). 9 Duolingo quotes come from JavaScript-only pages and still need a human spot-check. Three clearly labeled **fictional** demo apps remain for the offline demo. Severity numbers are curator judgments; each dimension rests on a few sources. |
+| Real, researched app reports | **26 real apps, 309 claims** researched from primary sources and independently re-verified (every quote re-fetched; `curation/check_claims.py` also audits numbers in claims). **18 are scored** (all six dimensions covered); 8 show *Insufficient evidence* (WhatsApp, Telegram, Candy Crush, Google Classroom, Among Us, Kahoot!, Subway Surfers, Zoom). 9 Duolingo quotes come from JavaScript-only pages and still need a human spot-check. Three clearly labeled **fictional** demo apps remain for the offline demo. Severity numbers are curator judgments; each dimension rests on a few sources. |
 | Live app search (child and parent) | **Verified end to end on the emulator** (PIN-gated parent, child search of reviewed apps, AI name lookup, Play-link share, child check, request, parent decision, child sees the decision). Free-tier AI quota limits how many checks can run per day; a full-score provisional rating was covered by unit tests but not captured live because the quota ran out. |
 | Research an app not in the catalog | **Works live on the emulator** (Discord: 11 claims read from discord.com pages, 0 fabricated; a fake package returns nothing). Free tier, 2 AI calls per research. Preliminary findings only: no score. |
 | Evidence freshness check | Age-based check always works. The AI "check with web search" button reaches Gemini but **Google Search grounding hit the free-tier quota**, so the app shows "The free AI quota was reached" and keeps the age-based check; it likely needs a billed plan to run. |
 
 ## Build and run
+
+For a build with **no Firebase keys baked in** (safe to hand to someone else; live AI is simply off), pass empty properties: `./gradlew assembleDebug -Pfirebase.projectId= -Pfirebase.appId= -Pfirebase.apiKey= -Pgemini.model=`.
 
 Requirements: JDK 17, Android SDK (platform 35, build-tools 35.0.0), an Android 10+ (API 29+) device or emulator.
 
@@ -34,7 +38,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 Tests:
 
 ```bash
-./gradlew testDebugUnitTest            # 108 JVM tests: scoring, provisional ratings, PIN, session, usage accounting, AI/research validation, URL safety, catalog provenance
+./gradlew testDebugUnitTest            # 127 JVM tests: scoring, provisional ratings, PIN, session, usage accounting, AI/research validation, URL safety, catalog provenance
 ./gradlew connectedDebugAndroidTest    # on-device tests: Room transactions, dedup, migrations, alerts (uninstalls the app afterwards, erasing its data)
 ./gradlew lintDebug
 ```

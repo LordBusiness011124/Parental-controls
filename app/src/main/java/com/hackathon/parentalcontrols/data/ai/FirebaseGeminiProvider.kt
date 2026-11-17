@@ -10,8 +10,6 @@ import com.google.firebase.ai.type.Tool
 import com.google.firebase.ai.type.content
 import com.google.firebase.ai.type.generationConfig
 import com.google.firebase.appcheck.FirebaseAppCheck
-import com.google.firebase.appcheck.debug.DebugAppCheckProviderFactory
-import com.google.firebase.appcheck.playintegrity.PlayIntegrityAppCheckProviderFactory
 import com.hackathon.parentalcontrols.BuildConfig
 import com.hackathon.parentalcontrols.domain.ai.AiExplanationProvider
 import com.hackathon.parentalcontrols.domain.ai.QuotaExceededException
@@ -34,9 +32,7 @@ class FirebaseGeminiProvider(private val context: Context) : AiExplanationProvid
             FirebaseOptions.Builder().setProjectId(BuildConfig.FIREBASE_PROJECT_ID).setApplicationId(BuildConfig.FIREBASE_APP_ID)
                 .setApiKey(BuildConfig.FIREBASE_API_KEY).build(),
         )
-        FirebaseAppCheck.getInstance(a).installAppCheckProviderFactory(
-            if (BuildConfig.DEBUG) DebugAppCheckProviderFactory.getInstance() else PlayIntegrityAppCheckProviderFactory.getInstance(),
-        )
+        FirebaseAppCheck.getInstance(a).installAppCheckProviderFactory(AppCheckProviders.factory())
         a
     }
 

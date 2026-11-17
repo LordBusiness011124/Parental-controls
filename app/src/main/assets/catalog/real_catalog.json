@@ -5099,20 +5099,6 @@
      "quote": "If you find content that shouldn't be on Pinterest, you can report it for us to review. You’ll still be able to see someone’s account, boards, Pins and comments after you report them. To see less of their content, you can unfollow or block this person ."
     },
     {
-     "id": "pinterest-9",
-     "packageName": "com.pinterest",
-     "claimType": "SAFETY_FEATURE",
-     "claim": "Users can refine their home feed recommendations to turn off recommendations based on engaged Pins or reduce generative AI content across categories.",
-     "sourceUrl": "https://help.pinterest.com/en/article/tune-your-home-feed",
-     "sourceTitle": "Refine your recommendations | Pinterest help",
-     "publisher": "Pinterest, Inc.",
-     "sourceTier": "DEVELOPER_DOC",
-     "checkedAt": "2026-11-15",
-     "status": "NOT_APPLICABLE",
-     "isDemo": false,
-     "quote": "Use the Show AI content toggle to reduce AI content in your feed. If you turn this toggle off, all AI topics will be turned off. You can also manually turn individual topics on or off under the Manage AI content by topic section."
-    },
-    {
      "id": "pinterest-10",
      "packageName": "com.pinterest",
      "claimType": "MONETIZATION",
@@ -5267,23 +5253,21 @@
      "baseSeverity": 2.5,
      "traits": [],
      "evidenceIds": [
-      "pinterest-8",
-      "pinterest-9"
+      "pinterest-8"
      ],
-     "concern": "Visual discovery feed of user-saved and generative-AI Pins; includes reporting/blocking tools and feed refinement controls to reduce AI or unwanted topics.",
+     "concern": "Visual discovery feed of user-saved and generative-AI Pins; includes reporting and blocking tools.",
      "remainingRisk": "Visual search and home feed recommendations can still surface body-image, aesthetic, or mature themes that do not cross removal thresholds.",
-     "parentAction": "Use 'Refine your recommendations' together to tune home-feed topics and turn off unwanted categories or AI content.",
+     "parentAction": "Review the reporting and blocking tools together and check the home feed together.",
      "mitigations": [
       {
        "id": "pinterest-m7",
        "dimension": "CONTENT",
        "evidenceIds": [
-        "pinterest-8",
-        "pinterest-9"
+        "pinterest-8"
        ],
        "effectiveness": 0.2,
        "verificationState": "RECOMMENDED_NOT_VERIFIED",
-       "explanation": "Users can report or block accounts and use Refine your recommendations to turn off specific topics or AI content."
+       "explanation": "Users can report or block accounts."
       }
      ]
     },
@@ -5302,14 +5286,11 @@
     {
      "dimension": "ENGAGEMENT",
      "baseSeverity": 2.5,
-     "traits": [
-      "AUTOPLAY_INFINITE_FEED"
-     ],
+     "traits": [],
      "evidenceIds": [
-      "pinterest-9",
       "pinterest-11"
      ],
-     "concern": "Infinite visual recommendation grid based on saves, searches, and browsing activity; Pinterest experiments with school-day reminders for teens to pause notifications.",
+     "concern": "Recommendations are based on saves, searches, and browsing activity; Pinterest runs a school-day reminder for teens to pause notifications.",
      "remainingRisk": "The school-day reminder is described by Pinterest as an experiment rather than an enforced daily time cap.",
      "parentAction": "Set a daily app timer in Android Digital Wellbeing or Family Link.",
      "mitigations": [

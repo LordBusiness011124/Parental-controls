@@ -407,18 +407,17 @@ def pinterest(ids):
          "Teens aged 16-17 can choose to make their profile public or re-enable comments unless settings are locked with a parental passcode.", "Lock social permissions with a parental passcode and review mutual followers with your teen.",
          [mit(p, 5, "STRANGER_CONTACT", ids(5, 6), 0.35, ON, "Profiles are private by default under 18 (mandatory for 13-15), and under-16 messaging is limited to mutual followers.", [T, O]),
           mit(p, 6, "STRANGER_CONTACT", ids(7), 0.15, ON, "Comments are automatically turned off by default on Pins created by users under 18.", [T, O])]),
-     dim("CONTENT", 2.5, ids(8, 9), "Visual discovery feed of user-saved and generative-AI Pins; includes reporting/blocking tools and feed refinement controls to reduce AI or unwanted topics.",
-         "Visual search and home feed recommendations can still surface body-image, aesthetic, or mature themes that do not cross removal thresholds.", "Use 'Refine your recommendations' together to tune home-feed topics and turn off unwanted categories or AI content.",
-         [mit(p, 7, "CONTENT", ids(8, 9), 0.2, REC, "Users can report or block accounts and use Refine your recommendations to turn off specific topics or AI content.")]),
+     dim("CONTENT", 2.5, ids(8), "Visual discovery feed of user-saved and generative-AI Pins; includes reporting and blocking tools.",
+         "Visual search and home feed recommendations can still surface body-image, aesthetic, or mature themes that do not cross removal thresholds.", "Review the reporting and blocking tools together and check the home feed together.",
+         [mit(p, 7, "CONTENT", ids(8), 0.2, REC, "Users can report or block accounts.")]),
      dim("SPENDING", 2.0, ids(10), "Product Pins showcase items from merchants and link out to external merchant websites to buy products.",
          "Checkout happens on external merchant websites, but shoppable Product Pins and 'Shop the look' prompts appear throughout search and boards.", "Discuss external shopping links with your teen and avoid saving payment cards in mobile browsers.", []),
-     dim("ENGAGEMENT", 2.5, ids(9, 11), "Infinite visual recommendation grid based on saves, searches, and browsing activity; Pinterest experiments with school-day reminders for teens to pause notifications.",
+     dim("ENGAGEMENT", 2.5, ids(11), "Recommendations are based on saves, searches, and browsing activity; Pinterest runs a school-day reminder for teens to pause notifications.",
          "The school-day reminder is described by Pinterest as an experiment rather than an enforced daily time cap.", "Set a daily app timer in Android Digital Wellbeing or Family Link.",
-         [mit(p, 8, "ENGAGEMENT", ids(11), 0.1, ON, "Pinterest displays school-day reminders prompting teens to put down their phone and pause notifications.", [T, O])],
-         traits=["AUTOPLAY_INFINITE_FEED"]),
+         [mit(p, 8, "ENGAGEMENT", ids(11), 0.1, ON, "Pinterest displays school-day reminders prompting teens to put down their phone and pause notifications.", [T, O])]),
     ]
 apps.append(build("pinterest", "com.pinterest", "pinterest", "Pinterest", "Pinterest", "https://play.google.com/store/apps/details?id=com.pinterest", "Social", 13,
-                  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], pinterest))
+                  [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11], pinterest))  # item 9 (tune-your-home-feed) no longer verifies: page changed; dropped 2026-11-17
 
 # ---- Telegram: 5 of 6 dimensions covered from official Telegram Privacy Policy, Terms of Service, and FAQ. ENGAGEMENT is left unassessed because Telegram's official documentation contains no claims on engagement design or screen-time controls. Unscored.
 def telegram(ids):
