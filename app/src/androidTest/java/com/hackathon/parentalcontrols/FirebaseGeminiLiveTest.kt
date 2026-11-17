@@ -35,6 +35,7 @@ class FirebaseGeminiLiveTest {
         val (e, err) = c.explanationService.explain(tiktok, a, req, aiEnabled = true)
         println("FBLIVE source=${e.source} model=${e.modelVersion} err=$err")
         println("FBLIVE summary=${e.payload.summary}")
+        assumeTrue("Gemini rate-limited, slow or unavailable right now: $err", err == null || listOf("quota", "unavailable", "timed out").none { err.contains(it) })
         assertEquals("Fell back to offline: $err", ExplanationSource.AI, e.source)
     }
 
