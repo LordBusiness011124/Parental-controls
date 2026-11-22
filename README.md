@@ -53,7 +53,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 Tests:
 
 ```bash
-./gradlew testDebugUnitTest            # 132 JVM tests: scoring, provisional ratings, PIN, session, usage accounting, AI/research validation, URL safety, catalog provenance
+./gradlew testDebugUnitTest            # 135 JVM tests: scoring, provisional ratings, PIN, session, usage accounting, AI/research validation, URL safety, catalog provenance
 ./gradlew connectedDebugAndroidTest    # on-device tests: Room transactions, dedup, migrations, alerts (uninstalls the app afterwards, erasing its data)
 ./gradlew lintDebug
 ```

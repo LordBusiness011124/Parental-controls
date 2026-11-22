@@ -58,7 +58,7 @@ child / parent UI (Compose)
 **Evidence pipeline** (`curation/`): research → `verify_quotes.py` re-fetches each source and checks the quote → `build_catalog.py` refuses unverified items → `check_claims.py` audits figures in claims → tests enforce provenance rules.
 
 ## Testing and verification
-- 132 unit tests, 0 failures (4 live-AI tests skip without a key); lint clean on all variants; debug and release builds.
+- 135 unit tests, 0 failures (4 live-AI tests skip without a key); lint clean on all variants; debug and release builds.
 - An independent security review with every finding fixed and tested (see [SECURITY.md](../SECURITY.md)).
 - Live runs on an Android 15 emulator: the full request-to-decision flow, enforcement, the Settings guard, AI lookup and research through Firebase AI Logic (including a complete provisional rating for an unreviewed app: 7 verified claims, all six dimensions, 64/100, low confidence), and the quota-exhausted fallback.
 - Independent re-fetch of all source quotes: 302 of 312 matched at the final check; one stale item (Pinterest) was removed, and 9 Duolingo quotes from JavaScript-only pages are flagged for a human spot-check.
