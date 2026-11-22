@@ -28,5 +28,5 @@ class DailyAiBudget(
         return allowed
     }
 
-    companion object { const val DEFAULT_LIMIT = 30 }
+    companion object { const val DEFAULT_LIMIT = 150 }
 }

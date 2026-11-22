@@ -19,13 +19,19 @@ class AiGuard(
     private val budget: AiBudget = UnlimitedBudget,
     private val clock: () -> Long = System::currentTimeMillis,
     private val cooldownMillis: Long = 15 * 60_000L,
+    /** Spacing between calls keeps a multi-call research run under the free tier's 15 requests/minute. */
+    private val minIntervalMillis: Long = 4_500L,
 ) {
     private var cooldownUntil = 0L
+    private var lastCallAt = 0L
 
     /** Null if a call may proceed; otherwise a parent-readable reason. */
     suspend fun acquire(): String? {
         if (clock() < cooldownUntil) return "The free AI quota was reached. Try again in a few minutes"
         if (!budget.tryConsume()) return "Today's AI limit was reached (this keeps usage inside the free tier)"
+        val wait = lastCallAt + minIntervalMillis - clock()
+        if (lastCallAt > 0 && wait in 1..minIntervalMillis) kotlinx.coroutines.delay(wait)
+        lastCallAt = clock()
         return null
     }
 

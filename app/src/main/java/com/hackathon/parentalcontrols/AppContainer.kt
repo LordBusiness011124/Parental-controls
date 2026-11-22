@@ -68,7 +68,7 @@ class AppContainer(context: Context) {
     val aiProvider by lazy { FirebaseGeminiProvider(appContext) }
     val aiGuard by lazy { com.hackathon.parentalcontrols.domain.ai.AiGuard(com.hackathon.parentalcontrols.data.ai.DailyAiBudget(appContext)) }
     /** Separate, smaller allowance for checks a CHILD starts, so a child cannot use up the parent's AI budget. */
-    val childAiBudget by lazy { com.hackathon.parentalcontrols.data.ai.DailyAiBudget(appContext, limit = 12, prefix = "child_") }
+    val childAiBudget by lazy { com.hackathon.parentalcontrols.data.ai.DailyAiBudget(appContext, limit = 30, prefix = "child_") }
     val explanationService by lazy { ExplanationService(aiProvider, guard = aiGuard) }
     val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val metaStore by lazy { MetaStore(appContext) }

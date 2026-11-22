@@ -51,7 +51,7 @@ fun PreliminaryResearchCard(packageName: String, container: AppContainer, onOpen
             } else {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Switch(checked = enabled, onCheckedChange = { v -> scope.launch { container.aiSettings.setEnabled(v) } })
-                    Text("Use AI. Sends to Google only: the app's package ID, the app name a child types into search (letters and numbers only; kept on the phone when Gemini Nano is available), and text from public web pages. Uses 3 of today's free AI calls (30 per day).", Modifier.padding(start = 12.dp), style = MaterialTheme.typography.bodySmall)
+                    Text("Use AI. Sends to Google only: the app's package ID, the app name a child types into search (letters and numbers only; kept on the phone when Gemini Nano is available), and text from public web pages. Uses 3 of today's free AI calls (150 per day).", Modifier.padding(start = 12.dp), style = MaterialTheme.typography.bodySmall)
                 }
                 if (enabled) OutlinedButton(enabled = !busy, onClick = {
                     busy = true; message = null
