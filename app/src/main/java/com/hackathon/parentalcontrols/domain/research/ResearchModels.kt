@@ -41,7 +41,7 @@ data class ResearchOutcome(val research: AutoResearch?, val message: String?)
 @Serializable
 data class ResolvePackagePayload(val packageName: String = "", val appName: String = "")
 
-data class ResolvePackageOutcome(val packageName: String?, val appName: String?, val message: String?)
+data class ResolvePackageOutcome(val packageName: String?, val appName: String?, val message: String?, val location: com.hackathon.parentalcontrols.domain.ai.ModelLocation? = null)
 
 /** Turns saved research into a catalog-shaped app so the normal report and ScoreEngine can render it. */
 fun AutoResearch.toCatalogApp(): com.hackathon.parentalcontrols.domain.evidence.CatalogApp =

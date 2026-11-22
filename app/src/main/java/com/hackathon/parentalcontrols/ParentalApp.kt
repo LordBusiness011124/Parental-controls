@@ -17,5 +17,7 @@ class ParentalApp : Application(), Configuration.Provider {
     override fun onCreate() {
         super.onCreate()
         container.appScope.launch { container.scheduleBackgroundChecks() }
+        // Hybrid AI: fetch Gemini Nano early (when the device supports it) so on-device inference works offline.
+        container.appScope.launch { if (container.aiProvider.isConfigured) container.aiProvider.prepareOnDevice() }
     }
 }

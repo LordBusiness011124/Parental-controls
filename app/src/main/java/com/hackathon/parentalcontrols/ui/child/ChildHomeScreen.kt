@@ -56,6 +56,7 @@ fun ChildHomeScreen(
     var pasted by remember { mutableStateOf("") }
     var pasteError by remember { mutableStateOf<String?>(null) }
     var resolving by remember { mutableStateOf(false) }
+    var stayedOnPhone by remember { mutableStateOf(false) }
     val resolveScope = rememberCoroutineScope()
     val aiEnabled by container.aiSettings.enabled.collectAsState(false)
     val context = LocalContext.current
@@ -101,9 +102,11 @@ fun ChildHomeScreen(
                             if (!container.childAiBudget.tryConsume()) { resolving = false; pasteError = "You have used today's app checks. Ask a parent."; return@launch }
                             val out = container.researchService.resolvePackage(query)
                             resolving = false
+                            stayedOnPhone = out.location == com.hackathon.parentalcontrols.domain.ai.ModelLocation.ON_DEVICE
                             if (out.packageName != null) onOpenApp(out.packageName) else pasteError = out.message
                         }
                     }) { Text(if (resolving) "Finding the app…" else "Find “${query.trim()}” with AI") }
+                    if (stayedOnPhone) Text("Understood on this phone. Your words were not sent to the internet.", style = MaterialTheme.typography.bodySmall)
                 }
             }
         }

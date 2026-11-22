@@ -1,6 +1,7 @@
 package com.hackathon.parentalcontrols.domain.research
 
 import com.hackathon.parentalcontrols.domain.ai.AiExplanationProvider
+import com.hackathon.parentalcontrols.domain.ai.ModelLocation
 import com.hackathon.parentalcontrols.domain.ai.AiGuard
 import com.hackathon.parentalcontrols.domain.ai.QuotaExceededException
 import com.hackathon.parentalcontrols.domain.evidence.ClaimType
@@ -145,14 +146,22 @@ class ResearchService(
         if (!provider.isConfigured) return ResolvePackageOutcome(null, null, "AI is not configured in this build.")
         try {
             guard.acquire()?.let { return ResolvePackageOutcome(null, null, it) }
-            val raw = withTimeout(stepTimeoutMillis) { provider.generate(ResearchPrompts.resolveUser(q), ResearchPrompts.RESOLVE_SYSTEM) }
-            val payload = parse(ResolvePackagePayload.serializer(), raw)
-                ?: return ResolvePackageOutcome(null, null, "The AI answer could not be understood. Try pasting a Play Store link.")
+            // The child's words go to the on-device model first (Firebase AI Logic hybrid); the cloud model is used
+            // only when the device has no Gemini Nano, or when the small on-device answer is unusable.
+            val first = withTimeout(stepTimeoutMillis) { provider.generateLocalFirst(ResearchPrompts.resolveUser(q), ResearchPrompts.RESOLVE_SYSTEM) }
+            var location = first.location
+            var payload = parse(ResolvePackagePayload.serializer(), first.text)
+            if ((payload == null || !PackageInput.isPackageName(payload.packageName.trim())) && location == ModelLocation.ON_DEVICE) {
+                val raw = withTimeout(stepTimeoutMillis) { provider.generate(ResearchPrompts.resolveUser(q), ResearchPrompts.RESOLVE_SYSTEM) }
+                payload = parse(ResolvePackagePayload.serializer(), raw)
+                location = ModelLocation.CLOUD
+            }
+            payload ?: return ResolvePackageOutcome(null, null, "The AI answer could not be understood. Try pasting a Play Store link.")
             val pkg = payload.packageName.trim()
             if (!PackageInput.isPackageName(pkg)) {
                 return ResolvePackageOutcome(null, null, "Could not find a valid Android package ID for “$q”. Try pasting a Play Store link.")
             }
-            return ResolvePackageOutcome(pkg, payload.appName.trim().take(60).ifBlank { null }, null)
+            return ResolvePackageOutcome(pkg, payload.appName.trim().take(60).ifBlank { null }, null, location)
         } catch (e: TimeoutCancellationException) {
             return ResolvePackageOutcome(null, null, "The AI service timed out.")
         } catch (e: CancellationException) {

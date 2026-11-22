@@ -159,6 +159,7 @@ private fun ParentDashboard(
             }
         }
 
+        OnDeviceAiCard(container)
         Text("App safety reports", style = MaterialTheme.typography.titleMedium)
         Text("Catalog revision ${catalog?.revision ?: "loading"}. Search reviewed apps, or paste a Play Store link / package ID to research any other app.", style = MaterialTheme.typography.bodySmall)
         var query by remember { mutableStateOf("") }

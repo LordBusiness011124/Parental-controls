@@ -64,7 +64,7 @@ fun ExplanationSection(app: CatalogApp, assessment: Assessment, container: AppCo
     val p = explanation.payload
     Card {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("${explanation.source.label}${explanation.modelVersion?.let { " ($it)" } ?: ""} · ${DateFormat.getDateTimeInstance().format(Date(explanation.generatedAtMillis))}", style = MaterialTheme.typography.labelMedium)
+            Text("${explanation.source.label}${if (explanation.source == ExplanationSource.AI) (if (explanation.location == com.hackathon.parentalcontrols.domain.ai.ModelLocation.ON_DEVICE) " · on-device Gemini Nano" else explanation.modelVersion?.let { " (cloud: $it)" } ?: "") else ""} · ${DateFormat.getDateTimeInstance().format(Date(explanation.generatedAtMillis))}", style = MaterialTheme.typography.labelMedium)
             if (explanation.source == ExplanationSource.AI) Text("AI text can be wrong. It explains the evidence above; it did not set the score and cannot approve or change anything.", style = MaterialTheme.typography.bodySmall)
             Text(p.summary)
             if (p.risks.isNotEmpty()) Text("Risks", style = MaterialTheme.typography.titleSmall)

@@ -36,10 +36,15 @@ class ExplanationService(
         repeat(maxAttempts) { attempt ->
             guard.acquire()?.let { return offline(app, assessment) to "$it. Showing the offline summary instead." }
             try {
-                val raw = withTimeout(timeoutMillis) { provider.generate(PromptBuilder.user(req), PromptBuilder.SYSTEM) }
+                // First attempt is hybrid (Gemini Nano on the phone when available); retries go to the cloud model.
+                val res = withTimeout(timeoutMillis) {
+                    if (attempt == 0) provider.generateLocalFirst(PromptBuilder.user(req), PromptBuilder.SYSTEM)
+                    else LocalFirstResult(provider.generate(PromptBuilder.user(req), PromptBuilder.SYSTEM), ModelLocation.CLOUD)
+                }
+                val raw = res.text
                 when (val v = AiOutputValidator.validate(raw, allowed)) {
                     is Validation.Ok -> {
-                        val e = Explanation(v.payload, ExplanationSource.AI, clock(), provider.modelVersion)
+                        val e = Explanation(v.payload, ExplanationSource.AI, clock(), provider.modelVersion, res.location)
                         cache[key(req)] = e
                         return e to null
                     }

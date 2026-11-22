@@ -40,6 +40,7 @@ data class Explanation(
     val source: ExplanationSource,
     val generatedAtMillis: Long,
     val modelVersion: String?,
+    val location: ModelLocation = ModelLocation.CLOUD,
 )
 
 /** Explains supplied evidence only. It has no way to approve, edit a policy, touch a score or enforce. */
@@ -50,4 +51,22 @@ interface AiExplanationProvider {
     /** Returns the model's raw JSON text. Network/quota failures throw. */
     /** [grounded] lets the model use web search (Firebase Google Search grounding). */
     suspend fun generate(prompt: String, system: String, grounded: Boolean = false): String
+
+    /**
+     * Hybrid inference (Firebase AI Logic PREFER_ON_DEVICE): runs on the phone's Gemini Nano when the
+     * device supports it, and falls back to the cloud model otherwise. The result says where it ran.
+     * Used for features that handle a child's own words so they stay on the device when possible.
+     */
+    suspend fun generateLocalFirst(prompt: String, system: String): LocalFirstResult =
+        LocalFirstResult(generate(prompt, system), ModelLocation.CLOUD)
+
+    /** State of the on-device model (Gemini Nano via AICore). */
+    suspend fun onDeviceStatus(): OnDeviceState = OnDeviceState.UNSUPPORTED
+
+    /** Starts the on-device model download if it is downloadable; no-op otherwise. */
+    suspend fun prepareOnDevice() {}
 }
+
+enum class ModelLocation { ON_DEVICE, CLOUD }
+data class LocalFirstResult(val text: String, val location: ModelLocation)
+enum class OnDeviceState { UNSUPPORTED, DOWNLOADABLE, DOWNLOADING, AVAILABLE }
