@@ -22,11 +22,26 @@ The safety score is an **explainable product heuristic**, not a probability of h
 | Research an app not in the catalog | **Works live on the emulator** (Discord: 11 claims read from discord.com pages, 0 fabricated; a fake package returns nothing). Free tier, 2 AI calls per research. Preliminary findings only: no score. |
 | Evidence freshness check | Age-based check always works. The AI "check with web search" button reaches Gemini but **Google Search grounding hit the free-tier quota**, so the app shows "The free AI quota was reached" and keeps the age-based check; it likely needs a billed plan to run. |
 
+## Hybrid AI: on-device Gemini Nano + cloud Gemini (Firebase AI Logic)
+
+All AI inference goes through **Firebase AI Logic** (`FirebaseGeminiProvider`), with App Check. It uses the hybrid mode `InferenceMode.PREFER_ON_DEVICE`: Gemini Nano on the phone (via AICore / ML Kit Prompt API) when the device supports it, the cloud Gemini model otherwise. Each feature picks the mode that fits its privacy needs:
+
+| Feature | Runs | Why |
+| --- | --- | --- |
+| Child types an app name in search ("Find … with AI") | **On-device first**, cloud fallback | The child's own words stay on the phone when Nano is available. The UI tells the child when that happened. |
+| Plain-language explanation of a report | **On-device first** (first attempt), cloud retries | Short, public evidence only; saves free-tier quota. Output is validated either way. |
+| Reading official web pages, extracting quotes, provisional rating | **Cloud only** | Needs a large model and long pages; on-device requests are capped at 4000 tokens. |
+| The safety score | **No AI** | Deterministic engine. |
+
+Parents see the on-device status (unsupported / downloadable / downloading / ready) in a "Private on-device AI" card and can start the model download; the app also requests it at startup. Where a report was generated is shown on it ("on-device Gemini Nano" or "cloud: model").
+
+Verified: the hybrid call and cloud fallback run live on the emulator (which has no Nano: status `UNSUPPORTED`, request served by the cloud model). **On-device Nano itself has not been verified on a physical supported phone yet** (needs a Pixel 10/11 or Galaxy S26 class device). The hybrid SDK is experimental (`firebase-ai-ondevice` 16.0.0-beta08, not in the Firebase BoM); requires Kotlin 2.4 and AGP 8.13.
+
 ## Build and run
 
 For a build with **no Firebase keys baked in** (safe to hand to someone else; live AI is simply off), pass empty properties: `./gradlew assembleDebug -Pfirebase.projectId= -Pfirebase.appId= -Pfirebase.apiKey= -Pgemini.model=`.
 
-Requirements: JDK 17, Android SDK (platform 35, build-tools 35.0.0), an Android 10+ (API 29+) device or emulator.
+Requirements: JDK 17 to 21 (Gradle 8.14 cannot parse JDK 25), Android SDK (platform 35, build-tools 35.0.0), an Android 10+ (API 29+) device or emulator.
 
 ```bash
 export JAVA_HOME=/path/to/jdk17
@@ -38,7 +53,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 Tests:
 
 ```bash
-./gradlew testDebugUnitTest            # 127 JVM tests: scoring, provisional ratings, PIN, session, usage accounting, AI/research validation, URL safety, catalog provenance
+./gradlew testDebugUnitTest            # 132 JVM tests: scoring, provisional ratings, PIN, session, usage accounting, AI/research validation, URL safety, catalog provenance
 ./gradlew connectedDebugAndroidTest    # on-device tests: Room transactions, dedup, migrations, alerts (uninstalls the app afterwards, erasing its data)
 ./gradlew lintDebug
 ```
@@ -164,3 +179,7 @@ Single module, Kotlin, Compose Material 3, Navigation Compose, Room, DataStore, 
 - `ui/` holds setup, child, parent and report screens. Parent content exists in composition only while the in-memory session is in Parent mode, so relocking (background, inactivity after 2 minutes, explicit switch) tears down the parent back stack. A restart always begins in Child mode; there are no deep links.
 
 Key invariants: the score is computed only by `ScoreEngine`; AI output is text that is validated against known evidence IDs and can never change a score or policy; request, policy and audit writes are one transaction; approval never equals installed.
+
+## License
+
+Apache License 2.0, see [LICENSE](LICENSE).

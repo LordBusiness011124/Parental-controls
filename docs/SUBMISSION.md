@@ -18,6 +18,17 @@ Parental controls usually answer "how long?" and "which apps?", not "is this app
 3. **Honest limits.** The score is labeled a heuristic. Blocking is labeled best-effort. Provisional ratings say a person has not reviewed them.
 4. **Privacy-minimal and free.** Offline by default. AI is opt-in and sends only a package ID, public evidence, an age band, a restricted app-name search and public page text, never a child's name or usage. It runs on free tiers (Firebase Spark) with daily caps and a quota-aware fallback.
 
+## Firebase AI Logic: how the hybrid inference is used
+Every model call goes through Firebase AI Logic with App Check (no other model API is called). The app uses **`InferenceMode.PREFER_ON_DEVICE`**: Gemini Nano on a supported phone, the cloud Gemini model otherwise, chosen per feature by how sensitive the input is:
+- **On-device first:** the child's typed app-name search and the plain-language explanation of a report. A child's own words stay on the phone when Nano is available, and the child is told so on screen. If the small on-device answer is unusable (not valid JSON, invalid package ID, fails validation) the app retries with the cloud model; nothing unvalidated is ever used.
+- **Cloud:** reading official web pages and extracting verbatim-checked quotes (large model, long pages).
+- **No AI:** the safety score.
+- A "Private on-device AI" card shows model status and starts the download; each explanation is labeled "on-device Gemini Nano" or "cloud".
+- App Check: Play Integrity in release builds, the debug provider in debug builds (the token is never committed).
+
+## Built during the submission period
+The whole project was built after Nov 11, 2026 (first commit Nov 14; see the git history). Nothing predates the hackathon. Added in the final sprint: the hybrid on-device/cloud inference path, the on-device status UI, and the toolchain upgrade it needs (Kotlin 2.4, AGP 8.13, Room 2.8).
+
 ## Screenshots
 | | |
 |---|---|
@@ -32,7 +43,7 @@ Parental controls usually answer "how long?" and "which apps?", not "is this app
 5. **Protection (30 s).** With the service on, open an app past its limit (it is blocked, with Emergency call offered), then open Accessibility settings as the child ("Settings are locked") and as the parent after the PIN (allowed).
 
 ## How it is built
-Kotlin, Jetpack Compose, Room, DataStore, WorkManager, kotlinx.serialization; Firebase AI Logic (Gemini) with App Check; OkHttp. Pure `domain/` logic (scoring, enforcement rules, research validation) is unit tested; platform code (accessibility service, inspection, fetching) sits behind interfaces.
+Kotlin, Jetpack Compose, Room, DataStore, WorkManager, kotlinx.serialization; Firebase AI Logic (Gemini Nano on-device + cloud Gemini, hybrid) with App Check; OkHttp. Pure `domain/` logic (scoring, enforcement rules, research validation) is unit tested; platform code (accessibility service, inspection, fetching) sits behind interfaces.
 
 ```
 child / parent UI (Compose)
@@ -47,7 +58,7 @@ child / parent UI (Compose)
 **Evidence pipeline** (`curation/`): research → `verify_quotes.py` re-fetches each source and checks the quote → `build_catalog.py` refuses unverified items → `check_claims.py` audits figures in claims → tests enforce provenance rules.
 
 ## Testing and verification
-- 127 unit tests, 0 failures (4 live-AI tests skip without a key); lint clean on all variants; debug and release builds.
+- 132 unit tests, 0 failures (4 live-AI tests skip without a key); lint clean on all variants; debug and release builds.
 - An independent security review with every finding fixed and tested (see [SECURITY.md](../SECURITY.md)).
 - Live runs on an Android 15 emulator: the full request-to-decision flow, enforcement, the Settings guard, AI lookup and research through Firebase AI Logic (including a complete provisional rating for an unreviewed app: 7 verified claims, all six dimensions, 64/100, low confidence), and the quota-exhausted fallback.
 - Independent re-fetch of all source quotes: 302 of 312 matched at the final check; one stale item (Pinterest) was removed, and 9 Duolingo quotes from JavaScript-only pages are flagged for a human spot-check.
@@ -56,6 +67,7 @@ child / parent UI (Compose)
 - **Prototype scope:** one device, one child, no backend or remote parent app.
 - **Not tamper-proof:** a determined child can still bypass it; true enforcement needs Device Owner provisioning.
 - **Thin evidence:** each dimension rests on a few sources; severity numbers are curator judgments, and provisional ratings are AI-assisted and unreviewed.
+- **On-device Gemini Nano is not yet verified on a physical supported phone** (the emulator has none, so it falls back to cloud; the fallback is tested). The hybrid SDK is experimental.
 - **Not yet tested** on a physical phone or with TalkBack; JavaScript-only sites (e.g. Twitch's legal pages) cannot be read, and the app says so and links them.
 - **Free-tier AI** has daily limits; the app caps usage and falls back gracefully.
 
