@@ -53,6 +53,7 @@ fun ChildAppPage(profile: ChildProfile, pkg: String, catalog: Catalog?, containe
     val scope = rememberCoroutineScope()
     val uri = LocalUriHandler.current
     val context = LocalContext.current
+    val strict by container.strictMode.enabled.collectAsState(false)
 
     val knownName = curated?.identity?.displayName ?: AppNames.get(pkg) ?: saved?.appNameGuess?.takeIf { it.isNotBlank() }
     val title = knownName ?: pkg
@@ -75,16 +76,27 @@ fun ChildAppPage(profile: ChildProfile, pkg: String, catalog: Catalog?, containe
             policy != null -> Text("Your parent's decision: ${policy.describe()}.")
             existing?.status == RequestStatus.PENDING -> Text("You already asked about this app. Waiting for a parent.")
         }
-        // Only after a parent approves: open this app's Google Play page, where the child taps Install.
+        // One tap: tell the parent, then open this app's Google Play page where the child taps Install.
         // (Android does not let one app install another silently, and this app never installs anything itself.)
-        if (policy != null && policy.decision != PolicyDecision.DENIED && curated?.isDemo != true && PackageInput.isPackageName(pkg)) {
+        // With strict mode on the downloaded app stays locked until a parent approves it; a denied app has no button.
+        if (policy?.decision != PolicyDecision.DENIED && curated?.isDemo != true && PackageInput.isPackageName(pkg)) {
             Button(modifier = Modifier.fillMaxWidth(), onClick = {
-                try {
-                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$pkg")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                } catch (e: ActivityNotFoundException) {
-                    uri.openUri("https://play.google.com/store/apps/details?id=$pkg")
+                scope.launch {
+                    if (existing == null && policy == null) {
+                        val note = if (curated == null && knownName != null) "(App: $knownName) Downloaded from search" else "Downloaded from search"
+                        requests.submit(profile.id, pkg, note.take(300))
+                    }
+                    try {
+                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$pkg")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    } catch (e: ActivityNotFoundException) {
+                        uri.openUri("https://play.google.com/store/apps/details?id=$pkg")
+                    }
                 }
-            }) { Text("Install from Google Play") }
+            }) { Text("Download on Google Play") }
+            Text(
+                if (strict) "You can download it now. It stays locked until a parent says yes." else "A parent will be told you asked.",
+                style = MaterialTheme.typography.bodySmall,
+            )
         }
 
         if (existing?.status != RequestStatus.PENDING) {

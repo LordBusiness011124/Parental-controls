@@ -102,6 +102,7 @@ private fun ParentDashboard(
         Text("Child: ${profile.nickname} · age ${profile.ageBand.label}")
 
         ProtectionCard(container)
+        NewAppsCard(profile, container, onReview = onOpenReport)
         OutlinedButton(onClick = onOpenInstalled, modifier = Modifier.fillMaxWidth()) { Text("Installed apps and permissions") }
 
         Text("Alerts (${alerts.count { it.acknowledgedAt == null }} new)", style = MaterialTheme.typography.titleMedium)

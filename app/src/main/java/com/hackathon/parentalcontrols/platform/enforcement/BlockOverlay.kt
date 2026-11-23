@@ -20,7 +20,7 @@ class BlockOverlay(private val service: AccessibilityService) {
 
     val isShowing get() = view != null
 
-    fun show(title: String, message: String, onAskMore: (() -> Unit)?) {
+    fun show(title: String, message: String, onAskMore: (() -> Unit)?, askLabel: String = "Ask a parent for more time") {
         dismiss()
         val pad = (24 * service.resources.displayMetrics.density).toInt()
         fun button(text: String, click: (Button) -> Unit) = Button(service).apply { this.text = text; setOnClickListener { click(this) } }
@@ -31,7 +31,7 @@ class BlockOverlay(private val service: AccessibilityService) {
             setPadding(pad, pad, pad, pad)
             addView(TextView(service).apply { text = title; textSize = 24f; setTextColor(Color.WHITE); gravity = Gravity.CENTER })
             addView(TextView(service).apply { text = message; textSize = 16f; setTextColor(Color.WHITE); gravity = Gravity.CENTER; setPadding(0, pad, 0, pad) })
-            if (onAskMore != null) addView(button("Ask a parent for more time") { it.isEnabled = false; it.text = "Request sent"; onAskMore() })
+            if (onAskMore != null) addView(button(askLabel) { it.isEnabled = false; it.text = "Request sent"; onAskMore() })
             addView(button("Emergency call") {
                 service.startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 dismiss()

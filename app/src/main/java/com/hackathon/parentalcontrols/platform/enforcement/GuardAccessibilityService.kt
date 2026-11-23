@@ -5,6 +5,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.pm.ApplicationInfo
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityEvent
 import com.hackathon.parentalcontrols.ParentalApp
@@ -42,10 +43,25 @@ class GuardAccessibilityService : AccessibilityService() {
     private var childId: Long? = null
     private var lastForeground: String? = null
     private var screenInteractive = true
+    private var strict = false   // strict mode: block apps the child installed until a parent decides
+
+    /** True for an app the child installed (not a system app). Fails open: an app that cannot be inspected is not treated as new. */
+    private fun isUserInstalled(pkg: String) =
+        runCatching { packageManager.getApplicationInfo(pkg, 0).flags and ApplicationInfo.FLAG_SYSTEM == 0 }.getOrDefault(false)
 
     // Package changes: only enqueue background work; never inspect inside a receiver.
     private val packageReceiver = object : BroadcastReceiver() {
-        override fun onReceive(context: Context, intent: Intent) { container.checkSoon() }
+        override fun onReceive(context: Context, intent: Intent) {
+            container.checkSoon()
+            // Tell the parent when the child installs something new (not on updates).
+            if (intent.action == Intent.ACTION_PACKAGE_ADDED && !intent.getBooleanExtra(Intent.EXTRA_REPLACING, false)) {
+                val pkg = intent.data?.schemeSpecificPart ?: return
+                if (pkg != packageName && isUserInstalled(pkg)) {
+                    val label = runCatching { packageManager.getApplicationLabel(packageManager.getApplicationInfo(pkg, 0)).toString() }.getOrDefault(pkg)
+                    Notifier(context).notify(Notifier.ID_NEW_APP, "New app installed", "$label was installed on this phone. A parent can review it in Family App Check.")
+                }
+            }
+        }
     }
 
     private val screenReceiver = object : BroadcastReceiver() {
@@ -78,6 +94,11 @@ class GuardAccessibilityService : AccessibilityService() {
             launch { container.requestRepository.observePolicies(profile.id).collect { list ->
                 lock.withLock { policies = list.associateBy { it.packageName } }
                 // A parent revoking/relaxing a decision should take effect without waiting for the next window event.
+                lock.withLock { lastForeground?.takeIf { screenInteractive }?.let { evaluate(it) } }
+            } }
+            launch { container.strictMode.enabled.collect { on ->
+                lock.withLock { strict = on }
+                // Turning strict mode on or off applies to the app in front right away.
                 lock.withLock { lastForeground?.takeIf { screenInteractive }?.let { evaluate(it) } }
             } }
             launch { tickLoop() }
@@ -130,7 +151,8 @@ class GuardAccessibilityService : AccessibilityService() {
     /** Decides for [pkg] and updates counting. Caller holds [lock]. */
     private suspend fun evaluate(pkg: String) {
         val acct = container.usageAccountant
-        when (val v = EnforcementRules.verdict(policies[pkg], acct.usedToday(pkg))) {
+        val policy = policies[pkg]
+        when (val v = EnforcementRules.verdict(policy, acct.usedToday(pkg), blockUnreviewed = strict && policy == null && isUserInstalled(pkg))) {
             Verdict.Allow -> acct.onForeground(pkg)
             is Verdict.Block -> { acct.onForeground(null); block(pkg, v) }
         }
@@ -141,16 +163,20 @@ class GuardAccessibilityService : AccessibilityService() {
         val message = when (v.reason) {
             BlockReason.DENIED -> "$label is not allowed right now. Ask a parent if you want to use it."
             BlockReason.LIMIT_REACHED -> "You have used today's ${(v.limitMillis ?: 0) / 60_000} min for $label. It opens again tomorrow, or ask a parent for more time."
+            BlockReason.NOT_REVIEWED -> "$label is new on this phone and a parent has not approved it yet. Ask a parent to review it."
         }
+        val title = when (v.reason) { BlockReason.DENIED -> "App blocked"; BlockReason.LIMIT_REACHED -> "Time's up"; BlockReason.NOT_REVIEWED -> "Ask a parent first" }
+        val askLabel = if (v.reason == BlockReason.NOT_REVIEWED) "Ask a parent to review it" else "Ask a parent for more time"
+        val note = if (v.reason == BlockReason.NOT_REVIEWED) "New app: please review" else "More time requested"
         lastForeground = null
         performGlobalAction(GLOBAL_ACTION_HOME)
-        overlay.show(if (v.reason == BlockReason.DENIED) "App blocked" else "Time's up", message) {
+        overlay.show(title, message, {
             scope.launch {
                 val id = childId ?: return@launch
-                val r = container.requestRepository.submit(id, pkg, "More time requested")
+                val r = container.requestRepository.submit(id, pkg, note)
                 check(r is SubmitResult.Created || r is SubmitResult.AlreadyPending)
             }
-        }
+        }, askLabel)
     }
 
     override fun onInterrupt() = Unit

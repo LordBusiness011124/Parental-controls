@@ -103,6 +103,7 @@ class AppContainer(context: Context) {
 
     val autoResearchRepository by lazy { com.hackathon.parentalcontrols.data.db.AutoResearchRepository(database.autoResearchDao()) }
     val researchService by lazy { com.hackathon.parentalcontrols.domain.research.ResearchService(aiProvider, com.hackathon.parentalcontrols.data.research.HttpPageFetcher(), aiGuard) }
+    val strictMode by lazy { com.hackathon.parentalcontrols.data.settings.StrictModeSettings(appContext) }
     val appSearch: com.hackathon.parentalcontrols.domain.research.AppSearch by lazy { com.hackathon.parentalcontrols.data.research.PlayStoreSearchClient() }
     val session: SessionManager by lazy { SessionManager(SystemClock::elapsedRealtime) }
 }

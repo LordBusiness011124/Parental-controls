@@ -31,5 +31,6 @@ class Notifier(private val context: Context) {
         const val CHANNEL = "alerts"
         const val ID_PROTECTION_LOST = 1
         const val ID_REVIEW = 2
+        const val ID_NEW_APP = 3
     }
 }
