@@ -20,6 +20,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -38,6 +39,8 @@ import com.hackathon.parentalcontrols.domain.evidence.Catalog
 import com.hackathon.parentalcontrols.domain.profile.ChildProfile
 import com.hackathon.parentalcontrols.domain.requests.PackageInput
 import com.hackathon.parentalcontrols.domain.requests.RequestRepository
+import com.hackathon.parentalcontrols.domain.research.AppSearchResult
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.text.DateFormat
 import java.util.Date
@@ -57,6 +60,17 @@ fun ChildHomeScreen(
     var pasteError by remember { mutableStateOf<String?>(null) }
     var resolving by remember { mutableStateOf(false) }
     var stayedOnPhone by remember { mutableStateOf(false) }
+    var storeResults by remember { mutableStateOf<List<AppSearchResult>?>(emptyList()) }   // null = the store search failed
+    var searching by remember { mutableStateOf(false) }
+    LaunchedEffect(query) {
+        storeResults = emptyList()
+        val q = query.trim()
+        if (q.length < 2) { searching = false; return@LaunchedEffect }
+        searching = true
+        delay(700)   // wait for the child to stop typing
+        storeResults = container.appSearch.search(q)
+        searching = false
+    }
     val resolveScope = rememberCoroutineScope()
     val aiEnabled by container.aiSettings.enabled.collectAsState(false)
     val context = LocalContext.current
@@ -64,7 +78,7 @@ fun ChildHomeScreen(
     val requests = container.requestRepository
     val myRequests by requests.observeRequests(profile.id).collectAsState(emptyList())
     val researched by container.autoResearchRepository.observeAll().collectAsState(emptyList())
-    fun nameOf(pkg: String) = catalog?.find(pkg)?.identity?.displayName ?: researched.firstOrNull { it.packageName == pkg }?.appNameGuess?.takeIf { it.isNotBlank() } ?: pkg
+    fun nameOf(pkg: String) = catalog?.find(pkg)?.identity?.displayName ?: researched.firstOrNull { it.packageName == pkg }?.appNameGuess?.takeIf { it.isNotBlank() } ?: AppNames.get(pkg) ?: pkg
     val policies by requests.observePolicies(profile.id).collectAsState(emptyList())
     val usage by container.usageDao.observeDay(container.todayKey()).collectAsState(emptyList())
 
@@ -81,7 +95,8 @@ fun ChildHomeScreen(
 
         Text("Find an app", style = MaterialTheme.typography.titleMedium)
         OutlinedTextField(query, { query = it.take(60) }, label = { Text("Search") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-        catalog?.search(query)?.forEach { app ->
+        // No preset list: results appear only once the child has typed something.
+        if (query.trim().length >= 2) catalog?.search(query)?.forEach { app ->
             Card(Modifier.fillMaxWidth().clickable { onOpenApp(app.identity.packageName) }) {
                 Column(Modifier.padding(14.dp)) {
                     Text(app.identity.displayName, style = MaterialTheme.typography.titleSmall)
@@ -89,12 +104,26 @@ fun ChildHomeScreen(
                 }
             }
         }
-        if (catalog != null && catalog.search(query).isEmpty()) {
-            Text("No match in the list. You can search Google Play and share the app here, or paste a Play Store link below.")
-            if (query.trim().length >= 2) {
-                TextButton(onClick = {
-                    uri.openUri("https://play.google.com/store/search?q=${Uri.encode(query.trim())}&c=apps")
-                }) { Text("Search Play Store for “${query.trim()}”") }
+        if (query.trim().length >= 2) {
+            Text("From Google Play", style = MaterialTheme.typography.titleSmall)
+            val found = storeResults?.filter { catalog?.find(it.packageName) == null }
+            when {
+                searching -> Text("Searching Google Play…", style = MaterialTheme.typography.bodySmall)
+                found == null -> Text("Could not search Google Play right now. Check your connection, or paste a link below.", style = MaterialTheme.typography.bodySmall)
+                else -> {
+                    found.forEach { r ->
+                        Card(Modifier.fillMaxWidth().clickable { AppNames.remember(r.packageName, r.name); onOpenApp(r.packageName) }) {
+                            Column(Modifier.padding(14.dp)) {
+                                Text(r.name, style = MaterialTheme.typography.titleSmall)
+                                r.developer?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+                            }
+                        }
+                    }
+                    if (found.isEmpty() && catalog?.search(query).isNullOrEmpty()) Text("No apps found for “${query.trim()}”.", style = MaterialTheme.typography.bodySmall)
+                }
+            }
+            Text("Your search words are sent to Google Play to find apps. Nothing else is.", style = MaterialTheme.typography.bodySmall)
+            if (!searching && (storeResults == null || (storeResults?.isEmpty() == true && catalog?.search(query).isNullOrEmpty()))) {
                 if (container.aiProvider.isConfigured && aiEnabled) {
                     TextButton(enabled = !resolving, onClick = {
                         resolving = true; pasteError = null
