@@ -78,7 +78,7 @@ fun ChildHomeScreen(
     val requests = container.requestRepository
     val myRequests by requests.observeRequests(profile.id).collectAsState(emptyList())
     val researched by container.autoResearchRepository.observeAll().collectAsState(emptyList())
-    fun nameOf(pkg: String) = catalog?.find(pkg)?.identity?.displayName ?: researched.firstOrNull { it.packageName == pkg }?.appNameGuess?.takeIf { it.isNotBlank() } ?: AppNames.get(pkg) ?: pkg
+    fun nameOf(pkg: String) = catalog?.find(pkg)?.identity?.displayName ?: researched.firstOrNull { it.packageName == pkg }?.appNameGuess?.takeIf { it.isNotBlank() } ?: AppNames.get(pkg) ?: if (catalog == null) "…" else pkg   // not the raw package id while the catalog is still loading
     val policies by requests.observePolicies(profile.id).collectAsState(emptyList())
     val usage by container.usageDao.observeDay(container.todayKey()).collectAsState(emptyList())
 

@@ -74,7 +74,7 @@ fun ParentDashboard(
     val unread = alertsState.orEmpty().count { it.acknowledgedAt == null }
     fun nameOf(pkg: String) = catalog?.find(pkg)?.identity?.displayName
         ?: researched.firstOrNull { it.packageName == pkg }?.appNameGuess?.takeIf { it.isNotBlank() }
-        ?: pkg
+        ?: if (catalog == null) "…" else pkg   // not the raw package id while the catalog is still loading
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
