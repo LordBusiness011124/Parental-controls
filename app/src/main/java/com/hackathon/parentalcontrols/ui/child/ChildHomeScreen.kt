@@ -86,15 +86,9 @@ fun ChildHomeScreen(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Text("Hi, ${profile.nickname}", style = MaterialTheme.typography.headlineSmall)
-        Text(
-            "A parent can review the apps you ask for and sees the app time this prototype records. " +
-                "It does not read messages, typing, screens or browsing.",
-            style = MaterialTheme.typography.bodySmall,
-        )
-
-        Text("Find an app", style = MaterialTheme.typography.titleMedium)
-        OutlinedTextField(query, { query = it.take(60) }, label = { Text("Search") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+        Text("Hi, ${profile.nickname}", style = MaterialTheme.typography.headlineMedium)
+        Text("What app do you want?", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        OutlinedTextField(query, { query = it.take(60) }, label = { Text("Search for an app") }, singleLine = true, modifier = Modifier.fillMaxWidth())
         // No preset list: results appear only once the child has typed something.
         if (query.trim().length >= 2) catalog?.search(query)?.forEach { app ->
             Card(Modifier.fillMaxWidth().clickable { onOpenApp(app.identity.packageName) }) {
@@ -140,7 +134,9 @@ fun ChildHomeScreen(
             }
         }
 
-        Text("App not in the list?", style = MaterialTheme.typography.titleMedium)
+        var showPaste by remember { mutableStateOf(false) }
+        if (!showPaste) TextButton(onClick = { showPaste = true }) { Text("Have a Play Store link instead?") }
+        else Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedTextField(
             pasted, { pasted = it.take(500); pasteError = null }, label = { Text("Play Store link or app ID") },
             singleLine = true, isError = pasteError != null, supportingText = { pasteError?.let { Text(it) } },
@@ -152,18 +148,22 @@ fun ChildHomeScreen(
                 is PackageInput.Invalid -> pasteError = r.reason
             }
         }, modifier = Modifier.fillMaxWidth()) { Text("Look up") }
+        }
 
         val limited = policies.filter { it.dailyLimitMinutes != null }
-        if (limited.isNotEmpty()) {
-            Text("Time left today", style = MaterialTheme.typography.titleMedium)
-            limited.forEach { p ->
-                val used = usage.firstOrNull { it.packageName == p.packageName }?.durationMillis ?: 0L
-                val left = (EnforcementRules.remainingMillis(p, used) ?: 0L) / 60_000
-                Text("${nameOf(p.packageName)}: ${if (left == 0L && used >= p.dailyLimitMinutes!! * 60_000L) "no time left today" else "$left min left"} of ${p.dailyLimitMinutes}")
+        val blocked = policies.filter { it.decision == com.hackathon.parentalcontrols.domain.policies.PolicyDecision.DENIED }
+        if (limited.isNotEmpty() || blocked.isNotEmpty()) {
+            Text("Your apps today", style = MaterialTheme.typography.titleMedium)
+            Card(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    limited.forEach { p ->
+                        val used = usage.firstOrNull { it.packageName == p.packageName }?.durationMillis ?: 0L
+                        val left = (EnforcementRules.remainingMillis(p, used) ?: 0L) / 60_000
+                        Text("${nameOf(p.packageName)}: ${if (left == 0L && used >= p.dailyLimitMinutes!! * 60_000L) "no time left today" else "$left min left"} of ${p.dailyLimitMinutes}")
+                    }
+                    blocked.forEach { Text("${nameOf(it.packageName)}: not allowed", color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                }
             }
-        }
-        policies.filter { it.decision == com.hackathon.parentalcontrols.domain.policies.PolicyDecision.DENIED }.forEach {
-            Text("${nameOf(it.packageName)}: not allowed")
         }
         Text("My requests", style = MaterialTheme.typography.titleMedium)
         if (myRequests.isEmpty()) Text("You have not asked for any apps yet.")
@@ -185,7 +185,11 @@ fun ChildHomeScreen(
             modifier = Modifier.fillMaxWidth(),
         ) { Text("Open phone dialer (emergency calls)") }
 
-        Button(onClick = { showPin = true }, modifier = Modifier.fillMaxWidth()) { Text("Parent mode") }
+        Text(
+            "A parent reviews the apps you ask for and sees app time. This app does not read messages, typing, screens or browsing.",
+            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        TextButton(onClick = { showPin = true }, modifier = Modifier.fillMaxWidth()) { Text("Parent mode") }
     }
 
     if (showPin) {

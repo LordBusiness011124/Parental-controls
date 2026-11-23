@@ -22,7 +22,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -88,13 +92,15 @@ class GuardAccessibilityService : AccessibilityService() {
             addAction(Intent.ACTION_PACKAGE_ADDED); addAction(Intent.ACTION_PACKAGE_REPLACED); addAction(Intent.ACTION_PACKAGE_CHANGED); addDataScheme("package")
         })
         scope.launch {
-            val profile = container.profileRepository.observeProfile().first() ?: return@launch
-            childId = profile.id
-            reconcileUsage()
-            launch { container.requestRepository.observePolicies(profile.id).collect { list ->
-                lock.withLock { policies = list.associateBy { it.packageName } }
-                // A parent revoking/relaxing a decision should take effect without waiting for the next window event.
-                lock.withLock { lastForeground?.takeIf { screenInteractive }?.let { evaluate(it) } }
+            // Follows the child the parent made active, so switching children applies that child's decisions right away.
+            launch { container.profileRepository.observeProfile().filterNotNull().map { it.id }.distinctUntilChanged().collectLatest { id ->
+                lock.withLock { childId = id; policies = emptyMap() }
+                reconcileUsage()
+                container.requestRepository.observePolicies(id).collect { list ->
+                    lock.withLock { policies = list.associateBy { it.packageName } }
+                    // A parent revoking/relaxing a decision should take effect without waiting for the next window event.
+                    lock.withLock { lastForeground?.takeIf { screenInteractive }?.let { evaluate(it) } }
+                }
             } }
             launch { container.strictMode.enabled.collect { on ->
                 lock.withLock { strict = on }
@@ -139,7 +145,7 @@ class GuardAccessibilityService : AccessibilityService() {
     private suspend fun handle(pkg: String, className: String?) {
         if (SettingsGuard.isSensitive(pkg, className) && container.session.mode.value == Mode.CHILD && !container.session.unlockedWithin(SettingsGuard.PARENT_GRACE_MILLIS)) {
             performGlobalAction(GLOBAL_ACTION_HOME)
-            overlay.show("Settings are locked", "This Settings page can change Family App Check, so it is locked. Ask a parent to unlock it.", null)
+            overlay.show("Settings are locked", "This screen can remove, reset or switch off Family App Check, so it is locked. Ask a parent to unlock it.", null)
             return
         }
         if (allowlist.isIgnorable(pkg) && pkg != packageName) return

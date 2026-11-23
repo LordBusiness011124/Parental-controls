@@ -180,6 +180,14 @@ Single module, Kotlin, Compose Material 3, Navigation Compose, Room, DataStore, 
 
 Key invariants: the score is computed only by `ScoreEngine`; AI output is text that is validated against known evidence IDs and can never change a score or policy; request, policy and audit writes are one transaction; approval never equals installed.
 
+## Strict mode, new apps and several children
+
+- **Strict mode** (Parent → Family): apps the child installed are blocked until a parent allows or blocks them. System apps (Phone, Settings, launcher, keyboard) are never blocked, and a parent's decision always wins. Verified live on the emulator with a test app; not yet verified on a physical phone.
+- **New apps** (Parent → Home): apps installed on the phone with no decision yet, with Allow, Block and Safety review. A notification is posted when an app is installed. The app cannot stop an install.
+- **Download from search:** a child's search result has *Download on Google Play*, which tells the parent and opens that app's Play page; the child taps Install there. This app never installs anything itself.
+- **Uninstall and reset lock:** in Child mode the system uninstall confirmation and the Reset pages are locked unless a parent entered the PIN recently. This matches screen class names, which vary by manufacturer, so it is best-effort and not verified on a real phone. A factory reset from the hardware keys cannot be blocked by an app; Factory Reset Protection (the parent's Google account) is the real defence.
+- **Several children:** add children under Parent → Family and choose who is using the phone. One child is active at a time; usage time is counted per app for the whole phone.
+
 ## License
 
 Apache License 2.0, see [LICENSE](LICENSE).

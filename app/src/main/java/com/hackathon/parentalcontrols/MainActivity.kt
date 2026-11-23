@@ -47,7 +47,9 @@ class MainActivity : ComponentActivity() {
                     if (mode == Mode.PARENT) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE) else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
                 }
             }
-            MaterialTheme { Surface(Modifier.fillMaxSize().safeDrawingPadding()) { AppRoot(vm) } }
+            com.hackathon.parentalcontrols.ui.theme.FamilyTheme {
+                Surface(Modifier.fillMaxSize().safeDrawingPadding(), color = MaterialTheme.colorScheme.background) { AppRoot(vm) }
+            }
         }
     }
 

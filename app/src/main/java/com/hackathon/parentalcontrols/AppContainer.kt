@@ -47,7 +47,8 @@ class AppContainer(context: Context) {
     }
 
     val requestRepository: RequestRepository by lazy { RoomRequestRepository(database) }
-    val profileRepository: ProfileRepository by lazy { RoomProfileRepository(database.childProfileDao()) }
+    val activeChild by lazy { com.hackathon.parentalcontrols.data.settings.ActiveChildStore(appContext) }
+    val profileRepository: ProfileRepository by lazy { RoomProfileRepository(database.childProfileDao(), activeChild) }
     val pinAuthenticator: PinAuthenticator by lazy { PinAuthenticator(DataStorePinStorage(appContext), com.hackathon.parentalcontrols.data.auth.AndroidTimeSource(appContext)) }
     val evidenceProvider: CuratedEvidenceProvider by lazy { AssetCuratedEvidenceProvider(appContext) }
     val scoreEngine = ScoreEngine()
