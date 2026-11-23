@@ -271,6 +271,8 @@ private fun FamilyTab(profile: ChildProfile, container: AppContainer, onOpenInst
     SectionTitle("AI")
     OnDeviceAiCard(container)
     AiTransparencyCard()
+    // Only in debug builds that were built with Firebase configured (not the keyless offline APK).
+    if (com.hackathon.parentalcontrols.BuildConfig.DEBUG && com.hackathon.parentalcontrols.BuildConfig.FIREBASE_PROJECT_ID.isNotEmpty()) DebugTokenCard()
 
     SectionTitle("Tools")
     OutlinedButton(onClick = onOpenInstalled, modifier = Modifier.fillMaxWidth()) { Text("Installed apps and permissions") }
