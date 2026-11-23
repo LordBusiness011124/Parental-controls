@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Declares no policies on purpose: being an active device administrator only stops the app being uninstalled
+     until the admin is turned off, and turning it off is itself behind the parent PIN lock in Child mode. -->
+<device-admin xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-policies />
+</device-admin>

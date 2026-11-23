@@ -22,6 +22,20 @@ The safety score is an **explainable product heuristic**, not a probability of h
 | Research an app not in the catalog | **Works live on the emulator** (Discord: 11 claims read from discord.com pages, 0 fabricated; a fake package returns nothing). Free tier, 2 AI calls per research. Preliminary findings only: no score. |
 | Evidence freshness check | Age-based check always works. The AI "check with web search" button reaches Gemini but **Google Search grounding hit the free-tier quota**, so the app shows "The free AI quota was reached" and keeps the age-based check; it likely needs a billed plan to run. |
 
+## Screenshots
+
+Taken on an Android emulator running the current build.
+
+| Child: search for an app | Parent: what needs a decision | Strict mode: new app is locked |
+| --- | --- | --- |
+| ![Child home](docs/screenshots/05-child-home.png) | ![Parent home](docs/screenshots/06-parent-home.png) | ![Strict mode block screen](docs/screenshots/07-strict-mode-block.png) |
+
+The child never sees a safety rating. The parent does, with sources:
+
+| Provisional report for an app outside the reviewed list | The source quote behind a finding | Settings locked in Child mode |
+| --- | --- | --- |
+| ![Provisional report](docs/screenshots/02-provisional-report-unreviewed-app.png) | ![Evidence with source quote](docs/screenshots/03-evidence-with-source-quote.png) | ![Settings locked](docs/screenshots/04-settings-locked-in-child-mode.png) |
+
 ## Hybrid AI: on-device Gemini Nano + cloud Gemini (Firebase AI Logic)
 
 All AI inference goes through **Firebase AI Logic** (`FirebaseGeminiProvider`), with App Check. It uses the hybrid mode `InferenceMode.PREFER_ON_DEVICE`: Gemini Nano on the phone (via AICore / ML Kit Prompt API) when the device supports it, the cloud Gemini model otherwise. Each feature picks the mode that fits its privacy needs:
@@ -32,6 +46,20 @@ All AI inference goes through **Firebase AI Logic** (`FirebaseGeminiProvider`), 
 | Plain-language explanation of a report | **On-device first** (first attempt), cloud retries | Short, public evidence only; saves free-tier quota. Output is validated either way. |
 | Reading official web pages, extracting quotes, provisional rating | **Cloud only** | Needs a large model and long pages; on-device requests are capped at 4000 tokens. |
 | The safety score | **No AI** | Deterministic engine. |
+
+```mermaid
+flowchart LR
+    C[Child types an app name] --> A{Phone supports<br/>Gemini Nano?}
+    A -- yes --> N["On-device Gemini Nano<br/>(the words stay on the phone)"]
+    A -- "no, busy, or unusable answer" --> G["Cloud Gemini<br/>Firebase AI Logic + App Check"]
+    N -- "answer fails validation" --> G
+    N --> V[Validate the output]
+    G --> V
+    V --> R[Report for the parent]
+    E["Fixed scoring engine<br/>(no AI)"] --> R
+    R --> P{Parent decides}
+    P --> D[Approve, limit, or deny]
+```
 
 Parents see the on-device status (unsupported / downloadable / downloading / ready) in a "Private on-device AI" card and can start the model download; the app also requests it at startup. Where a report was generated is shown on it ("on-device Gemini Nano" or "cloud: model").
 

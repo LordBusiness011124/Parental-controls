@@ -266,9 +266,11 @@ private fun FamilyTab(profile: ChildProfile, container: AppContainer, onOpenInst
     SectionTitle("Protection")
     ProtectionCard(container)
     StrictModeToggle(container)
+    TamperProtectionCard()
 
     SectionTitle("AI")
     OnDeviceAiCard(container)
+    AiTransparencyCard()
 
     SectionTitle("Tools")
     OutlinedButton(onClick = onOpenInstalled, modifier = Modifier.fillMaxWidth()) { Text("Installed apps and permissions") }

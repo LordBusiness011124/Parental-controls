@@ -36,6 +36,8 @@ fun SetupScreen(error: String? = null, onComplete: (pin: String, nickname: Strin
     var confirm by rememberSaveable { mutableStateOf("") }
     var nickname by rememberSaveable { mutableStateOf("") }
     var ageBand by rememberSaveable { mutableStateOf(AgeBand.AGE_13_15) }
+    var seenWelcome by rememberSaveable { mutableStateOf(false) }
+    if (!seenWelcome) { WelcomeScreen(onContinue = { seenWelcome = true }); return }
 
     val pinValid = PinAuthenticator.isValidFormat(pin)
     val canContinue = pinValid && pin == confirm && nickname.isNotBlank()

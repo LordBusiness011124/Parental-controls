@@ -11,7 +11,7 @@ object SettingsGuard {
     /** How long after a parent unlocks that sensitive Settings pages stay open. */
     const val PARENT_GRACE_MILLIS = 5 * 60_000L
 
-    private val SENSITIVE = Regex("(?i)(accessibility|installedappdetails|appinfo|applicationdetail|datetime|date_time|deviceadmin|specialaccess|masterclear|factoryreset|resetdashboard|resetnetwork)")
+    private val SENSITIVE = Regex("(?i)(accessibility|installedappdetails|appinfo|applicationdetail|datetime|date_time|deviceadmin|specialaccess|masterclear|factoryreset|resetdashboard|resetnetwork|development|usersettings|multiuser)")
 
     /** The system "Do you want to uninstall this app?" screen. Locked in Child mode so a child cannot remove this app (or any other) without the parent PIN. */
     private val INSTALLER_PACKAGES = setOf("com.google.android.packageinstaller", "com.android.packageinstaller")

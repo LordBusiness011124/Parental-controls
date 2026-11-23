@@ -77,6 +77,7 @@ class AppContainer(context: Context) {
 
     /** Rechecks installed packages and evidence revisions; notifies (generically) for each new alert. */
     suspend fun checkForAlerts(): Int {
+        runWatchdog()   // also notices switched-off protection whenever apps change or a parent taps "Check"
         val auditor = PackageAuditor(inspector, database.usageDao(), alertRepository, metaStore::baselineDone, metaStore::markBaselineDone)
         val refresher = EvidenceRefresher(evidenceProvider, alertRepository, metaStore::evidenceSeen, metaStore::saveEvidenceSeen)
         val created = auditor.recheck() + refresher.refresh()
@@ -92,10 +93,36 @@ class AppContainer(context: Context) {
         return id != null
     }
 
+    /** Records a heartbeat and raises a parent alert when accessibility protection is off or this app went quiet for a long time. */
+    suspend fun runWatchdog() {
+        val wd = com.hackathon.parentalcontrols.domain.enforcement.ProtectionWatchdog
+        val setting = android.provider.Settings.Secure.getString(appContext.contentResolver, android.provider.Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
+        val guardClass = com.hackathon.parentalcontrols.platform.enforcement.GuardAccessibilityService::class.java.name
+        val now = System.currentTimeMillis()
+        val findings = wd.evaluate(metaStore.lastHeartbeat(), now, wd.isServiceEnabled(setting, appContext.packageName, guardClass))
+        metaStore.saveHeartbeat(now)
+        val fmt = java.time.format.DateTimeFormatter.ofLocalizedDateTime(java.time.format.FormatStyle.SHORT)
+        fun at(ms: Long) = java.time.Instant.ofEpochMilli(ms).atZone(java.time.ZoneId.systemDefault()).format(fmt)
+        var raised = false
+        findings.forEach { f ->
+            val (revision, message) = when (f) {
+                com.hackathon.parentalcontrols.domain.enforcement.ProtectionWatchdog.Finding.ServiceOff -> "service-off-${java.time.LocalDate.now()}" to
+                    "App blocking is off: Family App Check's accessibility access is switched off, so blocks and limits are not being enforced. Turn it back on in Settings > Accessibility."
+                is com.hackathon.parentalcontrols.domain.enforcement.ProtectionWatchdog.Finding.Gap -> "gap-${f.toMillis / 3_600_000}" to
+                    "Protection may not have been running between ${at(f.fromMillis)} and ${at(f.toMillis)} (phone off, safe mode, or this app was stopped)."
+            }
+            if (alertRepository.raise(appContext.packageName, revision, AlertType.PROTECTION_OFF, message, isDemo = false) != null) raised = true
+        }
+        if (raised) notifier.notify(Notifier.ID_PROTECTION_LOST, "Protection check", "Family App Check found a protection problem. Open the app (Home tab) to see it.")
+    }
+
     fun scheduleBackgroundChecks() {
         // Periodic work is delayed and batched by Android; it cannot give instant breach notifications.
         WorkManager.getInstance(appContext).enqueueUniquePeriodicWork("alert-checks", ExistingPeriodicWorkPolicy.KEEP,
             PeriodicWorkRequestBuilder<EvidenceRefreshWorker>(6, TimeUnit.HOURS).build())
+        // Notices when protection was switched off or this app went quiet (see ProtectionWatchdog).
+        WorkManager.getInstance(appContext).enqueueUniquePeriodicWork("protection-watchdog", ExistingPeriodicWorkPolicy.KEEP,
+            PeriodicWorkRequestBuilder<com.hackathon.parentalcontrols.platform.enforcement.ProtectionWatchdogWorker>(15, TimeUnit.MINUTES).build())
     }
 
     fun checkSoon() {

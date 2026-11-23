@@ -18,6 +18,10 @@ class MetaStore(private val context: Context) {
     private val seenKey = stringPreferencesKey("evidence_seen")
     private val ser = MapSerializer(String.serializer(), String.serializer())
 
+    private val heartbeatKey = androidx.datastore.preferences.core.longPreferencesKey("protection_heartbeat")
+    suspend fun lastHeartbeat(): Long? = context.metaStore.data.first()[heartbeatKey]
+    suspend fun saveHeartbeat(millis: Long) { context.metaStore.edit { it[heartbeatKey] = millis } }
+
     suspend fun baselineDone() = context.metaStore.data.first()[baselineKey] ?: false
     suspend fun markBaselineDone() { context.metaStore.edit { it[baselineKey] = true } }
     suspend fun evidenceSeen(): Map<String, String> =

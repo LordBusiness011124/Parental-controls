@@ -30,7 +30,9 @@ object ProtectionStatus {
 
     fun compute(ctx: Context, serviceConnected: Boolean, usage: UsageStatsReader): List<ProtectionItem> {
         val accessibility = when {
-            serviceConnected -> ProtectionState.ACTIVE
+            // "Active" needs both: the service says it is connected AND Android's own setting still lists it.
+            // The in-app flag alone can be stale if the system unbinds the service at an awkward moment.
+            serviceConnected && accessibilityEnabledInSettings(ctx) -> ProtectionState.ACTIVE
             accessibilityEnabledInSettings(ctx) -> ProtectionState.SERVICE_STOPPED
             else -> ProtectionState.MISSING_ACCESS
         }
