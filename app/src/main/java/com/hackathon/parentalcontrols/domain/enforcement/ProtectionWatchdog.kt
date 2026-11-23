@@ -12,11 +12,24 @@ object ProtectionWatchdog {
     sealed interface Finding {
         data object ServiceOff : Finding
         data class Gap(val fromMillis: Long, val toMillis: Long) : Finding
+        /** With USB debugging on, someone with a cable and a computer can bypass blocking entirely. */
+        data object UsbDebuggingOn : Finding
+        /** With automatic date and time off, the clock can be changed to reset daily limits. */
+        data object AutoTimeOff : Finding
+        /** Uninstall protection was on and has been switched off. */
+        data object UninstallProtectionOff : Finding
     }
 
-    fun evaluate(lastBeatMillis: Long?, nowMillis: Long, serviceEnabled: Boolean): List<Finding> = buildList {
+    fun evaluate(
+        lastBeatMillis: Long?, nowMillis: Long, serviceEnabled: Boolean,
+        usbDebuggingOn: Boolean = false, autoTimeOn: Boolean = true,
+        adminWasActive: Boolean = false, adminActive: Boolean = false,
+    ): List<Finding> = buildList {
         if (!serviceEnabled) add(Finding.ServiceOff)
         if (lastBeatMillis != null && nowMillis - lastBeatMillis > HEARTBEAT_GAP_MILLIS) add(Finding.Gap(lastBeatMillis, nowMillis))
+        if (usbDebuggingOn) add(Finding.UsbDebuggingOn)
+        if (!autoTimeOn) add(Finding.AutoTimeOff)
+        if (adminWasActive && !adminActive) add(Finding.UninstallProtectionOff)
     }
 
     /**

@@ -64,7 +64,7 @@ child / parent UI (Compose)
 **Evidence pipeline** (`curation/`): research → `verify_quotes.py` re-fetches each source and checks the quote → `build_catalog.py` refuses unverified items → `check_claims.py` audits figures in claims → tests enforce provenance rules.
 
 ## Testing and verification
-- 148 unit tests, 0 failures (4 live-AI tests skip without a key); lint clean on all variants; debug and release builds.
+- 150 unit tests, 0 failures (4 live-AI tests skip without a key); lint clean on all variants; debug and release builds.
 - An independent security review with every finding fixed and tested (see [SECURITY.md](../SECURITY.md)).
 - Verified on the emulator in the final sprint: strict mode blocks an app the child installed ("Ask a parent first"); Android refuses to uninstall the app once device-admin protection is on; the watchdog raises a "Protection was off" alert and notification when the accessibility service is switched off; adding a second child and switching to them changes whose decisions apply; live Google Play search results with tap-to-pick.
 - Live runs on an Android 15 emulator: the full request-to-decision flow, enforcement, the Settings guard, AI lookup and research through Firebase AI Logic (including a complete provisional rating for an unreviewed app: 7 verified claims, all six dimensions, 64/100, low confidence), and the quota-exhausted fallback.

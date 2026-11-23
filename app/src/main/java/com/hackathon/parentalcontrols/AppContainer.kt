@@ -99,8 +99,18 @@ class AppContainer(context: Context) {
         val setting = android.provider.Settings.Secure.getString(appContext.contentResolver, android.provider.Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
         val guardClass = com.hackathon.parentalcontrols.platform.enforcement.GuardAccessibilityService::class.java.name
         val now = System.currentTimeMillis()
-        val findings = wd.evaluate(metaStore.lastHeartbeat(), now, wd.isServiceEnabled(setting, appContext.packageName, guardClass))
+        val cr = appContext.contentResolver
+        val adminComponent = android.content.ComponentName(appContext, com.hackathon.parentalcontrols.platform.enforcement.ParentalAdminReceiver::class.java)
+        val adminActive = appContext.getSystemService(android.app.admin.DevicePolicyManager::class.java).isAdminActive(adminComponent)
+        val adminWasActive = metaStore.adminWasActive()
+        val findings = wd.evaluate(
+            metaStore.lastHeartbeat(), now, wd.isServiceEnabled(setting, appContext.packageName, guardClass),
+            usbDebuggingOn = android.provider.Settings.Global.getInt(cr, android.provider.Settings.Global.ADB_ENABLED, 0) == 1,
+            autoTimeOn = android.provider.Settings.Global.getInt(cr, android.provider.Settings.Global.AUTO_TIME, 1) == 1,
+            adminWasActive = adminWasActive, adminActive = adminActive,
+        )
         metaStore.saveHeartbeat(now)
+        metaStore.saveAdminWasActive(adminActive)   // remembers it was on, so switching it off later is noticed
         val fmt = java.time.format.DateTimeFormatter.ofLocalizedDateTime(java.time.format.FormatStyle.SHORT)
         fun at(ms: Long) = java.time.Instant.ofEpochMilli(ms).atZone(java.time.ZoneId.systemDefault()).format(fmt)
         var raised = false
@@ -110,6 +120,12 @@ class AppContainer(context: Context) {
                     "App blocking is off: Family App Check's accessibility access is switched off, so blocks and limits are not being enforced. Turn it back on in Settings > Accessibility."
                 is com.hackathon.parentalcontrols.domain.enforcement.ProtectionWatchdog.Finding.Gap -> "gap-${f.toMillis / 3_600_000}" to
                     "Protection may not have been running between ${at(f.fromMillis)} and ${at(f.toMillis)} (phone off, safe mode, or this app was stopped)."
+                com.hackathon.parentalcontrols.domain.enforcement.ProtectionWatchdog.Finding.UsbDebuggingOn -> "adb-on-${java.time.LocalDate.now()}" to
+                    "USB debugging is on. Someone with a cable and a computer can bypass app blocking. A parent should turn it off in Developer options."
+                com.hackathon.parentalcontrols.domain.enforcement.ProtectionWatchdog.Finding.AutoTimeOff -> "auto-time-off-${java.time.LocalDate.now()}" to
+                    "Automatic date and time is off, so the clock can be changed to reset daily limits. Turn it back on in Settings > Date and time."
+                com.hackathon.parentalcontrols.domain.enforcement.ProtectionWatchdog.Finding.UninstallProtectionOff -> "admin-off-${java.time.LocalDate.now()}" to
+                    "Uninstall protection was switched off, so this app can now be uninstalled. Turn it back on in the app (Family tab)."
             }
             if (alertRepository.raise(appContext.packageName, revision, AlertType.PROTECTION_OFF, message, isDemo = false) != null) raised = true
         }

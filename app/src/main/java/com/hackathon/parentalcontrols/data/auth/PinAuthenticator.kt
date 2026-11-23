@@ -1,7 +1,9 @@
 package com.hackathon.parentalcontrols.data.auth
 
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import java.security.MessageDigest
 import java.security.SecureRandom
 import javax.crypto.SecretKeyFactory
@@ -101,10 +103,11 @@ class PinAuthenticator(
         return if (wall < wallStart) duration else (r.lockedUntilMillis - wall).coerceIn(0L, duration)
     }
 
-    private fun derive(pin: String, salt: ByteArray, iterations: Int): ByteArray {
+    /** 210,000 PBKDF2 rounds: CPU-heavy, so it must never run on the main thread (it froze the UI on slow devices). */
+    private suspend fun derive(pin: String, salt: ByteArray, iterations: Int): ByteArray = withContext(Dispatchers.Default) {
         val spec = PBEKeySpec(pin.toCharArray(), salt, iterations, KEY_BITS)
         try {
-            return SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256").generateSecret(spec).encoded
+            SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256").generateSecret(spec).encoded
         } finally {
             spec.clearPassword()
         }

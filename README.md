@@ -81,7 +81,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 Tests:
 
 ```bash
-./gradlew testDebugUnitTest            # 148 JVM tests: scoring, provisional ratings, PIN, session, usage accounting, AI/research validation, URL safety, catalog provenance
+./gradlew testDebugUnitTest            # 150 JVM tests: scoring, provisional ratings, PIN, session, usage accounting, AI/research validation, URL safety, catalog provenance
 ./gradlew connectedDebugAndroidTest    # on-device tests: Room transactions, dedup, migrations, alerts (uninstalls the app afterwards, erasing its data)
 ./gradlew lintDebug
 ```
@@ -229,7 +229,9 @@ The app cannot be tamper-proof (that needs Family Link or a device-owner setup),
 | Turn off the Accessibility service | The Settings pages that do it are locked in Child mode. A background watchdog (about every 15 min, and whenever apps change) raises a "Protection was off" alert and a notification. Verified on the emulator. | The alert is not instant; Android may delay background work. A parent can still switch it off. |
 | Uninstall the app | Device-administrator status makes Android refuse the uninstall (verified: `DELETE_FAILED_DEVICE_POLICY_MANAGER`). The uninstall screen is also locked in Child mode, and turning the admin off notifies the parent. | Not verified on a physical phone. A parent can turn it off. |
 | Clear data or force-stop the app | App-info and special-access pages are locked in Child mode. | Locking matches screen class names, which vary by manufacturer. |
-| Change the clock to reset limits | A clock watcher flags a jump. | It warns; it does not undo the change. |
+| Change the clock to reset limits | A clock watcher flags a jump, and the watchdog alerts the parent if automatic date and time is turned off. | It warns; it does not undo the change. |
+| Plug into a computer (USB debugging) to bypass blocking | The watchdog alerts the parent when USB debugging is on. | It cannot turn USB debugging off; a parent has to. |
+| Turn off uninstall protection | The Settings page is locked in Child mode, and the parent gets a notification and an alert. | A parent (or someone with the phone unlocked) can still switch it off. |
 | Reboot or use safe mode | The service restarts after a normal reboot. The watchdog reports a long silence afterwards. | Safe mode switches third-party apps off while it lasts. |
 | Open Developer options or add a user | Those Settings pages are locked in Child mode. | Same class-name limitation. |
 | Factory-reset the phone | The Reset pages are locked in Child mode. | The hardware-key reset cannot be blocked by an app. Factory Reset Protection (the parent's Google account) is the defence. |

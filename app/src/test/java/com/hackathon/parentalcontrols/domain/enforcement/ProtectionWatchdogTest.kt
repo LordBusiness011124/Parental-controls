@@ -35,4 +35,15 @@ class ProtectionWatchdogTest {
         assertFalse(ProtectionWatchdog.isServiceEnabled(null, pkg, cls))
         assertFalse(ProtectionWatchdog.isServiceEnabled("", pkg, cls))
     }
+
+    @Test fun `usb debugging and automatic time off are reported`() {
+        assertEquals(listOf(Finding.UsbDebuggingOn), ProtectionWatchdog.evaluate(0, minute, serviceEnabled = true, usbDebuggingOn = true))
+        assertEquals(listOf(Finding.AutoTimeOff), ProtectionWatchdog.evaluate(0, minute, serviceEnabled = true, autoTimeOn = false))
+    }
+
+    @Test fun `uninstall protection is reported only when it was on and is now off`() {
+        assertEquals(listOf(Finding.UninstallProtectionOff), ProtectionWatchdog.evaluate(0, minute, true, adminWasActive = true, adminActive = false))
+        assertTrue(ProtectionWatchdog.evaluate(0, minute, true, adminWasActive = false, adminActive = false).isEmpty())
+        assertTrue(ProtectionWatchdog.evaluate(0, minute, true, adminWasActive = true, adminActive = true).isEmpty())
+    }
 }

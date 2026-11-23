@@ -22,6 +22,10 @@ class MetaStore(private val context: Context) {
     suspend fun lastHeartbeat(): Long? = context.metaStore.data.first()[heartbeatKey]
     suspend fun saveHeartbeat(millis: Long) { context.metaStore.edit { it[heartbeatKey] = millis } }
 
+    private val adminKey = androidx.datastore.preferences.core.booleanPreferencesKey("uninstall_protection_was_on")
+    suspend fun adminWasActive(): Boolean = context.metaStore.data.first()[adminKey] ?: false
+    suspend fun saveAdminWasActive(v: Boolean) { context.metaStore.edit { it[adminKey] = v } }
+
     suspend fun baselineDone() = context.metaStore.data.first()[baselineKey] ?: false
     suspend fun markBaselineDone() { context.metaStore.edit { it[baselineKey] = true } }
     suspend fun evidenceSeen(): Map<String, String> =
