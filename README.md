@@ -81,7 +81,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 Tests:
 
 ```bash
-./gradlew testDebugUnitTest            # 139 JVM tests: scoring, provisional ratings, PIN, session, usage accounting, AI/research validation, URL safety, catalog provenance
+./gradlew testDebugUnitTest            # 148 JVM tests: scoring, provisional ratings, PIN, session, usage accounting, AI/research validation, URL safety, catalog provenance
 ./gradlew connectedDebugAndroidTest    # on-device tests: Room transactions, dedup, migrations, alerts (uninstalls the app afterwards, erasing its data)
 ./gradlew lintDebug
 ```
@@ -215,6 +215,23 @@ Key invariants: the score is computed only by `ScoreEngine`; AI output is text t
 - **Download from search:** a child's search result has *Download on Google Play*, which tells the parent and opens that app's Play page; the child taps Install there. This app never installs anything itself.
 - **Uninstall and reset lock:** in Child mode the system uninstall confirmation and the Reset pages are locked unless a parent entered the PIN recently. This matches screen class names, which vary by manufacturer, so it is best-effort and not verified on a real phone. A factory reset from the hardware keys cannot be blocked by an app; Factory Reset Protection (the parent's Google account) is the real defence.
 - **Several children:** add children under Parent → Family and choose who is using the phone. One child is active at a time; usage time is counted per app for the whole phone.
+
+### Tamper resistance: what a determined child can still do
+
+The app cannot be tamper-proof (that needs Family Link or a device-owner setup), so it layers several defences and tells the parent when one fails.
+
+| A child tries to… | What the app does | What it cannot do |
+| --- | --- | --- |
+| Turn off the Accessibility service | The Settings pages that do it are locked in Child mode. A background watchdog (about every 15 min, and whenever apps change) raises a "Protection was off" alert and a notification. Verified on the emulator. | The alert is not instant; Android may delay background work. A parent can still switch it off. |
+| Uninstall the app | Device-administrator status makes Android refuse the uninstall (verified: `DELETE_FAILED_DEVICE_POLICY_MANAGER`). The uninstall screen is also locked in Child mode, and turning the admin off notifies the parent. | Not verified on a physical phone. A parent can turn it off. |
+| Clear data or force-stop the app | App-info and special-access pages are locked in Child mode. | Locking matches screen class names, which vary by manufacturer. |
+| Change the clock to reset limits | A clock watcher flags a jump. | It warns; it does not undo the change. |
+| Reboot or use safe mode | The service restarts after a normal reboot. The watchdog reports a long silence afterwards. | Safe mode switches third-party apps off while it lasts. |
+| Open Developer options or add a user | Those Settings pages are locked in Child mode. | Same class-name limitation. |
+| Factory-reset the phone | The Reset pages are locked in Child mode. | The hardware-key reset cannot be blocked by an app. Factory Reset Protection (the parent's Google account) is the defence. |
+| Switch to a sibling's looser profile | Only a parent can change the active child (PIN). | – |
+| Install a new app | Strict mode blocks it until a parent decides; the parent is notified. | It cannot stop an install. |
+| Browse to something unsuitable | Out of scope: there is no web filtering. | Use a DNS or browser filter alongside this app. |
 
 ## License
 

@@ -2,6 +2,8 @@
 
 **One line:** a child asks for an app, and the parent gets an age-specific report that shows exactly what the rating is based on, with the source and exact quote behind every claim, instead of a star count or an AI's opinion.
 
+Companion docs: [3-minute demo video script](DEMO_VIDEO_SCRIPT.md) · [updated Devpost text](DEVPOST_UPDATE.md) · [README with screenshots, the hybrid-AI diagram and the tamper-resistance table](../README.md)
+
 ## The problem
 Parental controls usually answer "how long?" and "which apps?", not "is this app a good idea for a 12-year-old?" App-store ratings are self-reported and vague; reviews are anecdotes; and asking an AI chatbot gives a confident answer with no way to check it. Parents end up guessing.
 
@@ -62,14 +64,15 @@ child / parent UI (Compose)
 **Evidence pipeline** (`curation/`): research → `verify_quotes.py` re-fetches each source and checks the quote → `build_catalog.py` refuses unverified items → `check_claims.py` audits figures in claims → tests enforce provenance rules.
 
 ## Testing and verification
-- 139 unit tests, 0 failures (4 live-AI tests skip without a key); lint clean on all variants; debug and release builds.
+- 148 unit tests, 0 failures (4 live-AI tests skip without a key); lint clean on all variants; debug and release builds.
 - An independent security review with every finding fixed and tested (see [SECURITY.md](../SECURITY.md)).
+- Verified on the emulator in the final sprint: strict mode blocks an app the child installed ("Ask a parent first"); Android refuses to uninstall the app once device-admin protection is on; the watchdog raises a "Protection was off" alert and notification when the accessibility service is switched off; adding a second child and switching to them changes whose decisions apply; live Google Play search results with tap-to-pick.
 - Live runs on an Android 15 emulator: the full request-to-decision flow, enforcement, the Settings guard, AI lookup and research through Firebase AI Logic (including a complete provisional rating for an unreviewed app: 7 verified claims, all six dimensions, 64/100, low confidence), and the quota-exhausted fallback.
 - Independent re-fetch of all source quotes: 302 of 312 matched at the final check; one stale item (Pinterest) was removed, and 9 Duolingo quotes from JavaScript-only pages are flagged for a human spot-check.
 
 ## Honest limitations
-- **Prototype scope:** one device, one child, no backend or remote parent app.
-- **Not tamper-proof:** a determined child can still bypass it; true enforcement needs Device Owner provisioning.
+- **Prototype scope:** one device (several children can share it, one active at a time), no backend or remote parent app. Approving from a parent's own phone would need a cloud backend and is roadmap.
+- **Not tamper-proof:** a determined child can still bypass it; true enforcement needs Device Owner provisioning. The README lists each bypass and what the app does about it (watchdog alerts, device-admin uninstall protection, locked Settings pages), including which defences are verified only on an emulator.
 - **Thin evidence:** each dimension rests on a few sources; severity numbers are curator judgments, and provisional ratings are AI-assisted and unreviewed.
 - **On-device Gemini Nano is not yet verified on a physical supported phone** (the emulator has none, so it falls back to cloud; the fallback is tested). The hybrid SDK is experimental.
 - **Not yet tested** on a physical phone or with TalkBack; JavaScript-only sites (e.g. Twitch's legal pages) cannot be read, and the app says so and links them.
