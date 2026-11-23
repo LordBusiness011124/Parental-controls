@@ -136,6 +136,10 @@ Results are saved as findings, grouped by dimension, with links and quotes. Sour
 
 Limits: the provisional severity inputs are AI judgments and the rating can be wrong; the AI guesses the app's identity from the package ID alone; sites that block automated access, require JavaScript, or serve PDFs produce nothing; popular apps work best; a missing finding is not evidence of safety. To turn findings into a scored catalog entry, add the sources to `curation/` and re-run the build.
 
+## Try it on your own Android phone (no Firebase needed)
+
+Download `FamilyAppCheck-1.2.0-offline-debug.apk` from the latest GitHub Release and install it (Android will ask you to allow installs from your browser or file manager). It contains no Firebase key, so **live AI and App Check are off**; everything else works: setup and PIN, the 26 reported apps, requests and decisions, strict mode, blocking, several children, and the protection alerts. AI features show their offline fallbacks. Turn on the Accessibility service when asked, then install any other app to see strict mode lock it. To build the same keyless APK yourself, pass empty values: `./gradlew :app:assembleDebug -Pfirebase.projectId= -Pfirebase.appId= -Pfirebase.apiKey=`.
+
 ## Demo without an Android device
 
 An emulator runs the full app, including blocking. With JDK 17 and the Android SDK installed:
