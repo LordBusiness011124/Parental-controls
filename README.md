@@ -71,6 +71,8 @@ For a build with **no Firebase keys baked in** (safe to hand to someone else; li
 
 Requirements: JDK 17 to 21 (Gradle 8.14 cannot parse JDK 25), Android SDK (platform 35, build-tools 35.0.0), an Android 10+ (API 29+) device or emulator.
 
+**Device labs that refuse device-administrator apps** (for example Samsung Remote Test Lab says "This admin app installation is not allowed"): build the `lab` variant, `./gradlew :app:assembleLab`. It is the debug build with the device-admin receiver removed (the uninstall-protection card is then hidden); output: `app/build/outputs/apk/lab/app-lab.apk`. Add the same `-P...=` empty properties for a keyless version.
+
 ```bash
 export JAVA_HOME=/path/to/jdk17
 echo "sdk.dir=/path/to/android/sdk" > local.properties   # gitignored

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lab build only: some device labs (Samsung Remote Test Lab) refuse to install any app that declares a device-administrator
+     receiver ("This admin app installation is not allowed"). This overlay removes it, so uninstall protection is not available in this build. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application>
+        <receiver android:name=".platform.enforcement.ParentalAdminReceiver" tools:node="remove" />
+    </application>
+</manifest>

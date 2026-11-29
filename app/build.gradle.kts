@@ -30,7 +30,14 @@ android {
         release {
             isMinifyEnabled = false
         }
+        // For device labs (for example Samsung Remote Test Lab) that refuse to install any app declaring a device-administrator
+        // receiver: identical to debug, but app/src/lab/AndroidManifest.xml removes the receiver. Build with ./gradlew :app:assembleLab
+        create("lab") {
+            initWith(getByName("debug"))
+            matchingFallbacks += listOf("debug")
+        }
     }
+    sourceSets.getByName("lab").java.srcDir("src/debug/java")   // the debug App Check provider
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -62,6 +69,7 @@ dependencies {
     implementation(libs.firebase.ai.ondevice)
     implementation(libs.firebase.appcheck.playintegrity)
     debugImplementation(libs.firebase.appcheck.debug)
+    "labImplementation"(libs.firebase.appcheck.debug)
     implementation(libs.okhttp)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.android)

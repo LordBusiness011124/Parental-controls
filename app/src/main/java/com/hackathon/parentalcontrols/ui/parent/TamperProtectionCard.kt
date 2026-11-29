@@ -34,6 +34,9 @@ fun TamperProtectionCard() {
     val admin = remember { ComponentName(context, ParentalAdminReceiver::class.java) }
     var active by remember { mutableStateOf(dpm.isAdminActive(admin)) }
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { active = dpm.isAdminActive(admin) }
+    // The lab build removes the device-admin receiver from the manifest (see app/src/lab); then there is nothing to switch on.
+    val declared = remember { runCatching { context.packageManager.getReceiverInfo(admin, 0) }.isSuccess }
+    if (!declared) return
 
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

@@ -9,3 +9,11 @@ local.properties
 __pycache__/
 *.pyc
 dist/
+
+# Never commit signing keys, Firebase config files, environment files or APK signature sidecars.
+*.jks
+*.keystore
+google-services.json
+.env
+.env.*
+*.idsig

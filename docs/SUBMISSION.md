@@ -2,7 +2,7 @@
 
 **One line:** a child asks for an app, and the parent gets an age-specific report that shows exactly what the rating is based on, with the source and exact quote behind every claim, instead of a star count or an AI's opinion.
 
-Companion docs: [3-minute demo video script](DEMO_VIDEO_SCRIPT.md) · [updated Devpost text](DEVPOST_UPDATE.md) · [README with screenshots, the hybrid-AI diagram and the tamper-resistance table](../README.md)
+Companion docs: [README with screenshots, the hybrid-AI diagram and the tamper-resistance table](../README.md)
 
 ## The problem
 Parental controls usually answer "how long?" and "which apps?", not "is this app a good idea for a 12-year-old?" App-store ratings are self-reported and vague; reviews are anecdotes; and asking an AI chatbot gives a confident answer with no way to check it. Parents end up guessing.

@@ -29,7 +29,7 @@ Family App Check is a one-device Android prototype (Kotlin, Compose, Room). A ch
 ## 3. Environment
 
 ```bash
-cd /Users/noah/IdeaProjects/HACKATHON/Parental-controls
+cd /path/to/Parental-controls
 export JAVA_HOME=/opt/homebrew/opt/openjdk@17 PATH=/opt/homebrew/opt/openjdk@17/bin:$PATH
 ./gradlew testDebugUnitTest lintDebug      # must be green before every commit
 python3 curation/build_catalog.py          # regenerates real_catalog.json
